@@ -30,7 +30,7 @@ BC_AUTO_TEST_CASE(block__json__native__expected)
         "{"
             R"("header":)"
             "{"
-                R"("hash":"d5b1048b2dcb443dd79a15e54de994fa18620d1d99250f2a4123660c68dea664",)"
+                R"("hash":"e1c85cd6dbafb96f1db28912c6e9749cc27f77733782d466840af75ba8613283",)"
                 R"("version":42,)"
                 R"("previous":"0000000000000000000000000000000000000000000000000000000000000000",)"
                 R"("merkle_root":"0000000000000000000000000000000000000000000000000000000000000001",)"
@@ -41,7 +41,7 @@ BC_AUTO_TEST_CASE(block__json__native__expected)
             R"("transactions":)"
             "["
                 "{"
-                    R"("hash":"6d74f0162f9c7a3be99cb60cca0c658f3e19fb3462f4c9731d5a0b7495183335",)"
+                    R"("hash":"ccbccbc38e94d2e052264198d8107f38f28ab3eead62b274ed8c1816a8b16230",)"
                     R"("version":42,)"
                     R"("inputs":)"
                     "["
@@ -98,7 +98,7 @@ BC_AUTO_TEST_CASE(block__json__bitcoind__expected)
     const std::string_view text
     {
         "{"
-            R"("hash":"d5b1048b2dcb443dd79a15e54de994fa18620d1d99250f2a4123660c68dea664",)"
+            R"("hash":"e1c85cd6dbafb96f1db28912c6e9749cc27f77733782d466840af75ba8613283",)"
             R"("version":42,)"
             R"("versionHex":"0000002a",)"
             R"("merkleroot":"0000000000000000000000000000000000000000000000000000000000000001",)"
@@ -124,7 +124,7 @@ BC_AUTO_TEST_CASE(block__json__bitcoind_hashed__expected)
     const std::string_view text
     {
         "{"
-            R"("hash":"d5b1048b2dcb443dd79a15e54de994fa18620d1d99250f2a4123660c68dea664",)"
+            R"("hash":"e1c85cd6dbafb96f1db28912c6e9749cc27f77733782d466840af75ba8613283",)"
             R"("version":42,)"
             R"("versionHex":"0000002a",)"
             R"("merkleroot":"0000000000000000000000000000000000000000000000000000000000000001",)"
@@ -137,7 +137,7 @@ BC_AUTO_TEST_CASE(block__json__bitcoind_hashed__expected)
             R"("strippedsize":197,)"
             R"("size":209,)"
             R"("weight":800,)"
-            R"("tx":["6d74f0162f9c7a3be99cb60cca0c658f3e19fb3462f4c9731d5a0b7495183335"])"
+            R"("tx":["ccbccbc38e94d2e052264198d8107f38f28ab3eead62b274ed8c1816a8b16230"])"
         "}"
     };
 
@@ -151,7 +151,7 @@ BC_AUTO_TEST_CASE(block__json__bitcoind_embedded__expected)
     const std::string_view text
     {
         "{"
-            R"("hash":"d5b1048b2dcb443dd79a15e54de994fa18620d1d99250f2a4123660c68dea664",)"
+            R"("hash":"e1c85cd6dbafb96f1db28912c6e9749cc27f77733782d466840af75ba8613283",)"
             R"("version":42,)"
             R"("versionHex":"0000002a",)"
             R"("merkleroot":"0000000000000000000000000000000000000000000000000000000000000001",)"
@@ -178,7 +178,7 @@ BC_AUTO_TEST_CASE(block__json__bitcoind_verbose__expected)
     const std::string_view text
     {
         "{"
-            R"("hash":"d5b1048b2dcb443dd79a15e54de994fa18620d1d99250f2a4123660c68dea664",)"
+            R"("hash":"e1c85cd6dbafb96f1db28912c6e9749cc27f77733782d466840af75ba8613283",)"
             R"("version":42,)"
             R"("versionHex":"0000002a",)"
             R"("merkleroot":"0000000000000000000000000000000000000000000000000000000000000001",)"
@@ -195,8 +195,8 @@ BC_AUTO_TEST_CASE(block__json__bitcoind_verbose__expected)
             "["
                 "{"
                     R"("hex":"2a000000000102000000000000000000000000000000000000000000000000000000000000000018000000026a792a00000001000000000000000000000000000000000000000000000000000000000000002a000000026a7a1800000002180000000000000001792a00000000000000017a0103242424010342424218000000",)"
-                    R"("txid":"6d74f0162f9c7a3be99cb60cca0c658f3e19fb3462f4c9731d5a0b7495183335",)"
-                    R"("hash":"d6650355f9f42540f512cfe6c55829636e7a1b92a8893a4d48e1dec362ad62ff",)"
+                    R"("txid":"ccbccbc38e94d2e052264198d8107f38f28ab3eead62b274ed8c1816a8b16230",)"
+                    R"("hash":"3f964929d91386248f78ca001a7072c7c6d365e985b5677dbaa5397f49325485",)"
                     R"("size":128,)"
                     R"("vsize":119,)"
                     R"("weight":476,)"

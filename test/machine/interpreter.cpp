@@ -1455,7 +1455,7 @@ BC_AUTO_TEST_CASE(interpreter__op_hash256__empty_chunk__expected)
     machine_accessor<contiguous_stack> machine{ {}, flags::all_rules };
     machine->push_chunk(data_chunk{});
     BC_REQUIRE_EQUAL(code{ machine->op_hash256() }, error::op_success);
-    BC_REQUIRE_EQUAL(*machine->pop_chunk_(), base16_chunk("5df6e0e2761359d30a8275058e299fcc0381534545f55cf43e41983f5d4c9456"));
+    BC_REQUIRE_EQUAL(*machine->pop_chunk_(), base16_chunk("fdfb14d386c6dff85715c50efb826c43e04205b18410497aa47f121eceb3a65e"));
 }
 
 BC_AUTO_TEST_CASE(interpreter__op_ripemd160__large_chunk__expected)
@@ -1500,7 +1500,7 @@ BC_AUTO_TEST_CASE(interpreter__op_hash256__large_chunk__expected)
     machine_accessor<contiguous_stack> machine{ {}, flags::all_rules };
     machine->push_chunk(data_chunk{ large });
     BC_REQUIRE_EQUAL(code{ machine->op_hash256() }, error::op_success);
-    BC_REQUIRE_EQUAL(*machine->pop_chunk_(), bitcoin_chunk(large));
+    BC_REQUIRE_EQUAL(*machine->pop_chunk_(), groestl_chunk(large));
 }
 
 BC_AUTO_TEST_CASE(interpreter__op_sha256__large_chunk_copied__expected)
@@ -1512,7 +1512,7 @@ BC_AUTO_TEST_CASE(interpreter__op_sha256__large_chunk_copied__expected)
     BC_REQUIRE_EQUAL(code{ machine->op_sha256() }, error::op_success);
     BC_REQUIRE_EQUAL(*machine->pop_chunk_(), sha256_chunk(large));
     BC_REQUIRE_EQUAL(code{ machine->op_hash256() }, error::op_success);
-    BC_REQUIRE_EQUAL(*machine->pop_chunk_(), bitcoin_chunk(large));
+    BC_REQUIRE_EQUAL(*machine->pop_chunk_(), groestl_chunk(large));
 }
 
 BC_AUTO_TEST_CASE(interpreter__op_verify__large_zeros__op_verify2)

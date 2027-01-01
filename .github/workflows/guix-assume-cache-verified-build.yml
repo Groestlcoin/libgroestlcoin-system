@@ -78,10 +78,10 @@ on:
           - windows
 
       project:
-        description: "Project name override (default: libbitcoin-system)."
+        description: "Project name override (default: libgroestlcoin-system)."
         required: false
         type: string
-        default: libbitcoin-system
+        default: libgroestlcoin-system
 
       program:
         description: "Program name override (used for selector builds)."
@@ -101,7 +101,7 @@ on:
         default: false
 
       ref-system:
-        description: "libbitcoin-system branch, tag, or commit."
+        description: "libgroestlcoin-system branch, tag, or commit."
         required: true
         type: string
 
@@ -137,7 +137,7 @@ on:
       project:
         type: string
         required: false
-        default: libbitcoin-system
+        default: libgroestlcoin-system
       program:
         type: string
         required: false
@@ -166,13 +166,13 @@ jobs:
     runs-on: ${{ matrix.builder == 'principle' && inputs.image-principle || inputs.image-cross-verify }}
     timeout-minutes: 360
     steps:
-      - name: Checkout libbitcoin-system
+      - name: Checkout libgroestlcoin-system
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          path: "src/libbitcoin-system"
+          path: "src/libgroestlcoin-system"
           ref: ${{ inputs.ref-system }}
-          repository: ${{ github.repository_owner }}/libbitcoin-system
+          repository: ${{ github.repository_owner }}/libgroestlcoin-system
 
       - name: Checkout build definition
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -180,7 +180,7 @@ jobs:
           fetch-depth: 1
           path: ".definition"
           ref: ${{ inputs.ref-system }}
-          repository: ${{ github.repository_owner }}/libbitcoin-system
+          repository: ${{ github.repository_owner }}/libgroestlcoin-system
           sparse-checkout: |
             .github/actions
             .github/guix

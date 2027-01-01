@@ -48,7 +48,7 @@ hash_digest transaction::desegregated_hash(size_t witnessed,
 
     hash_digest digest{};
     stream::out::fast stream{ digest };
-    hash::sha256x2::fast sink{ stream };
+    hash::sha256::fast sink{ stream };
     sink.write_bytes(data, sizeof(uint32_t));
     sink.write_bytes(std::next(data, preamble), puts);
     sink.write_bytes(std::next(data, locktime), sizeof(uint32_t));
@@ -79,7 +79,7 @@ hash_digest transaction::hash(bool witness) const NOEXCEPT
 
     hash_digest digest{};
     stream::out::fast stream{ digest };
-    hash::sha256x2::fast sink{ stream };
+    hash::sha256::fast sink{ stream };
     to_data(sink, witness);
     sink.flush();
     return digest;
@@ -198,9 +198,9 @@ void transaction::set_x2_base_hash() const NOEXCEPT
     if (!x2_base_cache_)
         x2_base_cache_ = std::make_shared<base_cache>
         (
-            sha256_hash(single_hash_points()),
-            sha256_hash(single_hash_sequences()),
-            sha256_hash(single_hash_outputs())
+            single_hash_points(),
+            single_hash_sequences(),
+            single_hash_outputs()
         );
 }
 

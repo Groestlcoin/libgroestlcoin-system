@@ -281,7 +281,7 @@ std::string printer::format_settings_table() NOEXCEPT
 
 std::string printer::format_usage() NOEXCEPT
 {
-    // USAGE: bx COMMAND [-hvt] -n VALUE [-m VALUE] [-w VALUE]... REQUIRED
+    // USAGE: gx COMMAND [-hvt] -n VALUE [-m VALUE] [-w VALUE]... REQUIRED
     // [OPTIONAL] [MULTIPLE]...
     return format_paragraph(std::format(BC_PRINTER_USAGE_FORMAT,
         application(), command(), format_usage_parameters()));

@@ -813,6 +813,12 @@
     <ClCompile Include="..\..\..\..\src\hash\crc32.cpp">
       <Filter>src\hash</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\..\src\hash\groestl.cpp">
+      <Filter>src\hash</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\hash\groestl\sph_groestl.cpp">
+      <Filter>src\hash</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\..\..\src\hash\muhash.cpp">
       <Filter>src\hash</Filter>
     </ClCompile>

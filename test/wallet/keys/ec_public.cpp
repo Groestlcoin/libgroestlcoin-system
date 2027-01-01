@@ -26,7 +26,7 @@ using namespace bc::system::wallet;
 // The genesis coinbase key, its compressed form and its p2kh address.
 #define UNCOMPRESSED "04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f"
 #define COMPRESSED "03678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb6"
-#define UNCOMPRESSED_ADDRESS "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"
+#define UNCOMPRESSED_ADDRESS "FeBhpvNkdtxC7K3LEVT8uqskzwC4mFYrhR"
 #define SECRET "8010b1bb119ad37d4b65a1022a314897b1b3614b345974332cb1b9582cf03536"
 #define OFF_CURVE "04ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
 

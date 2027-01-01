@@ -401,8 +401,8 @@ BC_AUTO_TEST_CASE(mnemonic__to_key__network__expected)
 {
     const mnemonic instance(words12);
     BC_CHECK(instance);
-    BC_CHECK(starts_with(instance.to_key("foo", btc_mainnet).encoded(), "xprv"));
-    BC_CHECK(starts_with(instance.to_key("bar", btc_testnet).encoded(), "tprv"));
+    BC_CHECK(starts_with(instance.to_key("foo", grs_mainnet).encoded(), "xprv"));
+    BC_CHECK(starts_with(instance.to_key("bar", grs_testnet).encoded(), "tprv"));
 }
 
 // to_seed

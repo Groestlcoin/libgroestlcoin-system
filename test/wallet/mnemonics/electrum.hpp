@@ -65,7 +65,7 @@ struct electrum_vector
     hd_private to_hd() const
     {
         const auto part = system::split(seed);
-        return { part.first, part.second, btc_mainnet.hd_prefixes() };
+        return { part.first, part.second, grs_mainnet.hd_prefixes() };
     }
 };
 

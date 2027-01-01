@@ -95,9 +95,9 @@ private:
 
 BC_AUTO_TEST_CASE(uri_reader__parse__typical_uri__test)
 {
-    const auto uri = parse("bitcoin:113Pfw4sFqN1T5kXUnKbqZHMJHN9oyjtgD?amount=0.1");
+    const auto uri = parse("groestlcoin:FVD77qoEpL3YtgmeMtK5J55fxSe7JiADJQ?amount=0.1");
     BC_REQUIRE(uri);
-    BC_REQUIRE_EQUAL(uri.payment().encoded(), "113Pfw4sFqN1T5kXUnKbqZHMJHN9oyjtgD");
+    BC_REQUIRE_EQUAL(uri.payment().encoded(), "FVD77qoEpL3YtgmeMtK5J55fxSe7JiADJQ");
     BC_REQUIRE_EQUAL(uri.amount(), 10000000u);
     BC_REQUIRE(uri.label().empty());
     BC_REQUIRE(uri.message().empty());
@@ -106,10 +106,10 @@ BC_AUTO_TEST_CASE(uri_reader__parse__typical_uri__test)
 
 BC_AUTO_TEST_CASE(uri_reader__parse__positive_scheme__test)
 {
-    BC_REQUIRE(parse("bitcoin:"));
-    BC_REQUIRE(parse("Bitcoin:"));
-    BC_REQUIRE(parse("bitcOin:"));
-    BC_REQUIRE(parse("BITCOIN:"));
+    BC_REQUIRE(parse("groestlcoin:"));
+    BC_REQUIRE(parse("GroestlCoin:"));
+    BC_REQUIRE(parse("groestlCoin:"));
+    BC_REQUIRE(parse("GROESTLCOIN:"));
 }
 
 BC_AUTO_TEST_CASE(uri_reader__parse__negative_scheme__test)
@@ -119,19 +119,19 @@ BC_AUTO_TEST_CASE(uri_reader__parse__negative_scheme__test)
 
 BC_AUTO_TEST_CASE(uri_reader__parse__positive_empty_name_parameter__test)
 {
-    BC_REQUIRE(parse("bitcoin:?"));
-    BC_REQUIRE(parse("bitcoin:?&"));
-    BC_REQUIRE(parse("bitcoin:?=y"));
-    BC_REQUIRE(parse("bitcoin:?="));
+    BC_REQUIRE(parse("groestlcoin:?"));
+    BC_REQUIRE(parse("groestlcoin:?&"));
+    BC_REQUIRE(parse("groestlcoin:?=y"));
+    BC_REQUIRE(parse("groestlcoin:?="));
 }
 
 BC_AUTO_TEST_CASE(uri_reader__parse__positive_unknown_optional_parameter__test)
 {
-    BC_REQUIRE(parse("bitcoin:?x=y"));
-    BC_REQUIRE(parse("bitcoin:?x="));
-    BC_REQUIRE(parse("bitcoin:?x"));
+    BC_REQUIRE(parse("groestlcoin:?x=y"));
+    BC_REQUIRE(parse("groestlcoin:?x="));
+    BC_REQUIRE(parse("groestlcoin:?x"));
 
-    const auto uri = parse("bitcoin:?ignore=true");
+    const auto uri = parse("groestlcoin:?ignore=true");
     BC_REQUIRE(uri);
     BC_REQUIRE(uri.address().empty());
     BC_REQUIRE_EQUAL(uri.amount(), 0u);
@@ -143,15 +143,15 @@ BC_AUTO_TEST_CASE(uri_reader__parse__positive_unknown_optional_parameter__test)
 
 BC_AUTO_TEST_CASE(uri_reader__parse__negative_unknown_required_parameter__test)
 {
-    const auto uri = parse("bitcoin:?req-ignore=false");
+    const auto uri = parse("groestlcoin:?req-ignore=false");
     BC_REQUIRE(!uri);
 }
 
 BC_AUTO_TEST_CASE(uri_reader__parse__address__test)
 {
-    const auto uri = parse("bitcoin:113Pfw4sFqN1T5kXUnKbqZHMJHN9oyjtgD");
+    const auto uri = parse("groestlcoin:FVD77qoEpL3YtgmeMtK5J55fxSe7JiADJQ");
     BC_REQUIRE(uri);
-    BC_REQUIRE_EQUAL(uri.payment().encoded(), "113Pfw4sFqN1T5kXUnKbqZHMJHN9oyjtgD");
+    BC_REQUIRE_EQUAL(uri.payment().encoded(), "FVD77qoEpL3YtgmeMtK5J55fxSe7JiADJQ");
     BC_REQUIRE_EQUAL(uri.amount(), 0u);
     BC_REQUIRE(uri.label().empty());
     BC_REQUIRE(uri.message().empty());
@@ -160,21 +160,21 @@ BC_AUTO_TEST_CASE(uri_reader__parse__address__test)
 
 BC_AUTO_TEST_CASE(uri_reader__parse__uri_encoded_address__test)
 {
-    const auto uri = parse("bitcoin:%3113Pfw4sFqN1T5kXUnKbqZHMJHN9oyjtgD");
+    const auto uri = parse("groestlcoin:%46VD77qoEpL3YtgmeMtK5J55fxSe7JiADJQ");
     BC_REQUIRE(uri);
-    BC_REQUIRE_EQUAL(uri.payment().encoded(), "113Pfw4sFqN1T5kXUnKbqZHMJHN9oyjtgD");
+    BC_REQUIRE_EQUAL(uri.payment().encoded(), "FVD77qoEpL3YtgmeMtK5J55fxSe7JiADJQ");
 }
 
 BC_AUTO_TEST_CASE(uri_reader__parse__negative_address__test)
 {
-    BC_REQUIRE(!parse("bitcoin:&"));
-    BC_REQUIRE(!parse("bitcoin:19l88"));
-    BC_REQUIRE(!parse("bitcoin:19z88"));
+    BC_REQUIRE(!parse("groestlcoin:&"));
+    BC_REQUIRE(!parse("groestlcoin:19l88"));
+    BC_REQUIRE(!parse("groestlcoin:19z88"));
 }
 
 BC_AUTO_TEST_CASE(uri_reader__parse__amount_only__test)
 {
-    const auto uri = parse("bitcoin:?amount=4.2");
+    const auto uri = parse("groestlcoin:?amount=4.2");
     BC_REQUIRE(uri);
     BC_REQUIRE(!uri.payment());
     BC_REQUIRE_EQUAL(uri.amount(), 420000000u);
@@ -185,20 +185,20 @@ BC_AUTO_TEST_CASE(uri_reader__parse__amount_only__test)
 
 BC_AUTO_TEST_CASE(uri_reader__parse__minimal_amount__test)
 {
-    const auto uri = parse("bitcoin:?amount=.");
+    const auto uri = parse("groestlcoin:?amount=.");
     BC_REQUIRE(uri);
     BC_REQUIRE_EQUAL(uri.amount(), 0u);
 }
 
 BC_AUTO_TEST_CASE(uri_reader__parse__invalid_amount__test)
 {
-    BC_REQUIRE(!parse("bitcoin:amount=4.2.1"));
-    BC_REQUIRE(!parse("bitcoin:amount=bob"));
+    BC_REQUIRE(!parse("groestlcoin:amount=4.2.1"));
+    BC_REQUIRE(!parse("groestlcoin:amount=bob"));
 }
 
 BC_AUTO_TEST_CASE(uri_reader__parse__label_only__test)
 {
-    const auto uri = parse("bitcoin:?label=test");
+    const auto uri = parse("groestlcoin:?label=test");
     BC_REQUIRE(uri);
     BC_REQUIRE(!uri.payment());
     BC_REQUIRE_EQUAL(uri.amount(), 0u);
@@ -209,31 +209,31 @@ BC_AUTO_TEST_CASE(uri_reader__parse__label_only__test)
 
 BC_AUTO_TEST_CASE(uri_reader__parse__reserved_symbol_with_lowercase_percent__test)
 {
-    const auto uri = parse("bitcoin:?label=%26%3d%6b");
+    const auto uri = parse("groestlcoin:?label=%26%3d%6b");
     BC_REQUIRE_EQUAL(uri.label(), "&=k");
 }
 
 BC_AUTO_TEST_CASE(uri_reader__parse__negative_percent_encoding__test)
 {
-    BC_REQUIRE(!parse("bitcoin:label=%3"));
-    BC_REQUIRE(!parse("bitcoin:label=%3G"));
+    BC_REQUIRE(!parse("groestlcoin:label=%3"));
+    BC_REQUIRE(!parse("groestlcoin:label=%3G"));
 }
 
 BC_AUTO_TEST_CASE(uri_reader__parse__encoded_multibyte_utf8__test)
 {
-    const auto uri = parse("bitcoin:?label=%E3%83%95");
+    const auto uri = parse("groestlcoin:?label=%E3%83%95");
     BC_REQUIRE_EQUAL(uri.label(), "フ");
 }
 
 BC_AUTO_TEST_CASE(uri_reader__parse__non_strict_encoded_multibyte_utf8_with_unencoded_label_space__test)
 {
-    const auto uri = parse("bitcoin:?label=Some テスト");
+    const auto uri = parse("groestlcoin:?label=Some テスト");
     BC_REQUIRE(uri.label().empty());
 }
 
 BC_AUTO_TEST_CASE(uri_reader__parse__message_only__test)
 {
-    const auto uri = parse("bitcoin:?message=Hi%20Alice");
+    const auto uri = parse("groestlcoin:?message=Hi%20Alice");
     BC_REQUIRE(!uri.payment());
     BC_REQUIRE_EQUAL(uri.amount(), 0u);
     BC_REQUIRE(uri.label().empty());
@@ -243,7 +243,7 @@ BC_AUTO_TEST_CASE(uri_reader__parse__message_only__test)
 
 BC_AUTO_TEST_CASE(uri_reader__parse__payment_protocol_only__test)
 {
-    const auto uri = parse("bitcoin:?r=http://www.example.com?purchase%3Dshoes");
+    const auto uri = parse("groestlcoin:?r=http://www.example.com?purchase%3Dshoes");
     BC_REQUIRE(!uri.payment());
     BC_REQUIRE_EQUAL(uri.amount(), 0u);
     BC_REQUIRE(uri.label().empty());

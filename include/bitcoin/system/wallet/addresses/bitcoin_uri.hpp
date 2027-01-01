@@ -88,6 +88,9 @@ private:
     std::map<std::string, std::string> query_;
 };
 
+/// Groestlcoin URI alias (same BIP21/BIP72 implementation).
+typedef bitcoin_uri groestlcoin_uri;
+
 } // namespace wallet
 } // namespace system
 } // namespace libbitcoin

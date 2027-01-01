@@ -29,7 +29,7 @@ namespace libbitcoin {
 namespace system {
 namespace wallet {
 
-static const auto bitcoin_scheme = "bitcoin";
+static const auto bitcoin_scheme = "groestlcoin";
 static const auto parameter_amount = "amount";
 static const auto parameter_label = "label";
 static const auto parameter_message = "message";

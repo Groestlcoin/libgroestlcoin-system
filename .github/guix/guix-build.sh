@@ -14,7 +14,7 @@ usage() {
     echo "  source   Path to the source tree" >&2
     echo "  output   Path to the output directory" >&2
     echo "  project  Project name (e.g. libbitcoin-server)" >&2
-    echo "  program  Program name (e.g. bs)" >&2
+    echo "  program  Program name (e.g. gs)" >&2
     exit 1
 }
 

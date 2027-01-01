@@ -234,7 +234,7 @@ BC_AUTO_TEST_CASE(header__to_data__writer__expected)
 BC_AUTO_TEST_CASE(header__proof__genesis_block__expected)
 {
     const chain::block block{ settings(selection::mainnet).genesis_block };
-    BC_REQUIRE_EQUAL(block.header().proof(), 0x0000000100010001);
+    BC_REQUIRE_EQUAL(block.header().proof(), chain::header::proof(0x1e0fffff));
 }
 
 // hash
@@ -242,7 +242,7 @@ BC_AUTO_TEST_CASE(header__proof__genesis_block__expected)
 BC_AUTO_TEST_CASE(header__difficulty__genesis_block__expected)
 {
     const chain::block block{ settings(selection::mainnet).genesis_block };
-    BC_REQUIRE_EQUAL(block.header().difficulty(), 1.0);
+    BC_REQUIRE_EQUAL(block.header().difficulty(), 0.00024413713253701452);
 }
 
 // validation (public)
@@ -280,16 +280,7 @@ BC_AUTO_TEST_CASE(header__is_invalid_proof_of_work__hash_greater_bits__true)
 BC_AUTO_TEST_CASE(header__is_invalid_proof_of_work__hash_less_than_bits_false)
 {
     const settings settings(selection::mainnet);
-    const accessor instance
-    {
-        4,
-        base16_hash("000000000000000003ddc1e929e2944b8b0039af9aa0d826c480a83d8b39c373"),
-        base16_hash("a6cb0b0d6531a71abe2daaa4a991e5498e1b6b0b51549568d0f9d55329b905df"),
-        1474388414,
-        402972254,
-        2842832236
-    };
-
+    const accessor instance{ settings.genesis_block.header().to_data() };
     BC_REQUIRE(!instance.is_invalid_proof_of_work(settings.proof_of_work_limit, false));
 }
 
@@ -366,7 +357,7 @@ BC_AUTO_TEST_CASE(header__is_futuristic_timestamp__maximum_timestamp_at_2106__fa
 BC_AUTO_TEST_CASE(header__is_invalid_proof_of_work__per_call_limits__expected)
 {
     const settings settings(selection::mainnet);
-    const accessor instance{ 1, hash_digest{}, hash_digest{}, 1, 0x207fffff, 0 };
+    const accessor instance{ 1, hash_digest{}, hash_digest{}, 1, 0x207fffff, 1 };
     BC_REQUIRE(!instance.is_invalid_proof_of_work(0x207fffff, false));
     BC_REQUIRE(instance.is_invalid_proof_of_work(settings.proof_of_work_limit, false));
 }
@@ -376,14 +367,14 @@ BC_AUTO_TEST_CASE(header__is_invalid_proof_of_work__per_call_limits__expected)
 
 BC_AUTO_TEST_CASE(header__check__easy_bits__block_success)
 {
-    const header instance{ 1, hash_digest{}, hash_digest{}, 1, 0x207fffff, 0 };
+    const header instance{ 1, hash_digest{}, hash_digest{}, 1, 0x207fffff, 1 };
     const code ec = instance.check(7200, 0x207fffff, false);
     BC_REQUIRE_EQUAL(ec, error::block_success);
 }
 
 BC_AUTO_TEST_CASE(header__check__futuristic_timestamp__futuristic_timestamp)
 {
-    const header instance{ 1, hash_digest{}, hash_digest{}, max_uint32, 0x207fffff, 0 };
+    const header instance{ 1, hash_digest{}, hash_digest{}, max_uint32, 0x207fffff, 1 };
     const code ec = instance.check(7200, 0x207fffff, false);
     BC_REQUIRE_EQUAL(ec, error::futuristic_timestamp);
 }

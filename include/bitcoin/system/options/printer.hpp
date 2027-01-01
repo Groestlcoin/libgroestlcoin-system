@@ -72,7 +72,7 @@ public:
     /// Construct instance of printer class.
     /// options      Populated command line options metadata.
     /// arguments    Populated command line arguments metadata.
-    /// application  This application (e.g. 'bx').
+    /// application  This application (e.g. 'gx').
     /// description  This command description (e.g. 'Convert BTC').
     /// command      This command (e.g. 'btc').
     printer(const options_metadata& options,

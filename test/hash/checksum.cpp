@@ -56,10 +56,10 @@ BC_AUTO_TEST_CASE(checksum__insert_checksum__empty__expected)
 {
     data_array<checksum_default_size> data;
     insert_checksum(data);
-    BC_REQUIRE_EQUAL(data[0], 0x5du);
-    BC_REQUIRE_EQUAL(data[1], 0xf6u);
-    BC_REQUIRE_EQUAL(data[2], 0xe0u);
-    BC_REQUIRE_EQUAL(data[3], 0xe2u);
+    BC_REQUIRE_EQUAL(data[0], 0xfdu);
+    BC_REQUIRE_EQUAL(data[1], 0xfbu);
+    BC_REQUIRE_EQUAL(data[2], 0x14u);
+    BC_REQUIRE_EQUAL(data[3], 0xd3u);
 }
 
 BC_AUTO_TEST_CASE(checksum__insert_checksum__not_empty__expected)
@@ -72,19 +72,19 @@ BC_AUTO_TEST_CASE(checksum__insert_checksum__not_empty__expected)
     BC_REQUIRE_EQUAL(data[3], 0u);
     BC_REQUIRE_EQUAL(data[4], 0u);
     BC_REQUIRE_EQUAL(data[5], 0x79u);
-    BC_REQUIRE_EQUAL(data[6], 0x01u);
-    BC_REQUIRE_EQUAL(data[7], 0xafu);
-    BC_REQUIRE_EQUAL(data[8], 0x93u);
+    BC_REQUIRE_EQUAL(data[6], 0x5au);
+    BC_REQUIRE_EQUAL(data[7], 0xf7u);
+    BC_REQUIRE_EQUAL(data[8], 0xf8u);
 }
 
 BC_AUTO_TEST_CASE(checksum__insert_checksum_data_loaf__empty__expected)
 {
     data_array<0> data;
     const auto out = insert_checksum<checksum_default_size>({ { data } });
-    BC_REQUIRE_EQUAL(out[0], 0x5du);
-    BC_REQUIRE_EQUAL(out[1], 0xf6u);
-    BC_REQUIRE_EQUAL(out[2], 0xe0u);
-    BC_REQUIRE_EQUAL(out[3], 0xe2u);
+    BC_REQUIRE_EQUAL(out[0], 0xfdu);
+    BC_REQUIRE_EQUAL(out[1], 0xfbu);
+    BC_REQUIRE_EQUAL(out[2], 0x14u);
+    BC_REQUIRE_EQUAL(out[3], 0xd3u);
 }
 
 BC_AUTO_TEST_CASE(checksum__insert_checksum_data_loaf__not_empty__expected)
@@ -97,9 +97,9 @@ BC_AUTO_TEST_CASE(checksum__insert_checksum_data_loaf__not_empty__expected)
     BC_REQUIRE_EQUAL(out[3], 0u);
     BC_REQUIRE_EQUAL(out[4], 0u);
     BC_REQUIRE_EQUAL(out[5], 0x79u);
-    BC_REQUIRE_EQUAL(out[6], 0x01u);
-    BC_REQUIRE_EQUAL(out[7], 0xafu);
-    BC_REQUIRE_EQUAL(out[8], 0x93u);
+    BC_REQUIRE_EQUAL(out[6], 0x5au);
+    BC_REQUIRE_EQUAL(out[7], 0xf7u);
+    BC_REQUIRE_EQUAL(out[8], 0xf8u);
 }
 
 BC_AUTO_TEST_CASE(checksum__insert_checksum_data_loaf__maximum_checksum__expected)
@@ -113,7 +113,7 @@ BC_AUTO_TEST_CASE(checksum__insert_checksum_data_loaf__maximum_checksum__expecte
     BC_REQUIRE_EQUAL(out[3], 0u);
     BC_REQUIRE_EQUAL(out[4], 0u);
     BC_REQUIRE_EQUAL(out[5], 0x79u);
-    BC_REQUIRE_EQUAL(out[36], 0xf3);
+    BC_REQUIRE_EQUAL(out[36], 0x51u);
 }
 
 // append_checksum
@@ -137,10 +137,10 @@ BC_AUTO_TEST_CASE(checksum__append_checksum__empty__expected)
 {
     data_chunk out;
     append_checksum(out);
-    BC_REQUIRE_EQUAL(out[0], 0x5du);
-    BC_REQUIRE_EQUAL(out[1], 0xf6u);
-    BC_REQUIRE_EQUAL(out[2], 0xe0u);
-    BC_REQUIRE_EQUAL(out[3], 0xe2u);
+    BC_REQUIRE_EQUAL(out[0], 0xfdu);
+    BC_REQUIRE_EQUAL(out[1], 0xfbu);
+    BC_REQUIRE_EQUAL(out[2], 0x14u);
+    BC_REQUIRE_EQUAL(out[3], 0xd3u);
 }
 
 BC_AUTO_TEST_CASE(checksum__append_checksum__zeros__expected)
@@ -153,9 +153,9 @@ BC_AUTO_TEST_CASE(checksum__append_checksum__zeros__expected)
     BC_REQUIRE_EQUAL(out[3], 0u);
     BC_REQUIRE_EQUAL(out[4], 0u);
     BC_REQUIRE_EQUAL(out[5], 0x79u);
-    BC_REQUIRE_EQUAL(out[6], 0x01u);
-    BC_REQUIRE_EQUAL(out[7], 0xafu);
-    BC_REQUIRE_EQUAL(out[8], 0x93u);
+    BC_REQUIRE_EQUAL(out[6], 0x5au);
+    BC_REQUIRE_EQUAL(out[7], 0xf7u);
+    BC_REQUIRE_EQUAL(out[8], 0xf8u);
 }
 
 BC_AUTO_TEST_CASE(checksum__append_checksum_data_loaf__zeros__expected)
@@ -169,9 +169,9 @@ BC_AUTO_TEST_CASE(checksum__append_checksum_data_loaf__zeros__expected)
     BC_REQUIRE_EQUAL(value[3], 0u);
     BC_REQUIRE_EQUAL(value[4], 0u);
     BC_REQUIRE_EQUAL(value[5], 0x79u);
-    BC_REQUIRE_EQUAL(value[6], 0x01u);
-    BC_REQUIRE_EQUAL(value[7], 0xafu);
-    BC_REQUIRE_EQUAL(value[8], 0x93u);
+    BC_REQUIRE_EQUAL(value[6], 0x5au);
+    BC_REQUIRE_EQUAL(value[7], 0xf7u);
+    BC_REQUIRE_EQUAL(value[8], 0xf8u);
 }
 
 // verify_checksum<>

@@ -36,11 +36,11 @@ static_assert(max_uint8 - max_recovery_id >= magic_uncompressed);
 hash_digest hash_message(const data_slice& message) NOEXCEPT
 {
     // This is a specified magic prefix.
-    static const std::string prefix("Bitcoin Signed Message:\n");
+    static const std::string prefix("GroestlCoin Signed Message:\n");
 
     hash_digest hash{};
     stream::out::fast stream{ hash };
-    hash::sha256x2::fast sink(stream);
+    hash::sha256::fast sink(stream);
     sink.write_string(prefix);
     sink.write_variable(message.size());
     sink.write_bytes(message);

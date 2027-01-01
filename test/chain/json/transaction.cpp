@@ -27,7 +27,7 @@ BC_AUTO_TEST_CASE(transaction__json__conversions__expected)
     const std::string_view text
     {
         "{"
-            R"("hash":"6d74f0162f9c7a3be99cb60cca0c658f3e19fb3462f4c9731d5a0b7495183335",)"
+            R"("hash":"ccbccbc38e94d2e052264198d8107f38f28ab3eead62b274ed8c1816a8b16230",)"
             R"("version":42,)"
             R"("inputs":)"
             "["
@@ -135,11 +135,11 @@ BC_AUTO_TEST_CASE(transaction__bitcoind__witness_coinbase_840000__size_and_witne
     const auto& object = value.as_object();
 
     BC_REQUIRE_EQUAL(object.at("txid").as_string(),
-        "a0db149ace545beabbd87a8d6b20ffd6aa3b5a50e58add49a3d435f898c272cf");
+        "d858190a5f6521720e0868fd6d2ac48454a9598cf7c5aa8b1152cbccf6ae46fd");
 
     // Witnessed hash, not the coinbase's null wtxid.
     BC_REQUIRE_EQUAL(object.at("hash").as_string(),
-        "ba2a2a86efa306684a88b6e0cdb8abf25d9f66e6a851c9b9c67f25640cdacac8");
+        "ada1467f35e19d3ab5548c34ef82a53d4bfc1b7cd584951d6a9737225afc5eab");
 
     BC_REQUIRE_EQUAL(object.at("size").to_number<uint64_t>(), 316u);
     BC_REQUIRE_EQUAL(object.at("vsize").to_number<uint64_t>(), 289u);

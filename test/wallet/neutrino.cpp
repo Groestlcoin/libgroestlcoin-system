@@ -1441,9 +1441,9 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_54503__success)
 
     const prevout_data::list metadata
     {
-        { base16_hash("b4cf04be3d741d17932fb615532ab26668c5407fde7d4aaf7ef63e0da7970f97"), 0u, base16_hash("612593fee6de1da7e9081b40248353d2084ee597093d1dc720093b527c9d618e"), 0u, 0u, base16_chunk("76a914f2295d6917611afbb2015ae10725fd3d93cc58aa88ac") },
-        { base16_hash("d110582b821b63959bd9a712b0aa160733d851244f84c7c3622f52622bc244e1"), 0u, base16_hash("01018dbd32f9438b459ef3abc4c03de3e5c58f0ca94c5cbb210789fc10c9f928"), 1u, 0u, base16_chunk("76a914f2295d6917611afbb2015ae10725fd3d93cc58aa88ac") },
-        { base16_hash("af3dd7d35132d3a4e6b283ae0ea42a1832187eb95f1974ba255a45f42962cb3b"), 0u, base16_hash("5e77c1356162019ffc51449078da99164eb765fc723c08bfb1a20080bda40053"), 0u, 0u, base16_chunk("76a91445e57901210a073630ab3c2b0f08cbb57c20d77788ac") }
+        { base16_hash("a10b2ba5519dd0fc627c337271ed3c4e3351d2c8771d4c04b3e52e2bf137c3c4"), 0u, base16_hash("b0072c9a72336fca92510bd5ba27aa8fd1c5ea5e0e181a37476df9b538dea4f3"), 0u, 0u, base16_chunk("76a914f2295d6917611afbb2015ae10725fd3d93cc58aa88ac") },
+        { base16_hash("85d4dd5b016468f35dbe38787574036e6fe9ee52f3188f3bf9729561219f1bc4"), 0u, base16_hash("096d46de401b31cb9236afba3615df352eee5d4b41965b8f41f047c579a85eab"), 1u, 0u, base16_chunk("76a914f2295d6917611afbb2015ae10725fd3d93cc58aa88ac") },
+        { base16_hash("f1c6f6adf109bb6666ea89a826409a7384b6dca5bbb6776d248c5ffb7d2de8c8"), 0u, base16_hash("7b56e942caf85e504dbc56782e1ed9261d75f15e217eea1a466e92fcaccfb0da"), 0u, 0u, base16_chunk("76a91445e57901210a073630ab3c2b0f08cbb57c20d77788ac") }
     };
 
     BC_REQUIRE(add_metadata(metadata, validated_block));
@@ -1451,7 +1451,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_54503__success)
     data_chunk result;
     BC_REQUIRE(neutrino::compute_filter(result, validated_block));
 
-    const auto expected_filter = base16_chunk("06294070f18c8b0ff84b92738259ca89b4");
+    const auto expected_filter = base16_chunk("0603ce8151ffe8b325443ef116b8694900");
     BC_REQUIRE_EQUAL(result, expected_filter);
 
     data_chunk view_result;
@@ -2838,38 +2838,38 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_54499__success)
 
     const prevout_data::list metadata
     {
-        { base16_hash("01018dbd32f9438b459ef3abc4c03de3e5c58f0ca94c5cbb210789fc10c9f928"), 0u, null_hash, 0u, 1000000000u, base16_chunk("76a9140fe23a9f788e094162ef8c187c6bab5398167bc288ac") },
-        { base16_hash("cd165d61a02275953f807cde46612f12f237698007becdf04654625141ace7be"), 0u, null_hash, 1u, 26684929999u, base16_chunk("76a9147585eddbafddeb5e09dca5c75a437f139fdf4b8f88ac") },
-        { base16_hash("46ed65fae8c311ecd72d494be97fca25f4d4d4eeda8c586eec138a53dc330a5c"), 0u, null_hash, 1u, 100000000u, base16_chunk("76a91470d9bae2bd8a75c158c99b26b832549ea2d8e74f88ac") },
-        { base16_hash("8cbee06050b463d435a734e76aca1c4c50ae201d04660e93760ffcf5907042e6"), 0u, null_hash, 0u, 98799999u, base16_chunk("76a914093ff32b9c19df316a50b108b1c69eee5e05ba6888ac") },
-        { base16_hash("e4f01a73cf66e9ab72fa31a6d7319369bffd615ea296a03e61af8d3c583ec7b6"), 0u, null_hash, 1u, 3699499999u, base16_chunk("76a9148e41a824970dfe29408cdb02b5b3a63eb7fd964388ac") },
-        { base16_hash("4563afe5ef1b08041aebb99017efac525b14ed434a4e84abe5b97ca9684f3270"), 0u, null_hash, 0u, 100000000u, base16_chunk("76a91445e57901210a073630ab3c2b0f08cbb57c20d77788ac") },
-        { base16_hash("4563afe5ef1b08041aebb99017efac525b14ed434a4e84abe5b97ca9684f3270"), 1u, null_hash, 0u, 100000000u, base16_chunk("76a91470d9bae2bd8a75c158c99b26b832549ea2d8e74f88ac") },
-        { base16_hash("31c35d8638f754e1f0eae33850ad841e9d2f045efdfb957ee2be7a53726cc6d8"), 0u, null_hash, 0u, 100000000u, base16_chunk("76a91445e57901210a073630ab3c2b0f08cbb57c20d77788ac") },
-        { base16_hash("31c35d8638f754e1f0eae33850ad841e9d2f045efdfb957ee2be7a53726cc6d8"), 1u, null_hash, 1u, 99900000u, base16_chunk("76a91470ed37a176fa31a417ac4342629fd2436626b67488ac") },
-        { base16_hash("74ac2e6cfd5da46c2a9b11ad8b036fe8f44ab92a121577ec2c36c3dd18a69138"), 0u, null_hash, 0u, 100000000u, base16_chunk("76a91445e57901210a073630ab3c2b0f08cbb57c20d77788ac") },
-        { base16_hash("74ac2e6cfd5da46c2a9b11ad8b036fe8f44ab92a121577ec2c36c3dd18a69138"), 1u, null_hash, 1u, 99800000u, base16_chunk("76a9147705a7a8dc42bfb549faa3253ed13a03fe42c21588ac") },
-        { base16_hash("b9191a4327768308210a12aefca163909a6118e0a7a28b672637c7f9be7bec32"), 0u, null_hash, 0u, 99700000u, base16_chunk("76a9148c66db3c6265f127498084e7fe58abb97a0ff6cb88ac") },
-        { base16_hash("b9191a4327768308210a12aefca163909a6118e0a7a28b672637c7f9be7bec32"), 1u, null_hash, 1u, 100000000u, base16_chunk("76a91445e57901210a073630ab3c2b0f08cbb57c20d77788ac") },
-        { base16_hash("7cb1ac50ca2e4d9c21643a90980cd0b35a78d65eb78825b0840818efa0bdb6f2"), 0u, null_hash, 0u, 99600000u, base16_chunk("76a9144bc5d5b68950619e52797622a38fcec17caf2cfa88ac") },
-        { base16_hash("7cb1ac50ca2e4d9c21643a90980cd0b35a78d65eb78825b0840818efa0bdb6f2"), 1u, null_hash, 1u, 100000000u, base16_chunk("76a91445e57901210a073630ab3c2b0f08cbb57c20d77788ac") },
-        { base16_hash("317b710f36715ce57ea326eeb70226232d76a185546032c15d3c90b527648a34"), 0u, null_hash, 0u, 99500000u, base16_chunk("76a9143e766efd724a4de9950950f34e2d91c890bddc9588ac") },
-        { base16_hash("317b710f36715ce57ea326eeb70226232d76a185546032c15d3c90b527648a34"), 1u, null_hash, 1u, 100000000u, base16_chunk("76a91445e57901210a073630ab3c2b0f08cbb57c20d77788ac") },
-        { base16_hash("1fbb610faf215b017bf1f056e036d44ddd3b6c194b5c2d15f3a806bd38af07d4"), 0u, null_hash, 0u, 99400000u, base16_chunk("76a91498080ef934beb096af4ac7d90c6533db5c126d1588ac") },
-        { base16_hash("1fbb610faf215b017bf1f056e036d44ddd3b6c194b5c2d15f3a806bd38af07d4"), 1u, null_hash, 1u, 100000000u, base16_chunk("76a91445e57901210a073630ab3c2b0f08cbb57c20d77788ac") },
-        { base16_hash("52f1d4822ae631fc289fb49a7965580656fec25fa217e233fc08b0671f57cf0a"), 0u, null_hash, 0u, 100000000u, base16_chunk("76a91445e57901210a073630ab3c2b0f08cbb57c20d77788ac") },
-        { base16_hash("52f1d4822ae631fc289fb49a7965580656fec25fa217e233fc08b0671f57cf0a"), 1u, null_hash, 1u, 99300000u, base16_chunk("76a9146e3158b43777301c4ca852160047a3d6a63e3a7b88ac") },
-        { base16_hash("5e77c1356162019ffc51449078da99164eb765fc723c08bfb1a20080bda40053"), 0u, null_hash, 0u, 99200000u, base16_chunk("76a91475ead4cb03aff9bb395c2e4f29c227450e34289888ac") },
-        { base16_hash("5e77c1356162019ffc51449078da99164eb765fc723c08bfb1a20080bda40053"), 1u, null_hash, 1u, 100000000u, base16_chunk("76a91445e57901210a073630ab3c2b0f08cbb57c20d77788ac") },
-        { base16_hash("37976821d10ba9d7e96f268e2bc005bb4dcc73e0f08fe46b612278e2b8586bb9"), 0u, null_hash, 0u, 899950000u, base16_chunk("76a91429911c1fbf60604b99d27082c2124e55cce11fbb88ac") },
-        { base16_hash("9347d6b5dc828476a8e830c6be764d0e125eb2e8bd03078a5c62895448d4ac1c"), 0u, null_hash, 0u, 799900000u, base16_chunk("76a914955dad7ac20a0e1d85e6428ede415c245f48719588ac") },
-        { base16_hash("64690f31edcc7d7f69d7cf417916351bf4ec133031a149fca58dc294fbf1da86"), 0u, null_hash, 1u, 699850000u, base16_chunk("76a9142621344f600b9bed2f330d695a4c5e45591a613088ac") },
-        { base16_hash("335a4e5cb3647e0e140372750d49b2b633495de9f85edbe42728dbd83146026f"), 0u, null_hash, 1u, 599800000u, base16_chunk("76a9145cd1b1ae6e1f8671e66b54f06446b19cc6baeec888ac") },
-        { base16_hash("612593fee6de1da7e9081b40248353d2084ee597093d1dc720093b527c9d618e"), 0u, null_hash, 1u, 499750000u, base16_chunk("76a9140f694e25932910a03ab4e2d25d05192e9d84c24288ac") },
-        { base16_hash("67c73721d83ae9cd0becdc9e7fdb7e50fcc8ddcfdfe6f73ce02929bb0c75bdbb"), 0u, null_hash, 1u, 399700000u, base16_chunk("76a914d8d5238df70cc86c48a9c332a103ba72080667da88ac") },
-        { base16_hash("0086bad73c94660c8bd6bec2526b71a9d5af5aeccde3ba5e21edecab3327edbc"), 0u, null_hash, 0u, 299650000u, base16_chunk("76a9144390bb02b50e93fca3186b00a09193f342cc909888ac") },
-        { base16_hash("a6ccd4f9bfd5540f2ff34253dfd4d0704748e112baaf1518ec18427f422d5f17"), 0u, null_hash, 1u, 100000000u, base16_chunk("76a914f2295d6917611afbb2015ae10725fd3d93cc58aa88ac") },
-        { base16_hash("0271d716bb72459c682d8cd1b8b65cff80891c8124cb508304f2f2f84e48a13a"), 0u, null_hash, 0u, 199600000u, base16_chunk("76a91434fb159d8365bcf1613f6cfd42b269b130edbe6e88ac") }
+        { base16_hash("096d46de401b31cb9236afba3615df352eee5d4b41965b8f41f047c579a85eab"), 0u, null_hash, 0u, 1000000000u, base16_chunk("76a9140fe23a9f788e094162ef8c187c6bab5398167bc288ac") },
+        { base16_hash("c382aba3191701429e3b4341f38465597d22d871562558a27476e98bc8641f1b"), 0u, null_hash, 1u, 26684929999u, base16_chunk("76a9147585eddbafddeb5e09dca5c75a437f139fdf4b8f88ac") },
+        { base16_hash("58dc70e67c7d4ef73260014acb6982264dd0c0de8ca19466347e83191ce4ccc5"), 0u, null_hash, 1u, 100000000u, base16_chunk("76a91470d9bae2bd8a75c158c99b26b832549ea2d8e74f88ac") },
+        { base16_hash("5634a55beeed9d67d4d5212353952cc20719719a9d707e83f47e95a2b3830a4c"), 0u, null_hash, 0u, 98799999u, base16_chunk("76a914093ff32b9c19df316a50b108b1c69eee5e05ba6888ac") },
+        { base16_hash("57b0275c1c38953d6ffda5692d1d6b5b6e1ac38a37d879591dc2b3c48894eb5b"), 0u, null_hash, 1u, 3699499999u, base16_chunk("76a9148e41a824970dfe29408cdb02b5b3a63eb7fd964388ac") },
+        { base16_hash("6da770c3b1dfa777f09d24701be7a97472a95a6be1fd5b9b84d49e592cc4b936"), 0u, null_hash, 0u, 100000000u, base16_chunk("76a91445e57901210a073630ab3c2b0f08cbb57c20d77788ac") },
+        { base16_hash("6da770c3b1dfa777f09d24701be7a97472a95a6be1fd5b9b84d49e592cc4b936"), 1u, null_hash, 0u, 100000000u, base16_chunk("76a91470d9bae2bd8a75c158c99b26b832549ea2d8e74f88ac") },
+        { base16_hash("ec56e7c0c9c92767c81882beb9ec9e566f506d7b37f947d9d3c407d863c1f930"), 0u, null_hash, 0u, 100000000u, base16_chunk("76a91445e57901210a073630ab3c2b0f08cbb57c20d77788ac") },
+        { base16_hash("ec56e7c0c9c92767c81882beb9ec9e566f506d7b37f947d9d3c407d863c1f930"), 1u, null_hash, 1u, 99900000u, base16_chunk("76a91470ed37a176fa31a417ac4342629fd2436626b67488ac") },
+        { base16_hash("cf25c18fa2cfec6894ef90a6c65216307ebeccf05e35d8a98a70f5f9f81d8c28"), 0u, null_hash, 0u, 100000000u, base16_chunk("76a91445e57901210a073630ab3c2b0f08cbb57c20d77788ac") },
+        { base16_hash("cf25c18fa2cfec6894ef90a6c65216307ebeccf05e35d8a98a70f5f9f81d8c28"), 1u, null_hash, 1u, 99800000u, base16_chunk("76a9147705a7a8dc42bfb549faa3253ed13a03fe42c21588ac") },
+        { base16_hash("f3e156459debfc8433c0fb88d1bdf5c349bf29a922a0ef252a73eabe300806d1"), 0u, null_hash, 0u, 99700000u, base16_chunk("76a9148c66db3c6265f127498084e7fe58abb97a0ff6cb88ac") },
+        { base16_hash("f3e156459debfc8433c0fb88d1bdf5c349bf29a922a0ef252a73eabe300806d1"), 1u, null_hash, 1u, 100000000u, base16_chunk("76a91445e57901210a073630ab3c2b0f08cbb57c20d77788ac") },
+        { base16_hash("983d64ba03c090df600b26b9ac4e2a37d65c10d5d342ffb6e485deac407fe2b1"), 0u, null_hash, 0u, 99600000u, base16_chunk("76a9144bc5d5b68950619e52797622a38fcec17caf2cfa88ac") },
+        { base16_hash("983d64ba03c090df600b26b9ac4e2a37d65c10d5d342ffb6e485deac407fe2b1"), 1u, null_hash, 1u, 100000000u, base16_chunk("76a91445e57901210a073630ab3c2b0f08cbb57c20d77788ac") },
+        { base16_hash("64e7168e568940e2db2dad5cf1ac3eb90f04d57b41bcb9deb1adbaf4889c7827"), 0u, null_hash, 0u, 99500000u, base16_chunk("76a9143e766efd724a4de9950950f34e2d91c890bddc9588ac") },
+        { base16_hash("64e7168e568940e2db2dad5cf1ac3eb90f04d57b41bcb9deb1adbaf4889c7827"), 1u, null_hash, 1u, 100000000u, base16_chunk("76a91445e57901210a073630ab3c2b0f08cbb57c20d77788ac") },
+        { base16_hash("17a08241164b2b80a0be5027acaf689e44e5418d8e84a5224fd195fb176f55ea"), 0u, null_hash, 0u, 99400000u, base16_chunk("76a91498080ef934beb096af4ac7d90c6533db5c126d1588ac") },
+        { base16_hash("17a08241164b2b80a0be5027acaf689e44e5418d8e84a5224fd195fb176f55ea"), 1u, null_hash, 1u, 100000000u, base16_chunk("76a91445e57901210a073630ab3c2b0f08cbb57c20d77788ac") },
+        { base16_hash("2b96e7ca6c7453b21ef3bfd841fe287a882a19dc2dbbf4d2d3722c99466f32b0"), 0u, null_hash, 0u, 100000000u, base16_chunk("76a91445e57901210a073630ab3c2b0f08cbb57c20d77788ac") },
+        { base16_hash("2b96e7ca6c7453b21ef3bfd841fe287a882a19dc2dbbf4d2d3722c99466f32b0"), 1u, null_hash, 1u, 99300000u, base16_chunk("76a9146e3158b43777301c4ca852160047a3d6a63e3a7b88ac") },
+        { base16_hash("7b56e942caf85e504dbc56782e1ed9261d75f15e217eea1a466e92fcaccfb0da"), 0u, null_hash, 0u, 99200000u, base16_chunk("76a91475ead4cb03aff9bb395c2e4f29c227450e34289888ac") },
+        { base16_hash("7b56e942caf85e504dbc56782e1ed9261d75f15e217eea1a466e92fcaccfb0da"), 1u, null_hash, 1u, 100000000u, base16_chunk("76a91445e57901210a073630ab3c2b0f08cbb57c20d77788ac") },
+        { base16_hash("d9601cdda9761884ae4d6b55df626365d3acec062d8f85c963f2ba3635f3646b"), 0u, null_hash, 0u, 899950000u, base16_chunk("76a91429911c1fbf60604b99d27082c2124e55cce11fbb88ac") },
+        { base16_hash("aa5ce962eeb8b4a97bf2d0b7d75da975c9ee8c15f82472518f6a59b290d6b2af"), 0u, null_hash, 0u, 799900000u, base16_chunk("76a914955dad7ac20a0e1d85e6428ede415c245f48719588ac") },
+        { base16_hash("2e1ecf9256328c27dba4c7f93b571f4a954d75da3cad7f9f3aa7701587bc450e"), 0u, null_hash, 1u, 699850000u, base16_chunk("76a9142621344f600b9bed2f330d695a4c5e45591a613088ac") },
+        { base16_hash("7388ff393910a219667c7241e427f1552e7fe278b7c5593973b5e355f2d59ccf"), 0u, null_hash, 1u, 599800000u, base16_chunk("76a9145cd1b1ae6e1f8671e66b54f06446b19cc6baeec888ac") },
+        { base16_hash("b0072c9a72336fca92510bd5ba27aa8fd1c5ea5e0e181a37476df9b538dea4f3"), 0u, null_hash, 1u, 499750000u, base16_chunk("76a9140f694e25932910a03ab4e2d25d05192e9d84c24288ac") },
+        { base16_hash("65759633c949cea9505ebdcf21eb5e38f8374becc82791c6263522435659b5d7"), 0u, null_hash, 1u, 399700000u, base16_chunk("76a914d8d5238df70cc86c48a9c332a103ba72080667da88ac") },
+        { base16_hash("3fb7b1baa843b7a0c9f0065b84a8d25fe913f8fb86ab11f53d0d14c0d1973410"), 0u, null_hash, 0u, 299650000u, base16_chunk("76a9144390bb02b50e93fca3186b00a09193f342cc909888ac") },
+        { base16_hash("289b6683ccbcc53fc1fa58f8c08c81a6007b2b3049186020957409d1fd3436f5"), 0u, null_hash, 1u, 100000000u, base16_chunk("76a914f2295d6917611afbb2015ae10725fd3d93cc58aa88ac") },
+        { base16_hash("558af3d0169e29e4b2d2163cd242aa635023bf4a6fb7af5a7ed5d470913aae29"), 0u, null_hash, 0u, 199600000u, base16_chunk("76a91434fb159d8365bcf1613f6cfd42b269b130edbe6e88ac") }
     };
 
     BC_REQUIRE(add_metadata(metadata, validated_block));
@@ -2877,7 +2877,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_54499__success)
     data_chunk result;
     BC_REQUIRE(neutrino::compute_filter(result, validated_block));
 
-    const auto expected_filter = base16_chunk("1c275e3182d7d12a3bde9c34441fddffd314e1600dc25e30bfdcecdc40a35594e1561678bd8cac799f9fd001c2f8dfd2d4c909755e5a6bdc7731c39e00b8f73326e1508039cff3bc39d000");
+    const auto expected_filter = base16_chunk("1ce44d8eedc38647057b15912bd28dfc970844183da6052a81ecfff63be401ec9f634cee1d6f41a65122088070313387ec8862d44875df676523e2b9652f004f1c65df1ef19d23101514c4");
     BC_REQUIRE_EQUAL(result, expected_filter);
 
     data_chunk view_result;
@@ -2890,7 +2890,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_0__success)
 {
     // const auto expected_block_hash = base16_hash("000000000933ea01ad0ee984209779baaec3ced90fa3f408719526f8d77f4943");
 
-    const auto expected_filter = base16_chunk("019dfca8");
+    const auto expected_filter = base16_chunk("017d40c0");
 
     const auto raw_block = base16_chunk(
         "01000000000000000000000000000000000000000000000000000000000000000000"
@@ -2923,7 +2923,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_2__success)
 {
     // const auto expected_block_hash = base16_hash("000000006c02c8ea6e4ff69651f7fcde348fb9d557a06e6957b65552002a7820");
 
-    const auto expected_filter = base16_chunk("0174a170");
+    const auto expected_filter = base16_chunk("012901d0");
 
     const auto raw_block = base16_chunk(
         "0100000006128e87be8b1b4dea47a7247d5528d2702c96826c7a648497e773b80000"
@@ -2953,7 +2953,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_3__success)
 {
     // const auto expected_block_hash = base16_hash("000000008b896e272758da5297bcd98fdc6d97c9b765ecec401e286dc1fdbe10");
 
-    const auto expected_filter = base16_chunk("016cf7a0");
+    const auto expected_filter = base16_chunk("011416c0");
 
     const auto raw_block = base16_chunk(
         "0100000020782a005255b657696ea057d5b98f34defcf75196f64f6eeac8026c0000"
@@ -2983,7 +2983,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_15007__success)
 {
     // const auto expected_block_hash = base16_hash("0000000038c44c703bae0f98cdd6bf30922326340a5996cc692aaae8bacf47ad");
 
-    const auto expected_filter = base16_chunk("013c3710");
+    const auto expected_filter = base16_chunk("01232a60");
 
     const auto raw_block = base16_chunk(
         "0100000002394092aa378fe35d7e9ac79c869b975c4de4374cd75eb5484b0e1e0000"
@@ -3074,8 +3074,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_49291__success)
 {
     // const auto expected_block_hash = base16_hash("0000000018b07dca1b28b4b5a119f6d6e71698ce1ed96f143f54179ce177a19c");
 
-    const auto expected_filter = base16_chunk(
-        "0afbc2920af1b027f31f87b592276eb4c32094bb4d3697021b4c6380");
+    const auto expected_filter = base16_chunk("0aa4dbad15c7af69970bc0a93b4024b99854fcab2468b0b0fcb03c80");
 
     const auto raw_block = base16_chunk(
         "02000000abfaf47274223ca2fea22797e44498240e482cb4c2f2baea088962f80000"
@@ -3132,7 +3131,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_49291__success)
     const prevout_data::list metadata
     {
         {
-            base16_hash("4852fe372ff7534c16713b3146bbc1e86379c70bea4d5c02fb1fa0112980a081"),
+            base16_hash("422accdc19fcf0784c1ff5b331ef6863a0320cef3609812969cea8934cffed10"),
             0u,
             base16_hash("ff80fe4937e2de16411c3a2bc534d661dc8b4f8aad75e6fbc4b1ec6060d9ef1c"),
             0u,
@@ -3140,7 +3139,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_49291__success)
             base16_chunk("5221033423007d8f263819a2e42becaaf5b06f34cb09919e06304349d950668209eaed21021d69e2b68c3960903b702af7829fadcd80bd89b158150c85c4a75b2c8cb9c39452ae")
         },
         {
-            base16_hash("4852fe372ff7534c16713b3146bbc1e86379c70bea4d5c02fb1fa0112980a081"),
+            base16_hash("422accdc19fcf0784c1ff5b331ef6863a0320cef3609812969cea8934cffed10"),
             1u,
             base16_hash("ff80fe4937e2de16411c3a2bc534d661dc8b4f8aad75e6fbc4b1ec6060d9ef1c"),
             2u,
@@ -3148,7 +3147,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_49291__success)
             base16_chunk("52210279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f8179821021d69e2b68c3960903b702af7829fadcd80bd89b158150c85c4a75b2c8cb9c39452ae")
         },
         {
-            base16_hash("4852fe372ff7534c16713b3146bbc1e86379c70bea4d5c02fb1fa0112980a081"),
+            base16_hash("422accdc19fcf0784c1ff5b331ef6863a0320cef3609812969cea8934cffed10"),
             2u,
             base16_hash("72825c94f6d3d6bb0560b0a9cc679c4a3490ac8887cfd68066a00e282d6d4a1e"),
             1u,
@@ -3156,7 +3155,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_49291__success)
             base16_chunk("522102a7ae1e0971fc1689bd66d2a7296da3a1662fd21a53c9e38979e0f090a375c12d21022adb62335f41eb4e27056ac37d462cda5ad783fa8e0e526ed79c752475db285d52ae")
         },
         {
-            base16_hash("4852fe372ff7534c16713b3146bbc1e86379c70bea4d5c02fb1fa0112980a081"),
+            base16_hash("422accdc19fcf0784c1ff5b331ef6863a0320cef3609812969cea8934cffed10"),
             3u,
             base16_hash("72825c94f6d3d6bb0560b0a9cc679c4a3490ac8887cfd68066a00e282d6d4a1e"),
             2u,
@@ -3164,7 +3163,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_49291__success)
             base16_chunk("52210279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f8179821022adb62335f41eb4e27056ac37d462cda5ad783fa8e0e526ed79c752475db285d52ae")
         },
         {
-            base16_hash("4852fe372ff7534c16713b3146bbc1e86379c70bea4d5c02fb1fa0112980a081"),
+            base16_hash("422accdc19fcf0784c1ff5b331ef6863a0320cef3609812969cea8934cffed10"),
             4u,
             base16_hash("b35d9ebb02063751cd03ad5a390ace15ba84d0fd20f590cdd6979c343e73a823"),
             1u,
@@ -3172,7 +3171,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_49291__success)
             base16_chunk("512103b9d1d0e2b4355ec3cdef7c11a5c0beff9e8b8d8372ab4b4e0aaf30e80173001951ae")
         },
         {
-            base16_hash("4852fe372ff7534c16713b3146bbc1e86379c70bea4d5c02fb1fa0112980a081"),
+            base16_hash("422accdc19fcf0784c1ff5b331ef6863a0320cef3609812969cea8934cffed10"),
             5u,
             base16_hash("a6850257a577363382bebab9f239b0f6822a5e231c14eea575e881b809d65668"),
             0u,
@@ -3180,7 +3179,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_49291__success)
             base16_chunk("76a9149144761ebaccd5b4bbdc2a35453585b5637b2f8588ac")
         },
         {
-            base16_hash("4852fe372ff7534c16713b3146bbc1e86379c70bea4d5c02fb1fa0112980a081"),
+            base16_hash("422accdc19fcf0784c1ff5b331ef6863a0320cef3609812969cea8934cffed10"),
             6u,
             base16_hash("a6850257a577363382bebab9f239b0f6822a5e231c14eea575e881b809d65668"),
             1u,
@@ -3188,7 +3187,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_49291__success)
             base16_chunk("522103f1848b40621c5d48471d9784c8174ca060555891ace6d2b03c58eece946b1a9121020ee5d32b54d429c152fdc7b1db84f2074b0564d35400d89d11870f9273ec140c52ae")
         },
         {
-            base16_hash("4852fe372ff7534c16713b3146bbc1e86379c70bea4d5c02fb1fa0112980a081"),
+            base16_hash("422accdc19fcf0784c1ff5b331ef6863a0320cef3609812969cea8934cffed10"),
             7u,
             base16_hash("1f371c2c0e0d6813de3aa2e9d1d53573f96114fcedd5361848397b2b72c363a5"),
             3u,
@@ -3212,7 +3211,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_180480__success)
 {
     // const auto expected_block_hash = base16_hash("00000000fd3ceb2404ff07a785c7fdcc76619edc8ed61bd25134eaa22084366a");
 
-    const auto expected_filter = base16_chunk("0db414c859a07e8205876354a210a75042d0463404913d61a8e068e58a3ae2aa080026");
+    const auto expected_filter = base16_chunk("0de9f25e74fc5812c556506248ef4944ce1a30091d8d1dfe1a8adde8f9b91170dbe4be80");
 
     const auto raw_block = base16_chunk(
         "020000006058aa080a655aa991a444bd7d1f2defd9a3bbe68aabb69030cf3b4e0000"
@@ -3262,15 +3261,15 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_180480__success)
     const prevout_data::list metadata
     {
         {
-            base16_hash("62a972ba5593255dd4662d470dfb0a075cfac6302a70ceb44d07c9c04a6b9a28"),
+            base16_hash("fda39aea80e023373f796dabfcbe8a5ee4fd371a4dccd888b8807c54fabdad04"),
             0u,
-            base16_hash("4852fe372ff7534c16713b3146bbc1e86379c70bea4d5c02fb1fa0112980a081"),
+            base16_hash("422accdc19fcf0784c1ff5b331ef6863a0320cef3609812969cea8934cffed10"),
             1u,
             50000000u,
             base16_chunk("")
         },
         {
-            base16_hash("62a972ba5593255dd4662d470dfb0a075cfac6302a70ceb44d07c9c04a6b9a28"),
+            base16_hash("fda39aea80e023373f796dabfcbe8a5ee4fd371a4dccd888b8807c54fabdad04"),
             1u,
             base16_hash("4cd1404b266feff0c17f0c5511c32bac3222247595bd28215e213d8367b204c9"),
             1u,
@@ -3278,7 +3277,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_180480__success)
             base16_chunk("")
         },
         {
-            base16_hash("62a972ba5593255dd4662d470dfb0a075cfac6302a70ceb44d07c9c04a6b9a28"),
+            base16_hash("fda39aea80e023373f796dabfcbe8a5ee4fd371a4dccd888b8807c54fabdad04"),
             2u,
             base16_hash("75f7d5e99912875e88d667afb48021b0b74916539c518618a8db4966661509df"),
             0u,
@@ -3286,7 +3285,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_180480__success)
             base16_chunk("")
         },
         {
-            base16_hash("88b760ee751176d80b0808e7e72916a63684688f9ed6374c2368f300c1f84dd0"),
+            base16_hash("4d56f88d272230766e65889a2dab836069d31709e03a9d335a5d5ec61c00a707"),
             0u,
             base16_hash("b4c804843976c89d813fc09b4d111b30944e5efc74af5260d682ba4f438ba38d"),
             1u,
@@ -3294,7 +3293,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_180480__success)
             base16_chunk("76a9142903b138c24be9e070b3e73ec495d77a204615e788ac")
         },
         {
-            base16_hash("28934e7f3b8ae2b0a0d75463a5313aa3ccea5522e226eee58e4f46ff9f2b98db"),
+            base16_hash("37c71cc5f677a884558eafc4c4bb3dbbad3fc2947cfc2ff8791f00813e0e52bb"),
             0u,
             base16_hash("830fadd1c80d9fcbee9c5398e5ee5acad3c125a273c836de02a622342ea63961"),
             1u,
@@ -3302,7 +3301,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_180480__success)
             base16_chunk("76a91433a1941fd9a37b9821d376f5a51bd4b52fa50e2888ac")
         },
         {
-            base16_hash("28934e7f3b8ae2b0a0d75463a5313aa3ccea5522e226eee58e4f46ff9f2b98db"),
+            base16_hash("37c71cc5f677a884558eafc4c4bb3dbbad3fc2947cfc2ff8791f00813e0e52bb"),
             1u,
             base16_hash("aeee59002c3622a5e1858c946d8cb2c2d51450525619670d0420f07cc8823c98"),
             1u,
@@ -3310,7 +3309,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_180480__success)
             base16_chunk("76a914e4374e8155d0865742ca12b8d4d14d41b57d682f88ac")
         },
         {
-            base16_hash("5f0be77c5bba162290f74d01770dab8fb3b9c0a6fb9f02079de9505b6a1b2b35"),
+            base16_hash("96817c32d048b18f61fa431058fda4316eaf81a409e74fabf712ea3fe4debfdf"),
             0u,
             base16_hash("dcf1e7987bd0e56aef07061d105c4d540c7d7f022ca8c4750c3f93d98c6e56be"),
             0u,
@@ -3318,7 +3317,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_180480__success)
             base16_chunk("76a914001fa7459a6cfc64bdc178ba7e7a21603bb2568f88ac")
         },
         {
-            base16_hash("5f0be77c5bba162290f74d01770dab8fb3b9c0a6fb9f02079de9505b6a1b2b35"),
+            base16_hash("96817c32d048b18f61fa431058fda4316eaf81a409e74fabf712ea3fe4debfdf"),
             1u,
             base16_hash("90fc0d2cbfa6252df32f085516eefe156a4547488722e93fb2ce765b6467cf96"),
             0u,
@@ -3342,7 +3341,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_926485__success)
 {
     // const auto expected_block_hash = base16_hash("000000000000015d6077a411a8f5cc95caf775ccf11c54e27df75ce58d187313");
 
-    const auto expected_filter = base16_chunk("09027acea61b6cc3fb33f5d52f7d088a6b2f75d234e89ca800");
+    const auto expected_filter = base16_chunk("0960ac03f1a15be9f49abd85d00d5c9db8f540aaf43772b710");
 
     const auto raw_block = base16_chunk(
         "0000002060bbab0edbf3ef8a49608ee326f8fd75c473b7e3982095e2d10000000000"
@@ -3411,7 +3410,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_926485__success)
     const prevout_data::list metadata
     {
         {
-            base16_hash("d06d86bacf88f1f316d4470080b7869f1c298b850e7b219124ae131c0475abb0"),
+            base16_hash("b6d793e29ce2161a210fceee6ab0c1674f494e96f86daa3f50846cdb297d3f2b"),
             0u,
             base16_hash("0a510f49749aaaa2638048132eafea959dd8e47e79332dbcb2a14189870e3145"),
             1u,
@@ -3419,7 +3418,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_926485__success)
             base16_chunk("a914feb8a29635c56d9cd913122f90678756bf23887687")
         },
         {
-            base16_hash("06eee51317a76a76c67499c8f782819745b58d28cdb4d8357ef7f7e6d79cc513"),
+            base16_hash("05ca0d605bc720be55a61078b5cfe4419985fcc6dfdafcb085dd94d1264bddb8"),
             0u,
             base16_hash("df3b6ebcfead10c9c21d11fb68f93e7afe2bb6b15aedb1ebdce41d2634559220"),
             1u,
@@ -3427,7 +3426,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_926485__success)
             base16_chunk("76a914c01a7ca16b47be50cbdbc60724f701d52d75156688ac")
         },
         {
-            base16_hash("f56da6d0bb5807561c29093066edd1d505c2fa4ae89bb895c4318481d360fd3f"),
+            base16_hash("a07b75905ceaa5997d6d78c103ec718f20512d6b43de7eee80790cb7b9c83354"),
             0u,
             base16_hash("226351667e09bd4b4b3aa76caf6df5836615d25f365025a51e7a0d63585fa203"),
             0u,
@@ -3435,7 +3434,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_926485__success)
             base16_chunk("76a914913bcc2be49cb534c20474c4dee1e9c4c317e7eb88ac")
         },
         {
-            base16_hash("f56da6d0bb5807561c29093066edd1d505c2fa4ae89bb895c4318481d360fd3f"),
+            base16_hash("a07b75905ceaa5997d6d78c103ec718f20512d6b43de7eee80790cb7b9c83354"),
             1u,
             base16_hash("226351667e09bd4b4b3aa76caf6df5836615d25f365025a51e7a0d63585fa203"),
             1u,
@@ -3443,15 +3442,15 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_926485__success)
             base16_chunk("76a914913bcc2be49cb534c20474c4dee1e9c4c317e7eb88ac")
         },
         {
-            base16_hash("32a52be869fc148b6104244859c879f1319cfd86e89e6f7fc1ffaaf518fa14be"),
+            base16_hash("f8ceff0d1df1bc82ef573401199bb04b79fec698544b5d2ed40e7e7e027a04ed"),
             0u,
-            base16_hash("f56da6d0bb5807561c29093066edd1d505c2fa4ae89bb895c4318481d360fd3f"),
+            base16_hash("a07b75905ceaa5997d6d78c103ec718f20512d6b43de7eee80790cb7b9c83354"),
             1u,
             16549999u,
             base16_chunk("76a914913bcc2be49cb534c20474c4dee1e9c4c317e7eb88ac")
         },
         {
-            base16_hash("32a52be869fc148b6104244859c879f1319cfd86e89e6f7fc1ffaaf518fa14be"),
+            base16_hash("f8ceff0d1df1bc82ef573401199bb04b79fec698544b5d2ed40e7e7e027a04ed"),
             1u,
             base16_hash("926ba916aa1487be7e500477e57cccf2ed27ce65baf11e73840fe3cc019437a5"),
             1u,
@@ -3459,7 +3458,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_926485__success)
             base16_chunk("76a914913bcc2be49cb534c20474c4dee1e9c4c317e7eb88ac")
         },
         {
-            base16_hash("32a52be869fc148b6104244859c879f1319cfd86e89e6f7fc1ffaaf518fa14be"),
+            base16_hash("f8ceff0d1df1bc82ef573401199bb04b79fec698544b5d2ed40e7e7e027a04ed"),
             2u,
             base16_hash("ce43f8403c00606c24004bcaff1291091a7395085184312cf15f2393e131e770"),
             0u,
@@ -3467,7 +3466,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_926485__success)
             base16_chunk("76a914913bcc2be49cb534c20474c4dee1e9c4c317e7eb88ac")
         },
         {
-            base16_hash("32a52be869fc148b6104244859c879f1319cfd86e89e6f7fc1ffaaf518fa14be"),
+            base16_hash("f8ceff0d1df1bc82ef573401199bb04b79fec698544b5d2ed40e7e7e027a04ed"),
             3u,
             base16_hash("6f9ff0ce05a22b70346c0357f285c98f401a3ffe18fc858e9c37503e1ba7b766"),
             0u,
@@ -3491,7 +3490,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_987876__success)
 {
     // const auto expected_block_hash = base16_hash("0000000000000c00901f2049055e2a437c819d79a3d54fd63e6af796cd7b8a79");
 
-    const auto expected_filter = base16_chunk("010c0b40");
+    const auto expected_filter = base16_chunk("017fedf0");
 
     const auto raw_block = base16_chunk(
         "000000202694f74969fdb542090e95a56bc8aa2d646e27033850e32f1c5f00000000"
@@ -3520,7 +3519,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_1263442__success)
 {
     // const auto expected_block_hash = base16_hash("000000006f27ddfe1dd680044a34548f41bed47eba9e6f0b310da21423bc5f33");
 
-    const auto expected_filter = base16_chunk("0385acb4f0fe889ef0");
+    const auto expected_filter = base16_chunk("036b7b82d4237aa020");
 
     const auto raw_block = base16_chunk(
         "000000201c8d1a529c39a396db2db234d5ec152fa651a2872966daccbde028b40000"
@@ -3546,7 +3545,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__block_1263442__success)
     const prevout_data::list metadata
     {
         {
-            base16_hash("2c21d40599523d6d24ed1cfe06346d0080362dc1d13f86d4a7f06931c73ce0e0"),
+            base16_hash("14c676dfefcd8b41ed31918c67e7917ef2cf82e38a4909e1297d8984cc136f95"),
             0u,
             base16_hash("c52ca2fa069190af53b20a905de80debd58db8942419e7f54fba0639467809d2"),
             1u,
@@ -3785,7 +3784,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__connected_executed_codeseparator_pre
 
     const auto& txs = *instance.transactions_ptr();
     txs.at(1)->inputs_ptr()->front()->prevout = to_shared<chain::output>(0, chain::script{ base16_chunk("51ab"), false });
-    require_connected_filter(instance, base16_chunk("03c13ba0138462b87c"));
+    require_connected_filter(instance, base16_chunk("037980fe16ace2ebd0"));
 }
 
 BC_AUTO_TEST_CASE(neutrino__compute_filter__connected_executed_codeseparator_internal_prevout__expected)
@@ -3800,7 +3799,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__connected_executed_codeseparator_int
     BC_REQUIRE_EQUAL(instance.populate(ctx), error::block_success);
     BC_REQUIRE(txs.at(2)->inputs_ptr()->front()->prevout == txs.at(1)->outputs_ptr()->front());
 
-    require_connected_filter(instance, base16_chunk("04d4cc803ce05d4da149e540"));
+    require_connected_filter(instance, base16_chunk("046d6b434960952e5703ea00"));
 }
 
 BC_AUTO_TEST_CASE(neutrino__compute_filter__connected_unexecuted_codeseparator_prevout__expected)
@@ -3816,7 +3815,7 @@ BC_AUTO_TEST_CASE(neutrino__compute_filter__connected_unexecuted_codeseparator_p
 
     const auto& txs = *instance.transactions_ptr();
     txs.at(1)->inputs_ptr()->front()->prevout = to_shared<chain::output>(0, chain::script{ base16_chunk("0063ab6851"), false });
-    require_connected_filter(instance, base16_chunk("03c273e62b87d0f8d9"));
+    require_connected_filter(instance, base16_chunk("037980f519add44688"));
 }
 
 BC_AUTO_TEST_SUITE_END()

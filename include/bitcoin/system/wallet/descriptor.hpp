@@ -65,7 +65,7 @@ public:
     /// Constructors.
     descriptor() NOEXCEPT;
     descriptor(const std::string& expression,
-        const context& context=btc_mainnet, bool checksum=true) NOEXCEPT;
+        const context& context=grs_mainnet, bool checksum=true) NOEXCEPT;
 
     /// Operators.
     bool operator==(const descriptor& other) const NOEXCEPT;

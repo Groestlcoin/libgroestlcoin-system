@@ -142,7 +142,7 @@ public:
     /// Context affects hd form but not contained seed.
     /// Returns invalid result if current prefix is 'none', 'bip39, or 'old'.
     hd_private to_key(const std::string& passphrase="",
-        const context& context=btc_mainnet) const NOEXCEPT;
+        const context& context=grs_mainnet) const NOEXCEPT;
 
 protected:
     typedef struct

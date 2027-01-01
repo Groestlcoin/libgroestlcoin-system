@@ -63,7 +63,7 @@ BC_AUTO_TEST_CASE(witness_address__string_construct__invalid_version0__invalid)
 
 BC_AUTO_TEST_CASE(witness_address__string_construct__five_pad_bits__invalid)
 {
-    BC_REQUIRE(!witness_address("bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kqkhhp9x"));
+    BC_REQUIRE(!witness_address("grs1qw508d6qejxtdg4y5r3zarvary0c5xw7kq7zvlaq"));
 }
 
 BC_AUTO_TEST_CASE(witness_address__string_construct__invalid_version0_lax__invalid)
@@ -73,7 +73,7 @@ BC_AUTO_TEST_CASE(witness_address__string_construct__invalid_version0_lax__inval
 
 BC_AUTO_TEST_CASE(witness_address__string_construct__valid_version0_strict__valid)
 {
-    BC_REQUIRE(witness_address("tb1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3q0sl5k7"));
+    BC_REQUIRE(witness_address("tgrs1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3quvjfuq"));
 }
 
 BC_AUTO_TEST_CASE(witness_address__parameter_construct__minimal_program_abc_17__invalid)
@@ -153,7 +153,7 @@ BC_AUTO_TEST_CASE(witness_address__ec_private_construct__uninitialized__invalid)
 
 BC_AUTO_TEST_CASE(witness_address__ec_private_construct__initialized__valid)
 {
-    BC_REQUIRE(witness_address(ec_private("L1WepftUBemj6H4XQovkiW1ARVjxMqaw4oj2kmkYqdG1xTnBcHfC")));
+    BC_REQUIRE(witness_address(ec_private("L1WepftUBemj6H4XQovkiW1ARVjxMqaw4oj2kmkYqdG1xTmheB8Q")));
 }
 
 BC_AUTO_TEST_CASE(witness_address__ec_public_construct__uninitialized__invalid)
@@ -163,7 +163,7 @@ BC_AUTO_TEST_CASE(witness_address__ec_public_construct__uninitialized__invalid)
 
 BC_AUTO_TEST_CASE(witness_address__ec_public_construct__initialized__valid)
 {
-    BC_REQUIRE(witness_address(ec_public(ec_private("L1WepftUBemj6H4XQovkiW1ARVjxMqaw4oj2kmkYqdG1xTnBcHfC"))));
+    BC_REQUIRE(witness_address(ec_public(ec_private("L1WepftUBemj6H4XQovkiW1ARVjxMqaw4oj2kmkYqdG1xTmheB8Q"))));
 }
 
 BC_AUTO_TEST_CASE(witness_address__hash_digest_construct__null_hash__valid)
@@ -228,10 +228,10 @@ BC_AUTO_TEST_CASE(witness_address__parse_prefix__valid_characters_and_lengths__v
 
 BC_AUTO_TEST_CASE(witness_address__parse_prefix__known__valid)
 {
-    BC_REQUIRE(witness_address::parse_prefix("bc") == result::valid);
-    BC_REQUIRE(witness_address::parse_prefix("tb") == result::valid);
-    BC_REQUIRE(witness_address::parse_prefix("bc", true) == result::valid);
-    BC_REQUIRE(witness_address::parse_prefix("tb", true) == result::valid);
+    BC_REQUIRE(witness_address::parse_prefix("grs") == result::valid);
+    BC_REQUIRE(witness_address::parse_prefix("tgrs") == result::valid);
+    BC_REQUIRE(witness_address::parse_prefix("grs", true) == result::valid);
+    BC_REQUIRE(witness_address::parse_prefix("tgrs", true) == result::valid);
 }
 
 BC_AUTO_TEST_CASE(witness_address__parse_prefix__unknown_strict__prefix_unknown)
@@ -293,7 +293,7 @@ BC_AUTO_TEST_CASE(witness_address__parse_address__invalid_payload__payload_not_b
 
 BC_AUTO_TEST_CASE(witness_address__parse_address__invalid_checksum__checksum_invalid)
 {
-    const std::string prefix{ "bc" };
+    const std::string prefix{ "grs" };
     auto address = prefix + "1" + encode_base32b(bech32_build_checked(0, data_chunk(2, 0x00), prefix));
     *std::prev(address.end()) = 'x';
     BC_REQUIRE(witness_address::parse_address(out1, out2, out3, address) == result::checksum_invalid);
@@ -303,9 +303,9 @@ BC_AUTO_TEST_CASE(witness_address__parse_address__version17__version_invalid)
 {
     const size_t version = 17;
     const data_chunk program(2, 0x00);
-    const std::string prefix{ "bc" };
+    const std::string prefix{ "grs" };
     const auto address = prefix + "1" + encode_base32b(bech32_build_checked(version, program, prefix));
-    BC_REQUIRE_EQUAL(address, "bc13qqqqjggfzq");
+    BC_REQUIRE_EQUAL(address, "grs13qqqqxc5kyn");
     BC_REQUIRE(witness_address::parse_address(out1, out2, out3, address) == result::version_invalid);
 }
 
@@ -313,9 +313,9 @@ BC_AUTO_TEST_CASE(witness_address__parse_address__version16_minimal_program_stri
 {
     const size_t version = 16;
     const data_chunk program(2, 0x00);
-    const std::string prefix{ "bc" };
+    const std::string prefix{ "grs" };
     const auto address = prefix + "1" + encode_base32b(bech32_build_checked(version, program, prefix));
-    BC_REQUIRE_EQUAL(address, "bc1sqqqqkfw08p");
+    BC_REQUIRE_EQUAL(address, "grs1sqqqqzejspj");
     BC_REQUIRE(witness_address::parse_address(out1, out2, out3, address, true) == result::program_invalid);
     BC_REQUIRE(witness_address::parse_address(out1, out2, out3, address, false) == result::valid);
     BC_REQUIRE_EQUAL(out1, prefix);
@@ -325,17 +325,17 @@ BC_AUTO_TEST_CASE(witness_address__parse_address__version16_minimal_program_stri
 
 BC_AUTO_TEST_CASE(witness_address__parse_address__version0_empty_program__payload_too_short)
 {
-    const std::string prefix{ "bc" };
+    const std::string prefix{ "grs" };
     const auto address = prefix + "1" + encode_base32b(bech32_build_checked(0, {}, prefix));
-    BC_REQUIRE_EQUAL(address, "bc1q9zpgru");
+    BC_REQUIRE_EQUAL(address, "grs1q7x2z44");
     BC_REQUIRE(witness_address::parse_address(out1, out2, out3, address) == result::payload_too_short);
 }
 
 BC_AUTO_TEST_CASE(witness_address__parse_address__version0_minimal_program__program_invalid)
 {
-    const std::string prefix{ "bc" };
+    const std::string prefix{ "grs" };
     const auto address = prefix + "1" + encode_base32b(bech32_build_checked(0, data_chunk(2, 0x00), prefix));
-    BC_REQUIRE_EQUAL(address, "bc1qqqqq399cqn");
+    BC_REQUIRE_EQUAL(address, "grs1qqqqq94e8xq");
     BC_REQUIRE(witness_address::parse_address(out1, out2, out3, address) == result::program_invalid);
 }
 
@@ -343,9 +343,9 @@ BC_AUTO_TEST_CASE(witness_address__parse_address__version0_null_short_hash_progr
 {
     const size_t version = 0;
     const data_chunk program = to_chunk(null_short_hash);
-    const std::string prefix{ "bc" };
+    const std::string prefix{ "grs" };
     const auto address = prefix + "1" + encode_base32b(bech32_build_checked(version, program, prefix));
-    BC_REQUIRE_EQUAL(address, "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs");
+    BC_REQUIRE_EQUAL(address, "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqcgz463");
     BC_REQUIRE(witness_address::parse_address(out1, out2, out3, address) == result::valid);
     BC_REQUIRE_EQUAL(out1, prefix);
     BC_REQUIRE_EQUAL(out2, version);
@@ -356,9 +356,9 @@ BC_AUTO_TEST_CASE(witness_address__parse_address__version0_null_hash_program__va
 {
     const size_t version = 0;
     const data_chunk program = to_chunk(null_hash);
-    const std::string prefix{ "bc" };
+    const std::string prefix{ "grs" };
     const auto address = prefix + "1" + encode_base32b(bech32_build_checked(version, program, prefix));
-    BC_REQUIRE_EQUAL(address, "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqthqst8");
+    BC_REQUIRE_EQUAL(address, "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqyvluyr");
     BC_REQUIRE(witness_address::parse_address(out1, out2, out3, address) == result::valid);
     BC_REQUIRE_EQUAL(out1, prefix);
     BC_REQUIRE_EQUAL(out2, version);
@@ -429,14 +429,14 @@ BC_AUTO_TEST_CASE(witness_address__encoded__empty__empty)
 
 BC_AUTO_TEST_CASE(witness_address__encoded__copied__expected)
 {
-    const auto address = "bc1sqqqqkfw08p";
+    const auto address = "grs1sqqqqzejspj";
     const witness_address instance{ address };
     BC_REQUIRE_EQUAL(witness_address(instance).encoded(), address);
 }
 
 BC_AUTO_TEST_CASE(witness_address__encoded__moved__expected)
 {
-    auto address = "bc1sqqqqkfw08p";
+    auto address = "grs1sqqqqzejspj";
     const witness_address instance{ std::move(address) };
     BC_REQUIRE_EQUAL(witness_address(instance).encoded(), address);
 }
@@ -449,7 +449,7 @@ BC_AUTO_TEST_CASE(witness_address__encoded__invalid_address__empty)
 
 BC_AUTO_TEST_CASE(witness_address__encoded__address__expected)
 {
-    const auto address = "bc1sqqqqkfw08p";
+    const auto address = "grs1sqqqqzejspj";
     const witness_address instance{ address };
     BC_REQUIRE_EQUAL(instance.encoded(), address);
 }
@@ -457,7 +457,7 @@ BC_AUTO_TEST_CASE(witness_address__encoded__address__expected)
 BC_AUTO_TEST_CASE(witness_address__encoded__key_hash__expected)
 {
     const witness_address instance{ null_hash };
-    BC_REQUIRE_EQUAL(instance.encoded(), "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqthqst8");
+    BC_REQUIRE_EQUAL(instance.encoded(), "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqyvluyr");
 }
 
 BC_AUTO_TEST_CASE(witness_address__encoded__key_hash_prefix__expected)
@@ -474,14 +474,14 @@ BC_AUTO_TEST_CASE(witness_address__encoded__invalid_ec_private__empty)
 
 BC_AUTO_TEST_CASE(witness_address__encoded__ec_private__expected)
 {
-    const auto wif = "L1WepftUBemj6H4XQovkiW1ARVjxMqaw4oj2kmkYqdG1xTnBcHfC";
+    const auto wif = "L1WepftUBemj6H4XQovkiW1ARVjxMqaw4oj2kmkYqdG1xTmheB8Q";
     const witness_address instance{ ec_private(wif) };
-    BC_REQUIRE_EQUAL(instance.encoded(), "bc1qkn8up7xm8564fea4rzrn6t6pcv6mk8atnna7pw");
+    BC_REQUIRE_EQUAL(instance.encoded(), "grs1qkn8up7xm8564fea4rzrn6t6pcv6mk8atwzplc0");
 }
 
 BC_AUTO_TEST_CASE(witness_address__encoded__ec_private_prefix__expected)
 {
-    const auto wif = "L1WepftUBemj6H4XQovkiW1ARVjxMqaw4oj2kmkYqdG1xTnBcHfC";
+    const auto wif = "L1WepftUBemj6H4XQovkiW1ARVjxMqaw4oj2kmkYqdG1xTmheB8Q";
     const witness_address instance{ ec_private(wif), "split" };
     BC_REQUIRE_EQUAL(instance.encoded(), "split1qkn8up7xm8564fea4rzrn6t6pcv6mk8atkw7e5r");
 }
@@ -494,14 +494,14 @@ BC_AUTO_TEST_CASE(witness_address__encoded__invalid_ec_public__empty)
 
 BC_AUTO_TEST_CASE(witness_address__encoded__ec_public__expected)
 {
-    const auto wif = "L1WepftUBemj6H4XQovkiW1ARVjxMqaw4oj2kmkYqdG1xTnBcHfC";
+    const auto wif = "L1WepftUBemj6H4XQovkiW1ARVjxMqaw4oj2kmkYqdG1xTmheB8Q";
     const witness_address instance{ ec_private(wif).to_public() };
-    BC_REQUIRE_EQUAL(instance.encoded(), "bc1qkn8up7xm8564fea4rzrn6t6pcv6mk8atnna7pw");
+    BC_REQUIRE_EQUAL(instance.encoded(), "grs1qkn8up7xm8564fea4rzrn6t6pcv6mk8atwzplc0");
 }
 
 BC_AUTO_TEST_CASE(witness_address__encoded__ec_public_prefix__expected)
 {
-    const auto wif = "L1WepftUBemj6H4XQovkiW1ARVjxMqaw4oj2kmkYqdG1xTnBcHfC";
+    const auto wif = "L1WepftUBemj6H4XQovkiW1ARVjxMqaw4oj2kmkYqdG1xTmheB8Q";
     const witness_address instance{ ec_private(wif).to_public(), "split" };
     BC_REQUIRE_EQUAL(instance.encoded(), "split1qkn8up7xm8564fea4rzrn6t6pcv6mk8atkw7e5r");
 }
@@ -511,7 +511,7 @@ BC_AUTO_TEST_CASE(witness_address__encoded__script_hash__expected)
     const auto script = chain::script(script::to_pay_null_data_pattern(null_hash));
     const auto script_hash = sha256_hash(script.to_data(false));
     const witness_address instance{ script_hash };
-    BC_REQUIRE_EQUAL(instance.encoded(), "bc1qpxlkrchnvcz7exzzshh542797nzqx6g4vk5n4sn3m9sf64xlmarsp3t6g2");
+    BC_REQUIRE_EQUAL(instance.encoded(), "grs1qpxlkrchnvcz7exzzshh542797nzqx6g4vk5n4sn3m9sf64xlmarsw25k8w");
 }
 
 BC_AUTO_TEST_CASE(witness_address__encoded__script_hash_prefix__expected)
@@ -535,7 +535,7 @@ BC_AUTO_TEST_CASE(witness_address__encoded__script__expected)
 {
     const auto script = chain::script(script::to_pay_null_data_pattern(null_hash));
     const witness_address instance{ script };
-    BC_REQUIRE_EQUAL(instance.encoded(), "bc1qpxlkrchnvcz7exzzshh542797nzqx6g4vk5n4sn3m9sf64xlmarsp3t6g2");
+    BC_REQUIRE_EQUAL(instance.encoded(), "grs1qpxlkrchnvcz7exzzshh542797nzqx6g4vk5n4sn3m9sf64xlmarsw25k8w");
 }
 
 BC_AUTO_TEST_CASE(witness_address__encoded__script_prefix__expected)
@@ -556,7 +556,7 @@ BC_AUTO_TEST_CASE(witness_address__prefix__invalid__empty)
 BC_AUTO_TEST_CASE(witness_address__prefix__default__bc)
 {
     const witness_address instance{ null_hash };
-    BC_REQUIRE_EQUAL(instance.prefix(), "bc");
+    BC_REQUIRE_EQUAL(instance.prefix(), "grs");
 }
 
 BC_AUTO_TEST_CASE(witness_address__prefix__explicit__expected)
@@ -575,31 +575,31 @@ BC_AUTO_TEST_CASE(witness_address__version__invalid__invalid)
 
 BC_AUTO_TEST_CASE(witness_address__version__17__invalid)
 {
-    const witness_address instance{ "bc13qqqqjggfzq" };
+    const witness_address instance{ "grs13qqqqxc5kyn" };
     BC_REQUIRE_EQUAL(instance.version(), max_uint8);
 }
 
 BC_AUTO_TEST_CASE(witness_address__version__16__16)
 {
-    const witness_address instance{ "bc1sqqqqkfw08p" };
+    const witness_address instance{ "grs1sqqqqzejspj" };
     BC_REQUIRE_EQUAL(instance.version(), 16);
 }
 
 BC_AUTO_TEST_CASE(witness_address__version__16_strict__invalid)
 {
-    const witness_address instance{ "bc1sqqqqkfw08p", true };
+    const witness_address instance{ "grs1sqqqqzejspj", true };
     BC_REQUIRE_EQUAL(instance.version(), max_uint8);
 }
 
 BC_AUTO_TEST_CASE(witness_address__version__0_empty__invalid)
 {
-    const witness_address instance{ "bc1q9zpgru" };
+    const witness_address instance{ "grs1q7x2z44" };
     BC_REQUIRE_EQUAL(instance.version(), max_uint8);
 }
 
 BC_AUTO_TEST_CASE(witness_address__version__0__0)
 {
-    const witness_address instance{ "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs" };
+    const witness_address instance{ "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqcgz463" };
     BC_REQUIRE_EQUAL(instance.version(), 0);
 }
 
@@ -613,13 +613,13 @@ BC_AUTO_TEST_CASE(witness_address__program__invalid__empty)
 
 BC_AUTO_TEST_CASE(witness_address__program__null_short_hash__expected)
 {
-    const witness_address instance{ "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs" };
+    const witness_address instance{ "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqcgz463" };
     BC_REQUIRE_EQUAL(instance.program(), to_chunk(null_short_hash));
 }
 
 BC_AUTO_TEST_CASE(witness_address__program__null_hash_address__expected)
 {
-    const witness_address instance{ "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqthqst8" };
+    const witness_address instance{ "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqyvluyr" };
     BC_REQUIRE_EQUAL(instance.program(), to_chunk(null_hash));
 }
 
@@ -641,19 +641,19 @@ BC_AUTO_TEST_CASE(witness_address__identifier__invalid__invalid)
 
 BC_AUTO_TEST_CASE(witness_address__identifier__version17_address__invalid)
 {
-    const witness_address instance{ "bc13qqqqjggfzq" };
+    const witness_address instance{ "grs13qqqqxc5kyn" };
     BC_REQUIRE(instance.identifier() == type::invalid);
 }
 
 BC_AUTO_TEST_CASE(witness_address__identifier__version16_address__unknown)
 {
-    const witness_address instance{ "bc1sqqqqkfw08p" };
+    const witness_address instance{ "grs1sqqqqzejspj" };
     BC_REQUIRE(instance.identifier() == type::unknown);
 }
 
 BC_AUTO_TEST_CASE(witness_address__identifier__version0_minimal__invalid)
 {
-    const witness_address instance{ "bc1qqqqq399cqn" };
+    const witness_address instance{ "grs1qqqqq94e8xq" };
     BC_REQUIRE(instance.identifier() == type::invalid);
 }
 
@@ -681,7 +681,7 @@ BC_AUTO_TEST_CASE(witness_address__identifier__script__version0_p2sh)
 
 BC_AUTO_TEST_CASE(witness_address__script__version16_address__valid)
 {
-    const witness_address instance{ "bc1sqqqqkfw08p" };
+    const witness_address instance{ "grs1sqqqqzejspj" };
     BC_REQUIRE(chain::script::is_pay_witness_pattern(instance.script().ops()));
 }
 
@@ -708,7 +708,7 @@ BC_AUTO_TEST_CASE(witness_address__script__null_data_script__pay_witness_script_
 
 BC_AUTO_TEST_CASE(witness_address__assignment__copied__expected)
 {
-    const auto address = "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs";
+    const auto address = "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqcgz463";
     const witness_address instance1{ address };
     witness_address instance2;
     instance2 = instance1;
@@ -717,7 +717,7 @@ BC_AUTO_TEST_CASE(witness_address__assignment__copied__expected)
 
 BC_AUTO_TEST_CASE(witness_address__assignment__moved__expected)
 {
-    const auto address = "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs";
+    const auto address = "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqcgz463";
     witness_address instance1{ address };
     witness_address instance2;
     instance2 = std::move(instance1);
@@ -728,28 +728,28 @@ BC_AUTO_TEST_CASE(witness_address__assignment__moved__expected)
 
 BC_AUTO_TEST_CASE(witness_address__less_than_operator__self__false)
 {
-    const witness_address instance{ "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs" };
+    const witness_address instance{ "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqcgz463" };
     BC_REQUIRE(!(instance < instance));
 }
 
 BC_AUTO_TEST_CASE(witness_address__less_than_operator__equal__false)
 {
-    const witness_address instance1{ "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs" };
-    const witness_address instance2{ "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs" };
+    const witness_address instance1{ "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqcgz463" };
+    const witness_address instance2{ "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqcgz463" };
     BC_REQUIRE(!(instance1 < instance2));
 }
 
 BC_AUTO_TEST_CASE(witness_address__less_than_operator__greater__false)
 {
-    const witness_address instance1{ "bc1qkn8up7xm8564fea4rzrn6t6pcv6mk8atnna7pw" };
-    const witness_address instance2{ "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs" };
+    const witness_address instance1{ "grs1qkn8up7xm8564fea4rzrn6t6pcv6mk8atwzplc0" };
+    const witness_address instance2{ "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqcgz463" };
     BC_REQUIRE(!(instance2 < instance1));
 }
 
 BC_AUTO_TEST_CASE(witness_address__less_than_operator__lesser__true)
 {
-    const witness_address instance1{ "bc1qkn8up7xm8564fea4rzrn6t6pcv6mk8atnna7pw" };
-    const witness_address instance2{ "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs" };
+    const witness_address instance1{ "grs1qkn8up7xm8564fea4rzrn6t6pcv6mk8atwzplc0" };
+    const witness_address instance2{ "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqcgz463" };
     BC_REQUIRE(instance1 < instance2);
 }
 
@@ -757,21 +757,21 @@ BC_AUTO_TEST_CASE(witness_address__less_than_operator__lesser__true)
 
 BC_AUTO_TEST_CASE(witness_address__equality__self__true)
 {
-    const witness_address instance{ "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs" };
+    const witness_address instance{ "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqcgz463" };
     BC_REQUIRE(instance == instance);
 }
 
 BC_AUTO_TEST_CASE(witness_address__equality__equal__true)
 {
-    const witness_address instance1{ "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs" };
-    const witness_address instance2{ "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs" };
+    const witness_address instance1{ "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqcgz463" };
+    const witness_address instance2{ "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqcgz463" };
     BC_REQUIRE(instance1 == instance2);
 }
 
 BC_AUTO_TEST_CASE(witness_address__equality__distinct__false)
 {
-    const witness_address instance1{ "bc1qkn8up7xm8564fea4rzrn6t6pcv6mk8atnna7pw" };
-    const witness_address instance2{ "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs" };
+    const witness_address instance1{ "grs1qkn8up7xm8564fea4rzrn6t6pcv6mk8atwzplc0" };
+    const witness_address instance2{ "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqcgz463" };
     BC_REQUIRE(!(instance1 == instance2));
 }
 
@@ -779,21 +779,21 @@ BC_AUTO_TEST_CASE(witness_address__equality__distinct__false)
 
 BC_AUTO_TEST_CASE(witness_address__inequality__self__false)
 {
-    const witness_address instance{ "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs" };
+    const witness_address instance{ "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqcgz463" };
     BC_REQUIRE(!(instance != instance));
 }
 
 BC_AUTO_TEST_CASE(witness_address__inequality__equal__false)
 {
-    const witness_address instance1{ "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs" };
-    const witness_address instance2{ "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs" };
+    const witness_address instance1{ "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqcgz463" };
+    const witness_address instance2{ "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqcgz463" };
     BC_REQUIRE(!(instance1 != instance2));
 }
 
 BC_AUTO_TEST_CASE(witness_address__inequality__distinct__true)
 {
-    const witness_address instance1{ "bc1qkn8up7xm8564fea4rzrn6t6pcv6mk8atnna7pw" };
-    const witness_address instance2{ "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs" };
+    const witness_address instance1{ "grs1qkn8up7xm8564fea4rzrn6t6pcv6mk8atwzplc0" };
+    const witness_address instance2{ "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqcgz463" };
     BC_REQUIRE(instance1 != instance2);
 }
 
@@ -808,7 +808,7 @@ BC_AUTO_TEST_CASE(witness_address__istream__invalid__throws_istream_exception)
 
 BC_AUTO_TEST_CASE(witness_address__istream__valid__expected)
 {
-    const auto address = "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs";
+    const auto address = "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqcgz463";
     std::stringstream in{ address };
     witness_address instance{};
     in >> instance;
@@ -828,7 +828,7 @@ BC_AUTO_TEST_CASE(witness_address__ostream__invalid__empty)
 BC_AUTO_TEST_CASE(witness_address__ostream__valid__expected)
 {
     std::stringstream out;
-    const auto address = "bc1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq9e75rs";
+    const auto address = "grs1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqcgz463";
     const witness_address instance{ address };
     out << instance;
     BC_REQUIRE_EQUAL(out.str(), address);
@@ -948,7 +948,7 @@ BC_AUTO_TEST_CASE(witness_address__bip173__empty_prefix3__prefix_too_short)
 
 BC_AUTO_TEST_CASE(witness_address__bip173__valid_address1__expected)
 {
-    const witness_address address("BC1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KV8F3T4");
+    const witness_address address("GRS1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7K3K4SJ5");
     BC_REQUIRE_EQUAL(address.version(), 0u);
     BC_REQUIRE(address.identifier() == type::version0_p2kh);
     BC_REQUIRE_EQUAL(address.program(), base16_chunk("751e76e8199196d454941c45d1b3a323f1433bd6"));
@@ -957,7 +957,7 @@ BC_AUTO_TEST_CASE(witness_address__bip173__valid_address1__expected)
 
 BC_AUTO_TEST_CASE(witness_address__bip173__valid_address2__expected)
 {
-    const witness_address address("tb1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3q0sl5k7");
+    const witness_address address("tgrs1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3quvjfuq");
     BC_REQUIRE_EQUAL(address.version(), 0u);
     BC_REQUIRE(address.identifier() == type::version0_p2sh);
     BC_REQUIRE_EQUAL(address.program(), base16_chunk("1863143c14c5166804bd19203356da136c985678cd4d27a1b8c6329604903262"));
@@ -968,11 +968,11 @@ BC_AUTO_TEST_CASE(witness_address__bip173__valid_address2__expected)
 BC_AUTO_TEST_CASE(witness_address__bip173__valid_address3__expected)
 {
     // This returns valid under bech32 and checksum_invalid under bech32m.
-    ////const witness_address address("bc1pw508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7k7grplx");
+    ////const witness_address address("grs1pw508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7ksl8smy");
     const auto program = base16_array("751e76e8199196d454941c45d1b3a323f1433bd6751e76e8199196d454941c45d1b3a323f1433bd6");
-    const witness_address address(program, 2, "bc");
-    ////BC_REQUIRE_EQUAL(address.encoded(), "bc1pw508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7kt5nd6y");
-    BC_REQUIRE_EQUAL(address.encoded(), "bc1zw508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7k6smc24");
+    const witness_address address(program, 2, "grs");
+    ////BC_REQUIRE_EQUAL(address.encoded(), "grs1pw508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7k9rhu7x");
+    BC_REQUIRE_EQUAL(address.encoded(), "grs1zw508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7k58lfwh");
     BC_REQUIRE_EQUAL(address.version(), 2u);
     BC_REQUIRE(address.identifier() == type::unknown);
     BC_REQUIRE_EQUAL(address.program(), to_chunk(program));
@@ -982,10 +982,10 @@ BC_AUTO_TEST_CASE(witness_address__bip173__valid_address3__expected)
 BC_AUTO_TEST_CASE(witness_address__bip173__valid_address4__expected)
 {
     // This returns valid under bech32 and checksum_invalid under bech32m.
-    ////const witness_address address("BC1SW50QA3JX3S");
+    ////const witness_address address("GRS1SW50QFPWEHR");
     const auto program = base16_array("751e");
-    const witness_address address(program, 16, "bc");
-    BC_REQUIRE_EQUAL(ascii_to_upper(address.encoded()), "BC1SW50QGDZ25J");
+    const witness_address address(program, 16, "grs");
+    BC_REQUIRE_EQUAL(ascii_to_upper(address.encoded()), "GRS1SW50QUA74JP");
     BC_REQUIRE_EQUAL(address.version(), 16u);
     BC_REQUIRE(address.identifier() == type::unknown);
     BC_REQUIRE_EQUAL(address.program(), to_chunk(program));
@@ -995,10 +995,10 @@ BC_AUTO_TEST_CASE(witness_address__bip173__valid_address4__expected)
 BC_AUTO_TEST_CASE(witness_address__bip173__valid_address5__expected)
 {
     // This returns valid under bech32 and checksum_invalid under bech32m.
-    ////const witness_address address("bc1zw508d6qejxtdg4y5r3zarvaryvg6kdaj");
+    ////const witness_address address("grs1zw508d6qejxtdg4y5r3zarvaryvjs000a");
     const auto program = base16_array("751e76e8199196d454941c45d1b3a323");
-    const witness_address address(program, 2, "bc");
-    BC_REQUIRE_EQUAL(address.encoded(), "bc1zw508d6qejxtdg4y5r3zarvaryvaxxpcs");
+    const witness_address address(program, 2, "grs");
+    BC_REQUIRE_EQUAL(address.encoded(), "grs1zw508d6qejxtdg4y5r3zarvaryv8vlr2l");
     BC_REQUIRE_EQUAL(address.version(), 2u);
     BC_REQUIRE(address.identifier() == type::unknown);
     BC_REQUIRE_EQUAL(address.program(), to_chunk(program));
@@ -1008,7 +1008,7 @@ BC_AUTO_TEST_CASE(witness_address__bip173__valid_address5__expected)
 BC_AUTO_TEST_CASE(witness_address__bip173__valid_address6__expected)
 {
     // Bech32m/Bech32 same (version 0).
-    const witness_address address("tb1qqqqqp399et2xygdj5xreqhjjvcmzhxw4aywxecjdzew6hylgvsesrxh6hy");
+    const witness_address address("tgrs1qqqqqp399et2xygdj5xreqhjjvcmzhxw4aywxecjdzew6hylgvsess668a6");
     BC_REQUIRE_EQUAL(address.version(), 0u);
     BC_REQUIRE(address.identifier() == type::version0_p2sh);
     BC_REQUIRE_EQUAL(address.program(), base16_chunk("000000c4a5cad46221b2a187905e5266362b99d5e91c6ce24d165dab93e86433"));
@@ -1035,28 +1035,28 @@ BC_AUTO_TEST_CASE(witness_address__bip173__invalid_address2__checksum_invalid)
 BC_AUTO_TEST_CASE(witness_address__bip173__invalid_address3__checksum_invalid)
 {
     // This returns version_invalid under bech32 and checksum_invalid under bech32m.
-    ////BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "BC13W508D6QEJXTDG4Y5R3ZARVARY0C5XW7KN40WF2") == result::version_invalid);
-    BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "BC13W508D6QEJXTDG4Y5R3ZARVARY0C5XW7KN40WF2") == result::checksum_invalid);
+    ////BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "GRS13W508D6QEJXTDG4Y5R3ZARVARY0C5XW7KWYN0ST") == result::version_invalid);
+    BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "GRS13W508D6QEJXTDG4Y5R3ZARVARY0C5XW7KWYN0ST") == result::checksum_invalid);
 }
 
 // Invalid program length.
 BC_AUTO_TEST_CASE(witness_address__bip173__invalid_address4__payload_too_short)
 {
-    BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "bc1rw5uspcuh") == result::payload_too_short);
+    BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "grs1rw5v4pps9") == result::payload_too_short);
 }
 
 // Invalid program length.
 BC_AUTO_TEST_CASE(witness_address__bip173__invalid_address5__payload_too_long)
 {
-    BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "bc10w508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7kw5rljs90") == result::payload_too_long);
+    BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "grs10w508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7kw5m5pmg5") == result::payload_too_long);
 }
 
 // Invalid program length for witness version 0.
 BC_AUTO_TEST_CASE(witness_address__bip173__invalid_address6__program_invalid)
 {
     // This is a zero version, so lax parsing has no impact.
-    BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "BC1QR508D6QEJXTDG4Y5R3ZARVARYV98GJ9P") == result::program_invalid);
-    BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "BC1QR508D6QEJXTDG4Y5R3ZARVARYV98GJ9P", true) == result::program_invalid);
+    BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "GRS1QR508D6QEJXTDG4Y5R3ZARVARYVLD3SHW") == result::program_invalid);
+    BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "GRS1QR508D6QEJXTDG4Y5R3ZARVARYVLD3SHW", true) == result::program_invalid);
 }
 
 // Mixed case.
@@ -1069,22 +1069,22 @@ BC_AUTO_TEST_CASE(witness_address__bip173__invalid_address7__address_mixed_case)
 BC_AUTO_TEST_CASE(witness_address__bip173__invalid_address8__checksum_invalid)
 {
     // This returns valid/program_invalid under bech32 and checksum_invalid under bech32m.
-    ////BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "bc1zw508d6qejxtdg4y5r3zarvaryvqyzf3du") == result::valid);
-    ////BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "bc1zw508d6qejxtdg4y5r3zarvaryvqyzf3du", true) == result::program_invalid);
-    BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "bc1zw508d6qejxtdg4y5r3zarvaryvqyzf3du") == result::checksum_invalid);
+    ////BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "grs1zw508d6qejxtdg4y5r3zarvaryvqktx56l") == result::valid);
+    ////BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "grs1zw508d6qejxtdg4y5r3zarvaryvqktx56l", true) == result::program_invalid);
+    BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "grs1zw508d6qejxtdg4y5r3zarvaryvqktx56l") == result::checksum_invalid);
 }
 
 // Non-zero padding in 8-to-5 conversion.
 BC_AUTO_TEST_CASE(witness_address__bip173__invalid_address9__program_invalid)
 {
     // Non-zero padding changes the encoded representation, and would be ignored if not explicitly checked for.
-    BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "tb1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3pjxtptv") == result::program_invalid);
+    BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "tgrs1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3pp6xupj") == result::program_invalid);
 }
 
 // Empty data section.
 BC_AUTO_TEST_CASE(witness_address__bip173__invalid_address10__payload_too_short)
 {
-    BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "bc1gmk9yu") == result::payload_too_short);
+    BC_REQUIRE(witness_address::parse_address(out1, out2, out3, "grs1u6eyss") == result::payload_too_short);
 }
 
 

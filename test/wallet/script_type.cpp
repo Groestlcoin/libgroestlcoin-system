@@ -53,51 +53,51 @@ BC_AUTO_TEST_CASE(script_type__to_script_type__unknown__invalid)
 
 BC_AUTO_TEST_CASE(script_type__to_prefixes__mainnet__expected)
 {
-    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2pkh, btc_mainnet).pub, prefix::hd::main::btc.pub);
-    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2tr, btc_mainnet).prv, prefix::hd::main::btc.prv);
-    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2sh_p2wpkh, btc_mainnet).pub, 0x049d7cb2u);
-    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2wpkh, btc_mainnet).prv, 0x04b2430cu);
-    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2sh_p2wsh, btc_mainnet).pub, 0x0295b43fu);
-    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2wsh, btc_mainnet).pub, 0x02aa7ed3u);
+    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2pkh, grs_mainnet).pub, prefix::hd::main::grs.pub);
+    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2tr, grs_mainnet).prv, prefix::hd::main::grs.prv);
+    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2sh_p2wpkh, grs_mainnet).pub, 0x049d7cb2u);
+    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2wpkh, grs_mainnet).prv, 0x04b2430cu);
+    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2sh_p2wsh, grs_mainnet).pub, 0x0295b43fu);
+    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2wsh, grs_mainnet).pub, 0x02aa7ed3u);
 }
 
 BC_AUTO_TEST_CASE(script_type__to_prefixes__testnet_regtest__expected)
 {
-    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2pkh, btc_testnet).pub, prefix::hd::test::btc.pub);
-    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2sh_p2wpkh, btc_testnet).pub, 0x044a5262u);
-    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2wpkh, btc_regtest).pub, 0x045f1cf6u);
-    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2sh_p2wsh, btc_testnet).prv, 0x024285b5u);
-    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2wsh, btc_regtest).prv, 0x02575048u);
+    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2pkh, grs_testnet).pub, prefix::hd::test::grs.pub);
+    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2sh_p2wpkh, grs_testnet).pub, 0x044a5262u);
+    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2wpkh, grs_regtest).pub, 0x045f1cf6u);
+    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2sh_p2wsh, grs_testnet).prv, 0x024285b5u);
+    BC_REQUIRE_EQUAL(to_prefixes(script_type::p2wsh, grs_regtest).prv, 0x02575048u);
 }
 
 BC_AUTO_TEST_CASE(script_type__to_prefixes__unknown_network__undefined)
 {
-    auto custom = btc_mainnet;
+    auto custom = grs_mainnet;
     custom.hd = prefix::hds{ 0x01020304, 0x05060708 };
     BC_REQUIRE_EQUAL(to_prefixes(script_type::p2pkh, custom).pub, 0x05060708u);
     BC_REQUIRE_EQUAL(to_prefixes(script_type::p2wpkh, custom).pub, prefix::hd::undefined.pub);
-    BC_REQUIRE_EQUAL(to_prefixes(script_type::invalid, btc_mainnet).pub, prefix::hd::undefined.pub);
+    BC_REQUIRE_EQUAL(to_prefixes(script_type::invalid, grs_mainnet).pub, prefix::hd::undefined.pub);
 }
 
 // to_script_type (version)
 
 BC_AUTO_TEST_CASE(script_type__to_script_type__versions__expected)
 {
-    BC_REQUIRE(to_script_type(prefix::hd::main::btc.pub, btc_mainnet) == script_type::p2pkh);
-    BC_REQUIRE(to_script_type(prefix::hd::main::btc.prv, btc_mainnet) == script_type::p2pkh);
-    BC_REQUIRE(to_script_type(0x049d7cb2, btc_mainnet) == script_type::p2sh_p2wpkh);
-    BC_REQUIRE(to_script_type(0x04b2430c, btc_mainnet) == script_type::p2wpkh);
-    BC_REQUIRE(to_script_type(0x0295b005, btc_mainnet) == script_type::p2sh_p2wsh);
-    BC_REQUIRE(to_script_type(0x02aa7ed3, btc_mainnet) == script_type::p2wsh);
-    BC_REQUIRE(to_script_type(0x045f1cf6, btc_testnet) == script_type::p2wpkh);
+    BC_REQUIRE(to_script_type(prefix::hd::main::grs.pub, grs_mainnet) == script_type::p2pkh);
+    BC_REQUIRE(to_script_type(prefix::hd::main::grs.prv, grs_mainnet) == script_type::p2pkh);
+    BC_REQUIRE(to_script_type(0x049d7cb2, grs_mainnet) == script_type::p2sh_p2wpkh);
+    BC_REQUIRE(to_script_type(0x04b2430c, grs_mainnet) == script_type::p2wpkh);
+    BC_REQUIRE(to_script_type(0x0295b005, grs_mainnet) == script_type::p2sh_p2wsh);
+    BC_REQUIRE(to_script_type(0x02aa7ed3, grs_mainnet) == script_type::p2wsh);
+    BC_REQUIRE(to_script_type(0x045f1cf6, grs_testnet) == script_type::p2wpkh);
 }
 
 BC_AUTO_TEST_CASE(script_type__to_script_type__other_network__invalid)
 {
-    BC_REQUIRE(to_script_type(prefix::hd::test::btc.pub, btc_mainnet) == script_type::invalid);
-    BC_REQUIRE(to_script_type(0x045f1cf6, btc_mainnet) == script_type::invalid);
-    BC_REQUIRE(to_script_type(0x04b24746, btc_testnet) == script_type::invalid);
-    BC_REQUIRE(to_script_type(0, btc_mainnet) == script_type::invalid);
+    BC_REQUIRE(to_script_type(prefix::hd::test::grs.pub, grs_mainnet) == script_type::invalid);
+    BC_REQUIRE(to_script_type(0x045f1cf6, grs_mainnet) == script_type::invalid);
+    BC_REQUIRE(to_script_type(0x04b24746, grs_testnet) == script_type::invalid);
+    BC_REQUIRE(to_script_type(0, grs_mainnet) == script_type::invalid);
 }
 
 BC_AUTO_TEST_SUITE_END()

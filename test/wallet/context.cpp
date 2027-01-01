@@ -23,9 +23,9 @@ BC_AUTO_TEST_SUITE(context_tests)
 using namespace bc::system::wallet;
 
 #define SECRET "8010b1bb119ad37d4b65a1022a314897b1b3614b345974332cb1b9582cf03536"
-#define BTC_WIF_COMPRESSED "L1WepftUBemj6H4XQovkiW1ARVjxMqaw4oj2kmkYqdG1xTnBcHfC"
-#define LTC_WIF_COMPRESSED "T7LvGRBeb2kKs7hPxSscvrYYNMPGRvbpt1dHcaP6QbSBUMKVEsBo"
-#define LTC_WIF_UNCOMPRESSED "6v6RJYJpV6qLEAg4PXnTGNeWJyjCepVHHYQdPZV7fRZtmHGAaGL"
+#define BTC_WIF_COMPRESSED "L1WepftUBemj6H4XQovkiW1ARVjxMqaw4oj2kmkYqdG1xTmheB8Q"
+#define LTC_WIF_COMPRESSED "T7LvGRBeb2kKs7hPxSscvrYYNMPGRvbpt1dHcaP6QbSBUMQmNjyS"
+#define LTC_WIF_UNCOMPRESSED "6v6RJYJpV6qLEAg4PXnTGNeWJyjCepVHHYQdPZV7fRZtmNRecmF"
 
 BC_AUTO_TEST_CASE(context__encoded__ltc_mainnet__expected_wif)
 {
@@ -62,12 +62,12 @@ BC_AUTO_TEST_CASE(context__output_script__ltc_p2sh_address__pay_script_hash)
 BC_AUTO_TEST_CASE(context__output_script__ltc_p2sh_address_btc_context__empty)
 {
     const payment_address address(null_short_hash, ctx::ltc::main.p2sh);
-    BC_REQUIRE(address.output_script(ctx::btc::main.p2kh, ctx::btc::main.p2sh).ops().empty());
+    BC_REQUIRE(address.output_script(ctx::grs::main.p2kh, ctx::grs::main.p2sh).ops().empty());
 }
 
 BC_AUTO_TEST_CASE(context__construct__ltc_wif_btc_versions__invalid)
 {
-    BC_REQUIRE(!ec_private(LTC_WIF_COMPRESSED, ctx::btc::main.versions()));
+    BC_REQUIRE(!ec_private(LTC_WIF_COMPRESSED, ctx::grs::main.versions()));
 }
 
 BC_AUTO_TEST_CASE(context__construct__btc_wif_ltc_versions__invalid)
@@ -85,10 +85,10 @@ BC_AUTO_TEST_CASE(context__construct__ltc_testnet_wif__round_trips)
 
 BC_AUTO_TEST_CASE(context__regtest__btc__testnet_versions_with_regtest_p2w)
 {
-    BC_REQUIRE_EQUAL(ctx::btc::regtest.p2w, "bcrt");
-    BC_REQUIRE_EQUAL(ctx::btc::regtest.versions(), ctx::btc::test.versions());
-    BC_REQUIRE_EQUAL(ctx::btc::regtest.hd_prefixes(), ctx::btc::test.hd_prefixes());
-    BC_REQUIRE_EQUAL(ctx::btc::regtest.p2sh, ctx::btc::test.p2sh);
+    BC_REQUIRE_EQUAL(ctx::grs::regtest.p2w, "grsrt");
+    BC_REQUIRE_EQUAL(ctx::grs::regtest.versions(), ctx::grs::test.versions());
+    BC_REQUIRE_EQUAL(ctx::grs::regtest.hd_prefixes(), ctx::grs::test.hd_prefixes());
+    BC_REQUIRE_EQUAL(ctx::grs::regtest.p2sh, ctx::grs::test.p2sh);
 }
 
 BC_AUTO_TEST_CASE(context__regtest__ltc__testnet_versions_with_regtest_p2w)
@@ -101,33 +101,33 @@ BC_AUTO_TEST_CASE(context__regtest__ltc__testnet_versions_with_regtest_p2w)
 
 BC_AUTO_TEST_CASE(context__sp__btc_networks__bip352)
 {
-    BC_REQUIRE_EQUAL(ctx::btc::main.sp, "sp");
-    BC_REQUIRE_EQUAL(ctx::btc::test.sp, "tsp");
-    BC_REQUIRE_EQUAL(ctx::btc::regtest.sp, "tsp");
+    BC_REQUIRE_EQUAL(ctx::grs::main.sp, "grssp");
+    BC_REQUIRE_EQUAL(ctx::grs::test.sp, "tgrssp");
+    BC_REQUIRE_EQUAL(ctx::grs::regtest.sp, "grssprt");
     BC_REQUIRE(ctx::ltc::main.sp.empty());
 }
 
 BC_AUTO_TEST_CASE(context__sp_scan__btc_networks__bip392)
 {
-    BC_REQUIRE_EQUAL(ctx::btc::main.sp_scan, "spscan");
-    BC_REQUIRE_EQUAL(ctx::btc::test.sp_scan, "tspscan");
-    BC_REQUIRE_EQUAL(ctx::btc::regtest.sp_scan, "tspscan");
+    BC_REQUIRE_EQUAL(ctx::grs::main.sp_scan, "grsspscan");
+    BC_REQUIRE_EQUAL(ctx::grs::test.sp_scan, "tgrsspscan");
+    BC_REQUIRE_EQUAL(ctx::grs::regtest.sp_scan, "grsspscanrt");
     BC_REQUIRE(ctx::ltc::main.sp_scan.empty());
 }
 
 BC_AUTO_TEST_CASE(context__sp_spend__btc_networks__bip392)
 {
-    BC_REQUIRE_EQUAL(ctx::btc::main.sp_spend, "spspend");
-    BC_REQUIRE_EQUAL(ctx::btc::test.sp_spend, "tspspend");
-    BC_REQUIRE_EQUAL(ctx::btc::regtest.sp_spend, "tspspend");
+    BC_REQUIRE_EQUAL(ctx::grs::main.sp_spend, "grsspspend");
+    BC_REQUIRE_EQUAL(ctx::grs::test.sp_spend, "tgrsspspend");
+    BC_REQUIRE_EQUAL(ctx::grs::regtest.sp_spend, "grsspspendrt");
     BC_REQUIRE(ctx::ltc::main.sp_spend.empty());
 }
 
 BC_AUTO_TEST_CASE(context__construct__regtest_wif__round_trips)
 {
-    const ec_private secret(base16_array(SECRET), ctx::btc::regtest.versions());
-    BC_REQUIRE(ec_private(secret.encoded(), ctx::btc::regtest.versions()));
-    BC_REQUIRE(!ec_private(secret.encoded(), ctx::btc::main.versions()));
+    const ec_private secret(base16_array(SECRET), ctx::grs::regtest.versions());
+    BC_REQUIRE(ec_private(secret.encoded(), ctx::grs::regtest.versions()));
+    BC_REQUIRE(!ec_private(secret.encoded(), ctx::grs::main.versions()));
 }
 
 BC_AUTO_TEST_SUITE_END()

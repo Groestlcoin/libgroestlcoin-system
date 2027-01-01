@@ -27,6 +27,11 @@ static const auto& genesis() NOEXCEPT
     return block;
 }
 
+static hash_digest expected() NOEXCEPT
+{
+    return bitcoin_hash(genesis().header().to_data());
+}
+
 BC_AUTO_TEST_CASE(sha256x2_writer__stream__genesis_block__expected)
 {
     std::ostringstream hash;
@@ -34,7 +39,7 @@ BC_AUTO_TEST_CASE(sha256x2_writer__stream__genesis_block__expected)
     genesis().header().to_data(hasher);
     hasher.flush();
     BC_REQUIRE(hasher);
-    BC_REQUIRE_EQUAL(hash.str(), to_string(genesis().hash()));
+    BC_REQUIRE_EQUAL(hash.str(), to_string(expected()));
 }
 
 BC_AUTO_TEST_CASE(sha256x2_writer__fast__genesis_block__expected)
@@ -45,7 +50,7 @@ BC_AUTO_TEST_CASE(sha256x2_writer__fast__genesis_block__expected)
     genesis().header().to_data(hasher);
     hasher.flush();
     BC_REQUIRE(hasher);
-    BC_REQUIRE_EQUAL(hash, genesis().hash());
+    BC_REQUIRE_EQUAL(hash, expected());
 }
 
 BC_AUTO_TEST_CASE(sha256x2_writer__copy__genesis_block__expected)
@@ -55,7 +60,7 @@ BC_AUTO_TEST_CASE(sha256x2_writer__copy__genesis_block__expected)
     genesis().header().to_data(hasher);
     hasher.flush();
     BC_REQUIRE(hasher);
-    BC_REQUIRE_EQUAL(hash, genesis().hash());
+    BC_REQUIRE_EQUAL(hash, expected());
 }
 
 BC_AUTO_TEST_CASE(sha256x2_writer__text__genesis_block__expected)
@@ -65,7 +70,7 @@ BC_AUTO_TEST_CASE(sha256x2_writer__text__genesis_block__expected)
     genesis().header().to_data(hasher);
     hasher.flush();
     BC_REQUIRE(hasher);
-    BC_REQUIRE_EQUAL(hash, to_string(genesis().hash()));
+    BC_REQUIRE_EQUAL(hash, to_string(expected()));
 }
 
 BC_AUTO_TEST_CASE(sha256x2_writer__data__genesis_block__expected)
@@ -75,7 +80,7 @@ BC_AUTO_TEST_CASE(sha256x2_writer__data__genesis_block__expected)
     genesis().header().to_data(hasher);
     hasher.flush();
     BC_REQUIRE(hasher);
-    BC_REQUIRE_EQUAL(hash, to_chunk(genesis().hash()));
+    BC_REQUIRE_EQUAL(hash, to_chunk(expected()));
 }
 
 BC_AUTO_TEST_SUITE_END()

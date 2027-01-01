@@ -66,7 +66,7 @@ on:
       stem-prefix:
         description: >
           Prefix of the package stem before {arch}-{slug}.
-          Example: "bs-macos" matches stems of the form bs-macos-{arch}-{slug}.
+          Example: "gs-macos" matches stems of the form gs-macos-{arch}-{slug}.
           Leave empty to disable parsing (identifier uses the full stem).
         type: string
         required: false
@@ -131,7 +131,7 @@ jobs:
             # ---------------------------------------------------------------
             # Package stem
             #   Pattern download → parent directory is the artifact name
-            #                      (bs-macos-arm64-sha3) → use it directly.
+            #                      (gs-macos-arm64-sha3) → use it directly.
             #   Exact-name / flat → fall back to the binary basename.
             # ---------------------------------------------------------------
             if [[ "${PARENT}" != "." ]]; then

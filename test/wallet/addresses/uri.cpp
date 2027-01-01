@@ -333,15 +333,15 @@ BC_AUTO_TEST_CASE(uri__parse__http1_1_targets__expected)
 BC_AUTO_TEST_CASE(uri__set_scheme__invalid__false)
 {
     uri instance;
-    BC_REQUIRE(instance.decode("bitcoin:test"));
-    BC_REQUIRE(!instance.set_scheme("1bitcoin"));
-    BC_REQUIRE_EQUAL(instance.scheme(), "bitcoin");
+    BC_REQUIRE(instance.decode("groestlcoin:test"));
+    BC_REQUIRE(!instance.set_scheme("1groestlcoin"));
+    BC_REQUIRE_EQUAL(instance.scheme(), "groestlcoin");
 }
 
 BC_AUTO_TEST_CASE(uri__set_scheme__valid__expected)
 {
     uri instance;
-    BC_REQUIRE(instance.decode("bitcoin:test"));
+    BC_REQUIRE(instance.decode("groestlcoin:test"));
     BC_REQUIRE(instance.set_scheme("http"));
     BC_REQUIRE_EQUAL(instance.scheme(), "http");
 }
@@ -349,14 +349,14 @@ BC_AUTO_TEST_CASE(uri__set_scheme__valid__expected)
 BC_AUTO_TEST_CASE(uri__set_authority__invalid__false)
 {
     uri instance;
-    BC_REQUIRE(instance.decode("bitcoin://host/test"));
+    BC_REQUIRE(instance.decode("groestlcoin://host/test"));
     BC_REQUIRE(!instance.set_authority("%zz"));
 }
 
 BC_AUTO_TEST_CASE(uri__set_authority__valid__expected)
 {
     uri instance;
-    BC_REQUIRE(instance.decode("bitcoin://host/test"));
+    BC_REQUIRE(instance.decode("groestlcoin://host/test"));
     BC_REQUIRE(instance.set_authority("other"));
     BC_REQUIRE_EQUAL(instance.authority(), "other");
 }
@@ -396,7 +396,7 @@ BC_AUTO_TEST_CASE(uri__decode__port__expected)
 BC_AUTO_TEST_CASE(uri__decode_query__plus__literal)
 {
     uri instance;
-    BC_REQUIRE(instance.decode("bitcoin:?message=hello+bitcoin&a%2Bb=c%2Bd"));
+    BC_REQUIRE(instance.decode("groestlcoin:?message=hello+bitcoin&a%2Bb=c%2Bd"));
     BC_REQUIRE_EQUAL(instance.query(), "message=hello+bitcoin&a+b=c+d");
 
     const auto map = instance.decode_query();

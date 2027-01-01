@@ -15,7 +15,7 @@ on:
         required: false
         type: string
       tag-system:
-        description: "libbitcoin-system tag used for release generation."
+        description: "libgroestlcoin-system tag used for release generation."
         required: true
         type: string
       include-symbols:
@@ -60,15 +60,15 @@ jobs:
           for REPO in system; do
             TAG_VAR="TAG_${REPO}"
             TAG="${!TAG_VAR}"
-            REFS=$(git ls-remote "https://github.com/${OWNER}/libbitcoin-${REPO}" \
+            REFS=$(git ls-remote "https://github.com/${OWNER}/libgroestlcoin-${REPO}" \
               "refs/tags/${TAG}" "refs/tags/${TAG}^{}")
             SHA=$(echo "${REFS}" | awk '/\^\{\}$/ { print $1 }')
             SHA=${SHA:-$(echo "${REFS}" | awk 'NR == 1 { print $1 }')}
             if [[ -z "${SHA}" ]]; then
-              echo "::error::libbitcoin-${REPO} has no tag '${TAG}'"
+              echo "::error::libgroestlcoin-${REPO} has no tag '${TAG}'"
               exit 1
             fi
-            echo "libbitcoin-${REPO} ${TAG} → ${SHA}" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "libgroestlcoin-${REPO} ${TAG} → ${SHA}" | tee -a "$GITHUB_STEP_SUMMARY"
             echo "${REPO}=${SHA}" >> "$GITHUB_OUTPUT"
           done
 
@@ -111,7 +111,7 @@ jobs:
             toolchain: x86_64-linux-gnu
             image-principle: ubuntu-24.04
             image-cross-verify: ubuntu-24.04-arm
-            project: libbitcoin-system
+            project: libgroestlcoin-system
             program: selector
             linkflags: -static-libstdc++ -static-libgcc
             include-symbols: false
@@ -122,7 +122,7 @@ jobs:
             toolchain: aarch64-linux-gnu
             image-principle: ubuntu-24.04
             image-cross-verify: ubuntu-24.04-arm
-            project: libbitcoin-system
+            project: libgroestlcoin-system
             program: selector
             linkflags: -static-libstdc++ -static-libgcc
             include-symbols: false
@@ -135,7 +135,7 @@ jobs:
             image-cross-verify: ubuntu-24.04
             sdk: apple
             deployment-target: "13.3"
-            project: libbitcoin-system
+            project: libgroestlcoin-system
             program: selector
             include-symbols: false
 
@@ -147,7 +147,7 @@ jobs:
             image-cross-verify: ubuntu-24.04
             sdk: apple
             deployment-target: "13.3"
-            project: libbitcoin-system
+            project: libgroestlcoin-system
             program: selector
             include-symbols: false
 
@@ -158,7 +158,7 @@ jobs:
             image-principle: ubuntu-24.04
             image-cross-verify: ubuntu-24.04
             sdk: windows
-            project: libbitcoin-system
+            project: libgroestlcoin-system
             program: selector
             include-symbols: false
 
@@ -169,7 +169,7 @@ jobs:
             image-principle: ubuntu-24.04
             image-cross-verify: ubuntu-24.04
             sdk: windows
-            project: libbitcoin-system
+            project: libgroestlcoin-system
             program: selector
             include-symbols: false
 
@@ -393,8 +393,8 @@ jobs:
             release/*/*
             release/*.asc
           body: |
-            **libbitcoin-system [${{ github.event.inputs.tag-system }}](https://github.com/${{ github.repository_owner }}/libbitcoin-system/tree/${{ github.event.inputs.tag-system }})**
+            **libgroestlcoin-system [${{ github.event.inputs.tag-system }}](https://github.com/${{ github.repository_owner }}/libgroestlcoin-system/tree/${{ github.event.inputs.tag-system }})**
 
             Built from:
-            - ${{ github.repository_owner }}/libbitcoin-system [${{ github.event.inputs.tag-system }}](https://github.com/${{ github.repository_owner }}/libbitcoin-system/tree/${{ github.event.inputs.tag-system }})
+            - ${{ github.repository_owner }}/libgroestlcoin-system [${{ github.event.inputs.tag-system }}](https://github.com/${{ github.repository_owner }}/libgroestlcoin-system/tree/${{ github.event.inputs.tag-system }})
             ${{ steps.sig.outputs.signed == 'true' && 'Signed with public_key.asc file below.' || '' }}

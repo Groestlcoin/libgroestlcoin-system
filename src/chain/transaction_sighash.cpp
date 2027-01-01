@@ -203,7 +203,7 @@ void transaction::unversioned_sighash(hash_digest& out,
 
     // Create hash writer.
     stream::out::fast stream{ out };
-    hash::sha256x2::fast sink{ stream };
+    hash::sha256::fast sink{ stream };
 
     switch (flag)
     {

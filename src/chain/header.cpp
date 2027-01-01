@@ -257,15 +257,8 @@ hash_digest header::hash() const NOEXCEPT
     if (hash_)
         return *hash_;
 
-    BC_PUSH_WARNING(LOCAL_VARIABLE_NOT_INITIALIZED)
-    hash_digest digest;
-    BC_POP_WARNING()
-
-    stream::out::fast stream{ digest };
-    hash::sha256x2::fast sink{ stream };
-    to_data(sink);
-    sink.flush();
-    return digest;
+    const auto buffer = to_data();
+    return groestl_hash(buffer);
 }
 
 // computed, not used in consensus.

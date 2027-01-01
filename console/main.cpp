@@ -35,10 +35,10 @@ static void hold_console()
 }
 
 // "try" functions safe for instructions not compiled in.
-// The program defaults to bs.
-// selector [bs | bx]           Write the release file name for this machine.
-// selector [bs | bx] <release> Write the release download url for this machine.
-// selector [bs | bx] --latest  Write the latest release download url.
+// The program defaults to gs.
+// selector [gs | gx]           Write the release file name for this machine.
+// selector [gs | gx] <release> Write the release download url for this machine.
+// selector [gs | gx] --latest  Write the latest release download url.
 // selector --tags              Write each supported build tag, one per line.
 int main(int argc, char* argv[])
 {
@@ -66,25 +66,25 @@ int main(int argc, char* argv[])
         return EXIT_SUCCESS;
     }
 
-    const auto bx = (first == "bx");
-    const auto position = (bx || first == "bs") ? 2 : 1;
+    const auto gx = (first == "gx");
+    const auto position = (gx || first == "gs") ? 2 : 1;
     const std::string option{ argc > position ? argv[position] : "" };
     const auto latest = (option == "--latest");
 
-    // bx releases are not built for build tags.
-    const auto name = bx ? build_name("bx", {}) : build_name("bs", tags);
+    // gx releases are not built for build tags.
+    const auto name = gx ? build_name("gx", {}) : build_name("gs", tags);
     if (name.empty() || argc > (position + 1) ||
         (!latest && option.starts_with("-")))
     {
-        std::cerr << "usage: selector [bs | bx] [<release> | --latest]"
+        std::cerr << "usage: selector [gs | gx] [<release> | --latest]"
             << std::endl << "       selector --tags" << std::endl;
         hold_console();
         return EXIT_FAILURE;
     }
 
     if (!option.empty())
-        std::cout << "https://github.com/libbitcoin/libbitcoin-"
-            << (bx ? "explorer" : "server") << "/releases/"
+        std::cout << "https://github.com/Groestlcoin/libgroestlcoin-"
+            << (gx ? "explorer" : "server") << "/releases/"
             << (latest ? "latest/download" : "download/" + option) << "/";
 
     std::cout << name << std::endl;

@@ -45,7 +45,7 @@ hash_digest transaction::output_hash_v0(
 
     hash_digest digest{};
     stream::out::fast stream{ digest };
-    hash::sha256x2::fast sink{ stream };
+    hash::sha256::fast sink{ stream };
     outputs_->at(index)->to_data(sink);
     sink.flush();
     return digest;
@@ -70,7 +70,7 @@ void transaction::version0_sighash(hash_digest& out,
 
     // Create hash writer.
     stream::out::fast stream{ out };
-    hash::sha256x2::fast sink{ stream };
+    hash::sha256::fast sink{ stream };
 
     sink.write_4_bytes_little_endian(version_);
     sink.write_bytes(!anyone ? double_hash_points() : null_hash);

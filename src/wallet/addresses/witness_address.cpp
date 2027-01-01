@@ -168,7 +168,8 @@ witness_address::parse_result witness_address::parse_prefix(
         return parse_result::prefix_invalid_character;
 
     // If strict require a known prefix.
-    if (strict && prefix != mainnet && prefix != testnet)
+    if (strict && prefix != mainnet && prefix != testnet &&
+        prefix != regtest)
         return parse_result::prefix_unknown;
         
     return parse_result::valid;

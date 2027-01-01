@@ -548,9 +548,10 @@ uint32_t chain_state::work_required(const data& values, const forks& forks,
     if (is_zero(compact::expand(bits_high(values))))
         return 0;
 
-    // Regtest bypasses all retargeting.
+    // Regtest bypasses all retargeting, genesis to first block uses limit.
     if (!forks.retarget)
-        return bits_high(values);
+        return is_one(values.height) ? settings.proof_of_work_limit :
+            bits_high(values);
 
     // Mainnet and testnet retarget on interval.
     if (is_retarget_height(values.height, settings.retargeting_interval()))

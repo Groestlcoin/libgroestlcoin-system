@@ -23,11 +23,11 @@ BC_AUTO_TEST_SUITE(ec_private_tests)
 using namespace bc::system::wallet;
 
 #define SECRET "8010b1bb119ad37d4b65a1022a314897b1b3614b345974332cb1b9582cf03536"
-#define WIF_COMPRESSED "L1WepftUBemj6H4XQovkiW1ARVjxMqaw4oj2kmkYqdG1xTnBcHfC"
-#define WIF_UNCOMPRESSED "5JngqQmHagNTknnCshzVUysLMWAjT23FWs1TgNU5wyFH5SB3hrP"
+#define WIF_COMPRESSED "L1WepftUBemj6H4XQovkiW1ARVjxMqaw4oj2kmkYqdG1xTmheB8Q"
+#define WIF_UNCOMPRESSED "5JngqQmHagNTknnCshzVUysLMWAjT23FWs1TgNU5wyFH5UkCXTz"
 
-#define WIF_COMPRESSED_TESTNET "cRseHatKciTzFiXnoDjt5pWE3j3N2Hgd8qsVsCD4Ljv2DCwuD1V6"
-#define WIF_UNCOMPRESSED_TESTNET "92ZKR9aqAuSbirHVW3tQMaRJ1AXScBaSrosQkzpbHhzKrVBsZBL"
+#define WIF_COMPRESSED_TESTNET "cRseHatKciTzFiXnoDjt5pWE3j3N2Hgd8qsVsCD4Ljv2DCvYKULf"
+#define WIF_UNCOMPRESSED_TESTNET "92ZKR9aqAuSbirHVW3tQMaRJ1AXScBaSrosQkzpbHhzKrURsszf"
 
 BC_AUTO_TEST_CASE(ec_private__seed__empty__valid)
 {
@@ -59,7 +59,7 @@ BC_AUTO_TEST_CASE(ec_private__decode_wif__compressed__true)
 {
     const ec_private secret(WIF_COMPRESSED);
     BC_REQUIRE_EQUAL(encode_base16(secret.secret()), SECRET);
-    BC_REQUIRE_EQUAL(secret.versions(), 0x8000);
+    BC_REQUIRE_EQUAL(secret.versions(), 0x8024);
     BC_REQUIRE(secret.compressed());
 }
 
@@ -67,7 +67,7 @@ BC_AUTO_TEST_CASE(ec_private__decode_wif__uncompressed__false)
 {
     const ec_private secret(WIF_UNCOMPRESSED);
     BC_REQUIRE_EQUAL(encode_base16(secret.secret()), SECRET);
-    BC_REQUIRE_EQUAL(secret.versions(), 0x8000);
+    BC_REQUIRE_EQUAL(secret.versions(), 0x8024);
     BC_REQUIRE(!secret.compressed());
 }
 

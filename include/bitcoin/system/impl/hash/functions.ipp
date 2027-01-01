@@ -99,6 +99,11 @@ INLINE hash_digest sha256_hash(const hash_digest& left,
     return sha256::hash(left, right);
 }
 
+INLINE hash_digest sha256_hash(size_t size, const uint8_t* data) NOEXCEPT
+{
+    return accumulator<sha256>::hash(size, data);
+}
+
 INLINE hash_digest sha256_hash2(const data_slice& left,
     const data_slice& right) NOEXCEPT
 {
@@ -143,6 +148,27 @@ template <typename Type>
 INLINE data_chunk bitcoin_short_chunk(const Type& data) NOEXCEPT
 {
     return accumulator<rmd160>::hash_chunk(accumulator<sha256>::hash(data));
+}
+
+// Groestl-512 hashing [Groestlcoin].
+template <typename Type>
+INLINE long_hash groestl512_hash(const Type& data) NOEXCEPT
+{
+    const data_slice view{ data };
+    return groestl512_hash(view.size(), view.data());
+}
+
+template <typename Type>
+INLINE hash_digest groestl_hash(const Type& data) NOEXCEPT
+{
+    const data_slice view{ data };
+    return groestl_hash(view.size(), view.data());
+}
+
+template <typename Type>
+INLINE data_chunk groestl_chunk(const Type& data) NOEXCEPT
+{
+    return to_chunk(groestl_hash(data));
 }
 
 // Bitcoin hash (sha256(sha256)) [script, chain, wallet].

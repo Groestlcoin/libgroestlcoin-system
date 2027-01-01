@@ -156,7 +156,7 @@ BC_AUTO_TEST_CASE(checked__properies__mini__expected)
     const auto expected_prefix = mini_checked::prefix_type{ 42 };
     BC_REQUIRE(mini_instance.prefix() == expected_prefix);
     BC_REQUIRE(mini_instance.payload() == test_mini_hash);
-    BC_REQUIRE_EQUAL(encode_base16(mini_instance.checksum()), "6a7b");
+    BC_REQUIRE_EQUAL(encode_base16(mini_instance.checksum()), "f7c9");
 }
 
 BC_AUTO_TEST_CASE(checked__properies__short__expected)
@@ -166,7 +166,7 @@ BC_AUTO_TEST_CASE(checked__properies__short__expected)
     const auto expected_prefix = short_checked::prefix_type{ 42, 24 };
     BC_REQUIRE(short_instance.prefix() == expected_prefix);
     BC_REQUIRE(short_instance.payload() == test_short_hash);
-    BC_REQUIRE_EQUAL(encode_base16(short_instance.checksum()), "77a9ccbb");
+    BC_REQUIRE_EQUAL(encode_base16(short_instance.checksum()), "85e4dcea");
 }
 
 BC_AUTO_TEST_CASE(checked__properies__long__expected)
@@ -176,7 +176,7 @@ BC_AUTO_TEST_CASE(checked__properies__long__expected)
     const auto expected_prefix = long_checked::prefix_type{ 1, 24, 42, 2, 0 };
     BC_REQUIRE(long_instance.prefix() == expected_prefix);
     BC_REQUIRE(long_instance.payload() == test_long_hash);
-    BC_REQUIRE_EQUAL(encode_base16(long_instance.checksum()), "2aed29c75b84cdaf");
+    BC_REQUIRE_EQUAL(encode_base16(long_instance.checksum()), "6848179284310421");
 }
 
 BC_AUTO_TEST_CASE(checked__equality__same__true)
@@ -186,7 +186,7 @@ BC_AUTO_TEST_CASE(checked__equality__same__true)
     const auto expected_prefix = long_checked::prefix_type{ 1, 24, 42, 2, 0 };
     BC_REQUIRE(long_instance.prefix() == expected_prefix);
     BC_REQUIRE(long_instance.payload() == test_long_hash);
-    BC_REQUIRE_EQUAL(encode_base16(long_instance.checksum()), "2aed29c75b84cdaf");
+    BC_REQUIRE_EQUAL(encode_base16(long_instance.checksum()), "6848179284310421");
 }
 
 

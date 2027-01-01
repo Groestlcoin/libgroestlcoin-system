@@ -44,7 +44,7 @@ static const auto tx1_data = base16_chunk(
     "00");
 
 constexpr auto tx1_hash = base16_hash(
-    "bf7c3f5a69a78edd81f3eff7e93a37fb2d7da394d48db4d85e7e5353b9b8e270");
+    "a6100d93ceb3d26d1fbdf21850a19d684274a6e90bf1cd7d1a9c0a90da77f864");
 
 static const auto tx2_data = base16_chunk(
     "010000000364e62ad837f29617bafeae951776e7a6b3019b2da37827921548d1"
@@ -66,7 +66,7 @@ static const auto tx2_data = base16_chunk(
     "e61e66fe5d88ac00000000");
 
 constexpr auto tx2_hash = base16_hash(
-    "8a6d9302fbe24f0ec756a94ecfc837eaffe16c43d1e68c62dfe980d99eea556f");
+    "45d3a9eebf43a62f08da19d99bfb20296559b7ed35c5afe6a1c3c764867cd6e9");
 
 static const auto tx3_data = base16_chunk(
     "010000000100000000000000000000000000000000000000000000000000000000000"
@@ -85,7 +85,7 @@ static const auto tx4_data = base16_chunk(
     "8a8ade38191e381a6e381afe38184e381aae3818400000000");
 
 static const auto tx4_hash = base16_hash(
-    "cb1e303db604f066225eb14d59d3f8d2231200817bc9d4610d2802586bd93f8a");
+    "246882310f0d5a87442ca2447dcfd6c5b25eb4f79b6a6b08b734aafb7093b99b");
 
 // Access protected validation methods.
 class accessor
@@ -1662,8 +1662,8 @@ BC_AUTO_TEST_CASE(transaction__check_signature__normal__success)
     const transaction parent_tx(tx_data, true);
     BC_REQUIRE(parent_tx.is_valid());
 
-    const auto distinguished = base16_chunk("304402205d8feeb312478e468d0b514e63e113958d7214fa572acd87079a7f0cc026fc5c02200fa76ea05bf243af6d0f9177f241caf606d01fcfd5e62d6befbca24e569e5c27");
-    const auto pubkey = base16_chunk("02100a1a9ca2c18932d6577c58f225580184d0e08226d41959874ac963e3c1b2fe");
+    const auto distinguished = base16_chunk("3045022100de148d90437f1b6eac4d4bb2f96079a0e366b048d61e1b48e3cade74393191b30220431cf2a776e0bc58e82cc7766f6dcba5f8c1e0a4fe1b60a678d07c0b5b01d868");
+    const auto pubkey = base16_chunk("028c28a97bf8298bc0d23d8c749452a32e694b65e30a9472a3954ab30fe5324caa");
     const auto script_data = base16_chunk("76a914fcc9b36d38cf55d7d5b4ee4dddb6b2c17612f48c88ac");
     const script subscript(script_data, false);
     BC_REQUIRE(parent_tx.is_valid());
@@ -1695,7 +1695,7 @@ BC_AUTO_TEST_CASE(transaction__create_endorsement__single_input_single_output__e
     endorsement out;
     BC_REQUIRE(test_tx.create_endorsement(out, secret, prevout_script, index, value, coverage::hash_all, script_version::unversioned, flags));
 
-    const auto expected = base16_chunk("3045022100e428d3cc67a724cb6cfe8634aa299e58f189d9c46c02641e936c40cc16c7e8ed0220083949910fe999c21734a1f33e42fca15fb463ea2e08f0a1bccd952aacaadbb801");
+    const auto expected = base16_chunk("304402204cecbdf30f9d8da7154242ccc4e4e87c6e86c93509a1a197865c3326bb4154a5022042a187afbf89bd609cd773477b202065c0fb1c943d40fa17245eb706931698c801");
     BC_REQUIRE_EQUAL(out, expected);
 }
 
@@ -1715,7 +1715,7 @@ BC_AUTO_TEST_CASE(transaction__create_endorsement__single_input_no_output__expec
     endorsement out;
     BC_REQUIRE(test_tx.create_endorsement(out, secret, prevout_script, index, value, coverage::hash_all, script_version::unversioned, flags));
 
-    const auto expected = base16_chunk("3045022100ba57820be5f0b93a0d5b880fbf2a86f819d959ecc24dc31b6b2d4f6ed286f253022071ccd021d540868ee10ca7634f4d270dfac7aea0d5912cf2b104111ac9bc756b01");
+    const auto expected = base16_chunk("3045022100e950fee52ac180c43287858e3a19d7106afae66ef56cf483052a77c4d546333202202418ba442fcc66d8c00b7afd9569d4418fcd5c557a85c228bebed74de5befe4301");
     BC_REQUIRE_EQUAL(out, expected);
 }
 
@@ -1738,7 +1738,7 @@ BC_AUTO_TEST_CASE(transaction__signature_hash__all__expected)
     const hash_cptr tapleaf{};
     BC_REQUIRE(test_tx.signature_hash(sighash, input, prevout_script, value, tapleaf, script_version::unversioned, coverage::hash_all, flags));
 
-    const auto expected = base16_array("f89572635651b2e4f89778350616989183c98d1a721c911324bf9f17a0cf5bf0");
+    const auto expected = base16_array("f07f17fc2d70550f7eb04886fe81a8786bae3ebd62be978a0a38eab2bd5e900c");
     BC_REQUIRE_EQUAL(sighash, expected);
 }
 
@@ -1772,7 +1772,7 @@ BC_AUTO_TEST_CASE(transaction__signature_hash__unversioned_all__expected)
     const hash_cptr tapleaf{};
     hash_digest sighash{};
     BC_REQUIRE(tx.signature_hash(sighash, input, subscript, 0, tapleaf, script_version::unversioned, coverage::hash_all, flags::no_rules));
-    BC_REQUIRE_EQUAL(sighash, base16_array("6e8be8581d56213cea29b15b05763e925246c09e35ae9942fbf1bae8730f849a"));
+    BC_REQUIRE_EQUAL(sighash, base16_array("fe9ce581455a9dd614042a1efdc454b4a6878b01d3b33e73a988edea8283c170"));
 }
 
 BC_AUTO_TEST_CASE(transaction__signature_hash__unversioned_none__expected)
@@ -1783,7 +1783,7 @@ BC_AUTO_TEST_CASE(transaction__signature_hash__unversioned_none__expected)
     const hash_cptr tapleaf{};
     hash_digest sighash{};
     BC_REQUIRE(tx.signature_hash(sighash, input, subscript, 0, tapleaf, script_version::unversioned, coverage::hash_none, flags::no_rules));
-    BC_REQUIRE_EQUAL(sighash, base16_array("07af6b16850616dbc378c34ef2b8cdfcc7d63e2a7dd85c84bab41e8dedca8d19"));
+    BC_REQUIRE_EQUAL(sighash, base16_array("a381ee5378a04a8c1dc92ff88f0da3ef218b87ca8ac36bea7fd317bb3dbef0c7"));
 }
 
 BC_AUTO_TEST_CASE(transaction__signature_hash__unversioned_single__expected)
@@ -1794,7 +1794,7 @@ BC_AUTO_TEST_CASE(transaction__signature_hash__unversioned_single__expected)
     const hash_cptr tapleaf{};
     hash_digest sighash{};
     BC_REQUIRE(tx.signature_hash(sighash, input, subscript, 0, tapleaf, script_version::unversioned, coverage::hash_single, flags::no_rules));
-    BC_REQUIRE_EQUAL(sighash, base16_array("d2bcdf411cae692cff594654c7069d6bdc48378ddaa8e5e01d5a6f92a1843fb1"));
+    BC_REQUIRE_EQUAL(sighash, base16_array("25259433c5a8975295c86db3acadad6ac3e1484b89aee654630d137f0485b05e"));
 }
 
 BC_AUTO_TEST_CASE(transaction__signature_hash__unversioned_all_anyone_can_pay__expected)
@@ -1805,7 +1805,7 @@ BC_AUTO_TEST_CASE(transaction__signature_hash__unversioned_all_anyone_can_pay__e
     const hash_cptr tapleaf{};
     hash_digest sighash{};
     BC_REQUIRE(tx.signature_hash(sighash, input, subscript, 0, tapleaf, script_version::unversioned, coverage::all_anyone_can_pay, flags::no_rules));
-    BC_REQUIRE_EQUAL(sighash, base16_array("ebda8aa0db2288a47d097108211e555aa7319ad53e573a604ad7c04f99143b66"));
+    BC_REQUIRE_EQUAL(sighash, base16_array("c7b630b4733992e017195634a5138e87ed480846dc833594c49627389d8ba707"));
 }
 
 BC_AUTO_TEST_CASE(transaction__signature_hash__unversioned_none_anyone_can_pay__expected)
@@ -1816,7 +1816,7 @@ BC_AUTO_TEST_CASE(transaction__signature_hash__unversioned_none_anyone_can_pay__
     const hash_cptr tapleaf{};
     hash_digest sighash{};
     BC_REQUIRE(tx.signature_hash(sighash, input, subscript, 0, tapleaf, script_version::unversioned, coverage::none_anyone_can_pay, flags::no_rules));
-    BC_REQUIRE_EQUAL(sighash, base16_array("8cba56695f43d3185bbd74742a6ae82d0415bb0bb5a566d6d9ada1441ee9cb4f"));
+    BC_REQUIRE_EQUAL(sighash, base16_array("11afeb38f1e46350699925b07e52a24728b8f2b2581f7bdcff83b427e03888f0"));
 }
 
 BC_AUTO_TEST_CASE(transaction__signature_hash__unversioned_single_anyone_can_pay__expected)
@@ -1827,7 +1827,7 @@ BC_AUTO_TEST_CASE(transaction__signature_hash__unversioned_single_anyone_can_pay
     const hash_cptr tapleaf{};
     hash_digest sighash{};
     BC_REQUIRE(tx.signature_hash(sighash, input, subscript, 0, tapleaf, script_version::unversioned, coverage::single_anyone_can_pay, flags::no_rules));
-    BC_REQUIRE_EQUAL(sighash, base16_array("ae19e548c5bab135dafb27cf22a0117caf8ba3df728198527c469dd3fbac98b1"));
+    BC_REQUIRE_EQUAL(sighash, base16_array("53e3dcf19fa827a438236f345d4be8e65c4ce0b8b711aaa414e21708dad99595"));
 }
 
 BC_AUTO_TEST_CASE(transaction__signature_hash__unversioned_all_first_input__expected)
@@ -1838,7 +1838,7 @@ BC_AUTO_TEST_CASE(transaction__signature_hash__unversioned_all_first_input__expe
     const hash_cptr tapleaf{};
     hash_digest sighash{};
     BC_REQUIRE(tx.signature_hash(sighash, input, subscript, 0, tapleaf, script_version::unversioned, coverage::hash_all, flags::no_rules));
-    BC_REQUIRE_EQUAL(sighash, base16_array("f44ea6f29147d263dcff34dc0d1440d869039e1d159079e22c2b031dfda19521"));
+    BC_REQUIRE_EQUAL(sighash, base16_array("e8d13683fb2a3eab944cf343a54be42270453e9d4d63f47c7936745f08b1507a"));
 }
 
 // CONSENSUS: the Satoshi hash_single bug, input beyond outputs signs one_hash.
@@ -1875,7 +1875,7 @@ BC_AUTO_TEST_CASE(transaction__signature_hash__bip143_p2wpkh__expected)
     const hash_cptr tapleaf{};
     hash_digest sighash{};
     BC_REQUIRE(tx.signature_hash(sighash, input, subscript, 600000000, tapleaf, script_version::segwit, coverage::hash_all, bip143_flags));
-    BC_REQUIRE_EQUAL(sighash, base16_array("c37af31116d1b27caf68aae9e3ac82f1477929014d5b917657d0eb49478cb670"));
+    BC_REQUIRE_EQUAL(sighash, base16_array("78d30165e9873c05d3e3eea458d41559dbb42ad5bb79db4e5be4827a05ed62b4"));
 }
 
 BC_AUTO_TEST_CASE(transaction__signature_hash__bip143_p2sh_p2wpkh__expected)
@@ -1888,7 +1888,7 @@ BC_AUTO_TEST_CASE(transaction__signature_hash__bip143_p2sh_p2wpkh__expected)
     const hash_cptr tapleaf{};
     hash_digest sighash{};
     BC_REQUIRE(tx.signature_hash(sighash, input, subscript, 1000000000, tapleaf, script_version::segwit, coverage::hash_all, bip143_flags));
-    BC_REQUIRE_EQUAL(sighash, base16_array("64f3b0f4dd2bb3aa1ce8566d220cc74dda9df97d8490cc81d89d735c92e59fb6"));
+    BC_REQUIRE_EQUAL(sighash, base16_array("12885c3df56d146075151c6dbf2afe9506333d4f3e6cea38f58ca8520805a30f"));
 }
 
 constexpr char bip143_p2wsh_tx[] = "010000000136641869ca081e70f394c6948e8af409e18b619df2ed74aa106c1ca29787b96e0100000000ffffffff0200e9a435000000001976a914389ffce9cd9ae88dcc0631e88a821ffdbe9bfe2688acc0832f05000000001976a9147480a33f950689af511e6e84c138dbbd3c3ee41588ac00000000";
@@ -1903,7 +1903,7 @@ BC_AUTO_TEST_CASE(transaction__signature_hash__bip143_p2wsh_all__expected)
     const hash_cptr tapleaf{};
     hash_digest sighash{};
     BC_REQUIRE(tx.signature_hash(sighash, input, subscript, bip143_p2wsh_value, tapleaf, script_version::segwit, coverage::hash_all, bip143_flags));
-    BC_REQUIRE_EQUAL(sighash, base16_array("185c0be5263dce5b4bb50a047973c1b6272bfbd0103a89444597dc40b248ee7c"));
+    BC_REQUIRE_EQUAL(sighash, base16_array("f49b945ea2188fbb44771c80c51e3b5185e90748b4600dd45c3e6268f634fa8a"));
 }
 
 BC_AUTO_TEST_CASE(transaction__signature_hash__bip143_p2wsh_none__expected)
@@ -1914,7 +1914,7 @@ BC_AUTO_TEST_CASE(transaction__signature_hash__bip143_p2wsh_none__expected)
     const hash_cptr tapleaf{};
     hash_digest sighash{};
     BC_REQUIRE(tx.signature_hash(sighash, input, subscript, bip143_p2wsh_value, tapleaf, script_version::segwit, coverage::hash_none, bip143_flags));
-    BC_REQUIRE_EQUAL(sighash, base16_array("e9733bc60ea13c95c6527066bb975a2ff29a925e80aa14c213f686cbae5d2f36"));
+    BC_REQUIRE_EQUAL(sighash, base16_array("7f6d8bfa185f6a0562d6a85a4eafc8d4d09f9bd62e88d8083a5cb88c036e93f8"));
 }
 
 BC_AUTO_TEST_CASE(transaction__signature_hash__bip143_p2wsh_single__expected)
@@ -1925,7 +1925,7 @@ BC_AUTO_TEST_CASE(transaction__signature_hash__bip143_p2wsh_single__expected)
     const hash_cptr tapleaf{};
     hash_digest sighash{};
     BC_REQUIRE(tx.signature_hash(sighash, input, subscript, bip143_p2wsh_value, tapleaf, script_version::segwit, coverage::hash_single, bip143_flags));
-    BC_REQUIRE_EQUAL(sighash, base16_array("1e1f1c303dc025bd664acb72e583e933fae4cff9148bf78c157d1e8f78530aea"));
+    BC_REQUIRE_EQUAL(sighash, base16_array("3836dd3218fe38d316bdc4a1a6ac548e13003cf63bde666fb5e320b95739fde7"));
 }
 
 BC_AUTO_TEST_CASE(transaction__signature_hash__bip143_p2wsh_all_anyone_can_pay__expected)
@@ -1936,7 +1936,7 @@ BC_AUTO_TEST_CASE(transaction__signature_hash__bip143_p2wsh_all_anyone_can_pay__
     const hash_cptr tapleaf{};
     hash_digest sighash{};
     BC_REQUIRE(tx.signature_hash(sighash, input, subscript, bip143_p2wsh_value, tapleaf, script_version::segwit, coverage::all_anyone_can_pay, bip143_flags));
-    BC_REQUIRE_EQUAL(sighash, base16_array("2a67f03e63a6a422125878b40b82da593be8d4efaafe88ee528af6e5a9955c6e"));
+    BC_REQUIRE_EQUAL(sighash, base16_array("d9d4aecc2a634ccb011390e766419061ef4c16034f630029ada3faeaf30f89e0"));
 }
 
 BC_AUTO_TEST_CASE(transaction__signature_hash__bip143_p2wsh_none_anyone_can_pay__expected)
@@ -1947,7 +1947,7 @@ BC_AUTO_TEST_CASE(transaction__signature_hash__bip143_p2wsh_none_anyone_can_pay_
     const hash_cptr tapleaf{};
     hash_digest sighash{};
     BC_REQUIRE(tx.signature_hash(sighash, input, subscript, bip143_p2wsh_value, tapleaf, script_version::segwit, coverage::none_anyone_can_pay, bip143_flags));
-    BC_REQUIRE_EQUAL(sighash, base16_array("781ba15f3779d5542ce8ecb5c18716733a5ee42a6f51488ec96154934e2c890a"));
+    BC_REQUIRE_EQUAL(sighash, base16_array("ce6fb80adfe839c7b82c1d61a62b9565cd0bcae0974543a9b710b7be2bcdc65d"));
 }
 
 BC_AUTO_TEST_CASE(transaction__signature_hash__bip143_p2wsh_single_anyone_can_pay__expected)
@@ -1958,7 +1958,7 @@ BC_AUTO_TEST_CASE(transaction__signature_hash__bip143_p2wsh_single_anyone_can_pa
     const hash_cptr tapleaf{};
     hash_digest sighash{};
     BC_REQUIRE(tx.signature_hash(sighash, input, subscript, bip143_p2wsh_value, tapleaf, script_version::segwit, coverage::single_anyone_can_pay, bip143_flags));
-    BC_REQUIRE_EQUAL(sighash, base16_array("511e8e52ed574121fc1b654970395502128263f62662e076dc6baf05c2e6a99b"));
+    BC_REQUIRE_EQUAL(sighash, base16_array("c8d444490802d11060eb56265c5f5f966ca85965f17bd2c13ef214418529e8c2"));
 }
 
 // signature_hash (version 1, bip341 key path vectors)
@@ -2180,11 +2180,11 @@ BC_AUTO_TEST_CASE(transaction__signature_hash__bip143_interleaved_modes__cache_i
 
     hash_digest all1{};
     BC_REQUIRE(tx.signature_hash(all1, input, subscript, bip143_p2wsh_value, tapleaf, script_version::segwit, coverage::hash_all, bip143_flags));
-    BC_REQUIRE_EQUAL(all1, base16_array("185c0be5263dce5b4bb50a047973c1b6272bfbd0103a89444597dc40b248ee7c"));
+    BC_REQUIRE_EQUAL(all1, base16_array("f49b945ea2188fbb44771c80c51e3b5185e90748b4600dd45c3e6268f634fa8a"));
 
     hash_digest single1{};
     BC_REQUIRE(tx.signature_hash(single1, input, subscript, bip143_p2wsh_value, tapleaf, script_version::segwit, coverage::hash_single, bip143_flags));
-    BC_REQUIRE_EQUAL(single1, base16_array("1e1f1c303dc025bd664acb72e583e933fae4cff9148bf78c157d1e8f78530aea"));
+    BC_REQUIRE_EQUAL(single1, base16_array("3836dd3218fe38d316bdc4a1a6ac548e13003cf63bde666fb5e320b95739fde7"));
 
     hash_digest all2{};
     BC_REQUIRE(tx.signature_hash(all2, input, subscript, bip143_p2wsh_value, tapleaf, script_version::segwit, coverage::hash_all, bip143_flags));
@@ -2192,11 +2192,11 @@ BC_AUTO_TEST_CASE(transaction__signature_hash__bip143_interleaved_modes__cache_i
 
     hash_digest none1{};
     BC_REQUIRE(tx.signature_hash(none1, input, subscript, bip143_p2wsh_value, tapleaf, script_version::segwit, coverage::hash_none, bip143_flags));
-    BC_REQUIRE_EQUAL(none1, base16_array("e9733bc60ea13c95c6527066bb975a2ff29a925e80aa14c213f686cbae5d2f36"));
+    BC_REQUIRE_EQUAL(none1, base16_array("7f6d8bfa185f6a0562d6a85a4eafc8d4d09f9bd62e88d8083a5cb88c036e93f8"));
 
     hash_digest anyone1{};
     BC_REQUIRE(tx.signature_hash(anyone1, input, subscript, bip143_p2wsh_value, tapleaf, script_version::segwit, coverage::all_anyone_can_pay, bip143_flags));
-    BC_REQUIRE_EQUAL(anyone1, base16_array("2a67f03e63a6a422125878b40b82da593be8d4efaafe88ee528af6e5a9955c6e"));
+    BC_REQUIRE_EQUAL(anyone1, base16_array("d9d4aecc2a634ccb011390e766419061ef4c16034f630029ada3faeaf30f89e0"));
 
     hash_digest all3{};
     BC_REQUIRE(tx.signature_hash(all3, input, subscript, bip143_p2wsh_value, tapleaf, script_version::segwit, coverage::hash_all, bip143_flags));

@@ -11,12 +11,12 @@ on:
   workflow_dispatch:
     inputs:
       ref-system:
-        description: "libbitcoin-system branch, tag, or commit."
+        description: "libgroestlcoin-system branch, tag, or commit."
         required: false
         type: string
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.repository_owner == 'libbitcoin' && (github.event.pull_request.number || github.run_id) || github.ref }}
+  group: ${{ github.workflow }}-${{ github.repository_owner == 'Groestlcoin' && (github.event.pull_request.number || github.run_id) || github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      CONCURRENCY_GROUP: ${{ github.workflow }}-${{ github.repository_owner == 'libbitcoin' && (github.event.pull_request.number || github.run_id) || github.ref }}
+      CONCURRENCY_GROUP: ${{ github.workflow }}-${{ github.repository_owner == 'Groestlcoin' && (github.event.pull_request.number || github.run_id) || github.ref }}
 
     steps:
         - name: state
@@ -105,12 +105,12 @@ jobs:
 
             if [[ -z "${REF}" ]]; then
               echo "${REPO}=${FALLBACK}" >> "$GITHUB_OUTPUT"
-              echo "libbitcoin-${REPO} (default) ${FALLBACK}" | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "libgroestlcoin-${REPO} (default) ${FALLBACK}" | tee -a "$GITHUB_STEP_SUMMARY"
               return
             fi
 
             local REFS SHA
-            REFS=$(git ls-remote "https://github.com/${OWNER}/libbitcoin-${REPO}" \
+            REFS=$(git ls-remote "https://github.com/${OWNER}/libgroestlcoin-${REPO}" \
               "refs/heads/${REF}" "refs/tags/${REF}" "refs/tags/${REF}^{}" 2>/dev/null || true)
 
             SHA=$(echo "${REFS}" | awk '/\^\{\}$/ { print $1 }')
@@ -120,13 +120,13 @@ jobs:
               if [[ "${REF}" =~ ^[0-9a-f]{7,40}$ ]]; then
                 SHA="${REF}"
               else
-                echo "::error::libbitcoin-${REPO} has no branch, tag, or commit '${REF}'."
+                echo "::error::libgroestlcoin-${REPO} has no branch, tag, or commit '${REF}'."
                 exit 1
               fi
             fi
 
             echo "${REPO}=${SHA}" >> "$GITHUB_OUTPUT"
-            echo "libbitcoin-${REPO} ${REF} → ${SHA}" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "libgroestlcoin-${REPO} ${REF} → ${SHA}" | tee -a "$GITHUB_STEP_SUMMARY"
           }
 
           resolve_one system    "${REF_system}"   "${FB_SELF}"
@@ -629,12 +629,12 @@ jobs:
       QEMU_LD_PREFIX: "${{ matrix.host && format('/usr/{0}', matrix.host) || '' }}"
 
     steps:
-      - name: Checkout repository [libbitcoin-system]
-        id: checkout-libbitcoin-system
+      - name: Checkout repository [libgroestlcoin-system]
+        id: checkout-libgroestlcoin-system
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
-          path: 'libbitcoin-system'
+          path: 'libgroestlcoin-system'
           ref: ${{ needs.resolve.outputs.sha-system }}
           repository: ${{ github.repository }}
 
@@ -730,7 +730,7 @@ jobs:
 
       - name: Execute installation - dependencies
         shell: bash
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         env:
           CFLAGS: '${{ matrix.flags }}'
           CXXFLAGS: '${{ matrix.flags }}'
@@ -753,14 +753,14 @@ jobs:
       - name: Inventory potential intermediate state
         continue-on-error: true
         shell: bash
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         run: |
           du -h
           ls -lahR
 
       - name: Execute installation - target
         shell: bash
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         env:
           CFLAGS: '${{ matrix.flags }} ${{ matrix.coverage_flags }}'
           CXXFLAGS: '${{ matrix.flags }} ${{ matrix.coverage_flags }}'
@@ -784,7 +784,7 @@ jobs:
       - name: Execute tests [cross]
         if: ${{ matrix.host && !contains(matrix.options, '--build-skip-test') }}
         shell: bash
-        working-directory: 'libbitcoin-system/obj/builds/gnu'
+        working-directory: 'libgroestlcoin-system/obj/builds/gnu'
         run: >
           ./test/libbitcoin-system-test
           --log_level=test_suite
@@ -796,16 +796,16 @@ jobs:
       - name: Coverage calculation
         if: ${{ matrix.coverage == 'lcov' }}
         shell: bash
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         run: |
           lcov --ignore-errors version,gcov,mismatch,mismatch --directory . --capture --output-file coverage.info
-          lcov --ignore-errors unused --extract coverage.info "${{ github.workspace }}/libbitcoin-system/include/*" "${{ github.workspace }}/libbitcoin-system/src/*" --output-file coverage.info
-          lcov --ignore-errors unused --remove coverage.info "${{ github.workspace }}/libbitcoin-system/src/words/catalogs/*" "${{ github.workspace }}/libbitcoin-system/src/cuda/*" --output-file coverage.info
+          lcov --ignore-errors unused --extract coverage.info "${{ github.workspace }}/libgroestlcoin-system/include/*" "${{ github.workspace }}/libgroestlcoin-system/src/*" --output-file coverage.info
+          lcov --ignore-errors unused --remove coverage.info "${{ github.workspace }}/libgroestlcoin-system/src/words/catalogs/*" "${{ github.workspace }}/libgroestlcoin-system/src/cuda/*" --output-file coverage.info
 
       - name: Coveralls.io upload
         if: ${{ matrix.coverage == 'lcov' }}
         shell: bash
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         env:
           COVERALLS_REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -819,14 +819,14 @@ jobs:
         shell: bash
         working-directory: ${{ github.workspace }}
         run: |
-          if [[ -e "libbitcoin-system/obj/Testing/Temporary/LastTest.log" ]]; then
-            cp "libbitcoin-system/obj/Testing/Temporary/LastTest.log" libbitcoin-system-LastTest.errors
+          if [[ -e "libgroestlcoin-system/obj/Testing/Temporary/LastTest.log" ]]; then
+            cp "libgroestlcoin-system/obj/Testing/Temporary/LastTest.log" libgroestlcoin-system-LastTest.errors
           fi
-          if [[ -e "libbitcoin-system/obj/test-suite.log" ]]; then
-            cp "libbitcoin-system/obj/test-suite.log" libbitcoin-system-test-suite.errors
+          if [[ -e "libgroestlcoin-system/obj/test-suite.log" ]]; then
+            cp "libgroestlcoin-system/obj/test-suite.log" libgroestlcoin-system-test-suite.errors
           fi
-          if [[ -e "libbitcoin-system/obj/test.log" ]]; then
-            cp "libbitcoin-system/obj/test.log" libbitcoin-system-test.errors
+          if [[ -e "libgroestlcoin-system/obj/test.log" ]]; then
+            cp "libgroestlcoin-system/obj/test.log" libgroestlcoin-system-test.errors
           fi
 
       - name: Test artifact upload
@@ -873,12 +873,12 @@ jobs:
         run: |
           apk add --no-cache bash git build-base autoconf automake libtool pkgconf linux-headers ${{ matrix.package || '' }}
 
-      - name: Checkout repository [libbitcoin-system]
-        id: checkout-libbitcoin-system
+      - name: Checkout repository [libgroestlcoin-system]
+        id: checkout-libgroestlcoin-system
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
-          path: 'libbitcoin-system'
+          path: 'libgroestlcoin-system'
           ref: ${{ needs.resolve.outputs.sha-system }}
           repository: ${{ github.repository }}
       - name: Environmental Computation
@@ -898,7 +898,7 @@ jobs:
 
       - name: Execute installation - dependencies
         shell: bash
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         env:
           CFLAGS: '${{ matrix.flags }}'
           CXXFLAGS: '${{ matrix.flags }}'
@@ -918,14 +918,14 @@ jobs:
       - name: Inventory potential intermediate state
         continue-on-error: true
         shell: bash
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         run: |
           du -h
           ls -lahR
 
       - name: Execute installation - target
         shell: bash
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         env:
           CFLAGS: '${{ matrix.flags }} ${{ matrix.coverage_flags }}'
           CXXFLAGS: '${{ matrix.flags }} ${{ matrix.coverage_flags }}'
@@ -946,16 +946,16 @@ jobs:
       - name: Coverage calculation
         if: ${{ matrix.coverage == 'lcov' }}
         shell: bash
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         run: |
           lcov --ignore-errors version,gcov,mismatch,mismatch --directory . --capture --output-file coverage.info
-          lcov --ignore-errors unused --extract coverage.info "${{ github.workspace }}/libbitcoin-system/include/*" "${{ github.workspace }}/libbitcoin-system/src/*" --output-file coverage.info
-          lcov --ignore-errors unused --remove coverage.info "${{ github.workspace }}/libbitcoin-system/src/words/catalogs/*" "${{ github.workspace }}/libbitcoin-system/src/cuda/*" --output-file coverage.info
+          lcov --ignore-errors unused --extract coverage.info "${{ github.workspace }}/libgroestlcoin-system/include/*" "${{ github.workspace }}/libgroestlcoin-system/src/*" --output-file coverage.info
+          lcov --ignore-errors unused --remove coverage.info "${{ github.workspace }}/libgroestlcoin-system/src/words/catalogs/*" "${{ github.workspace }}/libgroestlcoin-system/src/cuda/*" --output-file coverage.info
 
       - name: Coveralls.io upload
         if: ${{ matrix.coverage == 'lcov' }}
         shell: bash
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         env:
           COVERALLS_REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -969,14 +969,14 @@ jobs:
         shell: bash
         working-directory: ${{ github.workspace }}
         run: |
-          if [[ -e "libbitcoin-system/obj/Testing/Temporary/LastTest.log" ]]; then
-            cp "libbitcoin-system/obj/Testing/Temporary/LastTest.log" libbitcoin-system-LastTest.errors
+          if [[ -e "libgroestlcoin-system/obj/Testing/Temporary/LastTest.log" ]]; then
+            cp "libgroestlcoin-system/obj/Testing/Temporary/LastTest.log" libgroestlcoin-system-LastTest.errors
           fi
-          if [[ -e "libbitcoin-system/obj/test-suite.log" ]]; then
-            cp "libbitcoin-system/obj/test-suite.log" libbitcoin-system-test-suite.errors
+          if [[ -e "libgroestlcoin-system/obj/test-suite.log" ]]; then
+            cp "libgroestlcoin-system/obj/test-suite.log" libgroestlcoin-system-test-suite.errors
           fi
-          if [[ -e "libbitcoin-system/obj/test.log" ]]; then
-            cp "libbitcoin-system/obj/test.log" libbitcoin-system-test.errors
+          if [[ -e "libgroestlcoin-system/obj/test.log" ]]; then
+            cp "libgroestlcoin-system/obj/test.log" libgroestlcoin-system-test.errors
           fi
 
       - name: Test artifact upload
@@ -1344,12 +1344,12 @@ jobs:
       CXX: '${{ matrix.cxx }}'
 
     steps:
-      - name: Checkout repository [libbitcoin-system]
-        id: checkout-libbitcoin-system
+      - name: Checkout repository [libgroestlcoin-system]
+        id: checkout-libgroestlcoin-system
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
-          path: 'libbitcoin-system'
+          path: 'libgroestlcoin-system'
           ref: ${{ needs.resolve.outputs.sha-system }}
           repository: ${{ github.repository }}
 
@@ -1433,7 +1433,7 @@ jobs:
 
       - name: Execute installation - dependencies
         shell: bash
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         env:
           CFLAGS: '${{ matrix.flags }}'
           CXXFLAGS: '${{ matrix.flags }}'
@@ -1454,14 +1454,14 @@ jobs:
       - name: Inventory potential intermediate state
         continue-on-error: true
         shell: bash
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         run: |
           du -h
           ls -lahR
 
       - name: Execute installation - target
         shell: bash
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         env:
           CFLAGS: '${{ matrix.flags }} ${{ matrix.coverage_flags }}'
           CXXFLAGS: '${{ matrix.flags }} ${{ matrix.coverage_flags }}'
@@ -1483,16 +1483,16 @@ jobs:
       - name: Coverage calculation
         if: ${{ matrix.coverage == 'lcov' }}
         shell: bash
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         run: |
           lcov --ignore-errors version,gcov,mismatch,mismatch --directory . --capture --output-file coverage.info
-          lcov --ignore-errors unused --extract coverage.info "${{ github.workspace }}/libbitcoin-system/include/*" "${{ github.workspace }}/libbitcoin-system/src/*" --output-file coverage.info
-          lcov --ignore-errors unused --remove coverage.info "${{ github.workspace }}/libbitcoin-system/src/words/catalogs/*" "${{ github.workspace }}/libbitcoin-system/src/cuda/*" --output-file coverage.info
+          lcov --ignore-errors unused --extract coverage.info "${{ github.workspace }}/libgroestlcoin-system/include/*" "${{ github.workspace }}/libgroestlcoin-system/src/*" --output-file coverage.info
+          lcov --ignore-errors unused --remove coverage.info "${{ github.workspace }}/libgroestlcoin-system/src/words/catalogs/*" "${{ github.workspace }}/libgroestlcoin-system/src/cuda/*" --output-file coverage.info
 
       - name: Coveralls.io upload
         if: ${{ matrix.coverage == 'lcov' }}
         shell: bash
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         env:
           COVERALLS_REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -1506,14 +1506,14 @@ jobs:
         shell: bash
         working-directory: ${{ github.workspace }}
         run: |
-          if [[ -e "libbitcoin-system/obj/Testing/Temporary/LastTest.log" ]]; then
-            cp "libbitcoin-system/obj/Testing/Temporary/LastTest.log" libbitcoin-system-LastTest.errors
+          if [[ -e "libgroestlcoin-system/obj/Testing/Temporary/LastTest.log" ]]; then
+            cp "libgroestlcoin-system/obj/Testing/Temporary/LastTest.log" libgroestlcoin-system-LastTest.errors
           fi
-          if [[ -e "libbitcoin-system/obj/test-suite.log" ]]; then
-            cp "libbitcoin-system/obj/test-suite.log" libbitcoin-system-test-suite.errors
+          if [[ -e "libgroestlcoin-system/obj/test-suite.log" ]]; then
+            cp "libgroestlcoin-system/obj/test-suite.log" libgroestlcoin-system-test-suite.errors
           fi
-          if [[ -e "libbitcoin-system/obj/test.log" ]]; then
-            cp "libbitcoin-system/obj/test.log" libbitcoin-system-test.errors
+          if [[ -e "libgroestlcoin-system/obj/test.log" ]]; then
+            cp "libgroestlcoin-system/obj/test.log" libgroestlcoin-system-test.errors
           fi
 
       - name: Test artifact upload
@@ -1806,12 +1806,12 @@ jobs:
       CXX: '${{ matrix.cxx }}'
 
     steps:
-      - name: Checkout repository [libbitcoin-system]
-        id: checkout-libbitcoin-system
+      - name: Checkout repository [libgroestlcoin-system]
+        id: checkout-libgroestlcoin-system
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
-          path: 'libbitcoin-system'
+          path: 'libgroestlcoin-system'
           ref: ${{ needs.resolve.outputs.sha-system }}
           repository: ${{ github.repository }}
 
@@ -1879,7 +1879,7 @@ jobs:
 
       - name: Execute installation - dependencies
         shell: bash
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         env:
           CFLAGS: '${{ matrix.flags }}'
           CXXFLAGS: '${{ matrix.flags }}'
@@ -1895,14 +1895,14 @@ jobs:
       - name: Inventory potential intermediate state
         continue-on-error: true
         shell: bash
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         run: |
           du -h
           ls -lahR
 
       - name: Execute installation - target
         shell: bash
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         env:
           CFLAGS: '${{ matrix.flags }} ${{ matrix.coverage_flags }}'
           CXXFLAGS: '${{ matrix.flags }} ${{ matrix.coverage_flags }}'
@@ -1919,16 +1919,16 @@ jobs:
       - name: Coverage calculation
         if: ${{ matrix.coverage == 'lcov' }}
         shell: bash
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         run: |
           lcov --ignore-errors version,gcov,mismatch,mismatch --directory . --capture --output-file coverage.info
-          lcov --ignore-errors unused --extract coverage.info "${{ github.workspace }}/libbitcoin-system/include/*" "${{ github.workspace }}/libbitcoin-system/src/*" --output-file coverage.info
-          lcov --ignore-errors unused --remove coverage.info "${{ github.workspace }}/libbitcoin-system/src/words/catalogs/*" "${{ github.workspace }}/libbitcoin-system/src/cuda/*" --output-file coverage.info
+          lcov --ignore-errors unused --extract coverage.info "${{ github.workspace }}/libgroestlcoin-system/include/*" "${{ github.workspace }}/libgroestlcoin-system/src/*" --output-file coverage.info
+          lcov --ignore-errors unused --remove coverage.info "${{ github.workspace }}/libgroestlcoin-system/src/words/catalogs/*" "${{ github.workspace }}/libgroestlcoin-system/src/cuda/*" --output-file coverage.info
 
       - name: Coveralls.io upload
         if: ${{ matrix.coverage == 'lcov' }}
         shell: bash
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         env:
           COVERALLS_REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -1942,14 +1942,14 @@ jobs:
         shell: bash
         working-directory: ${{ github.workspace }}
         run: |
-          if [[ -e "libbitcoin-system/obj/Testing/Temporary/LastTest.log" ]]; then
-            cp "libbitcoin-system/obj/Testing/Temporary/LastTest.log" libbitcoin-system-LastTest.errors
+          if [[ -e "libgroestlcoin-system/obj/Testing/Temporary/LastTest.log" ]]; then
+            cp "libgroestlcoin-system/obj/Testing/Temporary/LastTest.log" libgroestlcoin-system-LastTest.errors
           fi
-          if [[ -e "libbitcoin-system/obj/test-suite.log" ]]; then
-            cp "libbitcoin-system/obj/test-suite.log" libbitcoin-system-test-suite.errors
+          if [[ -e "libgroestlcoin-system/obj/test-suite.log" ]]; then
+            cp "libgroestlcoin-system/obj/test-suite.log" libgroestlcoin-system-test-suite.errors
           fi
-          if [[ -e "libbitcoin-system/obj/test.log" ]]; then
-            cp "libbitcoin-system/obj/test.log" libbitcoin-system-test.errors
+          if [[ -e "libgroestlcoin-system/obj/test.log" ]]; then
+            cp "libgroestlcoin-system/obj/test.log" libgroestlcoin-system-test.errors
           fi
 
       - name: Test artifact upload
@@ -2063,12 +2063,12 @@ jobs:
         with:
           msbuild-architecture: ${{ matrix.platform == 'ARM64' && 'arm64' || 'x64' }}
 
-      - name: Checkout repository [libbitcoin-system]
-        id: checkout-libbitcoin-system
+      - name: Checkout repository [libgroestlcoin-system]
+        id: checkout-libgroestlcoin-system
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
-          path: 'libbitcoin-system'
+          path: 'libgroestlcoin-system'
           ref: ${{ needs.resolve.outputs.sha-system }}
           repository: ${{ github.repository }}
 
@@ -2082,13 +2082,13 @@ jobs:
 
       - name: Force clean nuget package repository
         shell: cmd
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         run: |
           nuget locals all -clear
 
       - name: Execute build
         shell: cmd
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         run: >
           .\builds\msvc\build-msvc.cmd
           --build-src-dir "${{ github.workspace }}"
@@ -2100,7 +2100,7 @@ jobs:
 
       - name: Execute tests
         shell: powershell
-        working-directory: 'libbitcoin-system'
+        working-directory: 'libgroestlcoin-system'
         run: |
           Write-Host "Locating test executables..." -ForegroundColor Yellow;
           $BC_TEST_EXES = @(Get-ChildItem -Path "bin", "..\bin" -recurse -ErrorAction SilentlyContinue | Where-Object { $_.Name -eq "libbitcoin-system-test.exe" });

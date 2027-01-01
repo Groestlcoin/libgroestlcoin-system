@@ -130,11 +130,11 @@ transaction::transaction(reader& source,
 
         // non-witness and coinbase wtxid default to null_hash.
         if (witness && !coinbase)
-            wtxid_ = bitcoin_hash(size_, tx_ptr_);
+            wtxid_ = sha256_hash(size_, tx_ptr_);
     }
     else
     {
-        txid_ = bitcoin_hash(size_, tx_ptr_);
+        txid_ = sha256_hash(size_, tx_ptr_);
     }
 }
 

@@ -1029,8 +1029,8 @@ BC_AUTO_TEST_CASE(silent_payment__to_address__mainnet__expected)
 {
     const auto scan = base16_array("0220bcfac5b99e04ad1a06ddfb016ee13582609d60b6291e98d01a9bc9a16c96d4");
     const auto spend = base16_array("025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36");
-    const auto address = silent_payment::to_address(scan, spend, system::wallet::prefix::sp::main::btc);
-    BC_REQUIRE_EQUAL(address, "sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv");
+    const auto address = silent_payment::to_address(scan, spend, system::wallet::prefix::sp::main::grs);
+    BC_REQUIRE_EQUAL(address, "grssp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xcyzlle9");
 }
 
 constexpr char simple_send_scan_key[] = "0220bcfac5b99e04ad1a06ddfb016ee13582609d60b6291e98d01a9bc9a16c96d4";
@@ -1040,7 +1040,7 @@ BC_AUTO_TEST_CASE(silent_payment__from_address__mainnet__expected)
 {
     ec_compressed scan{};
     ec_compressed spend{};
-    BC_REQUIRE(silent_payment::from_address(scan, spend, "sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv", system::wallet::prefix::sp::main::btc));
+    BC_REQUIRE(silent_payment::from_address(scan, spend, "grssp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xcyzlle9", system::wallet::prefix::sp::main::grs));
     BC_REQUIRE_EQUAL(scan, base16_array(simple_send_scan_key));
     BC_REQUIRE_EQUAL(spend, base16_array(simple_send_spend_key));
 }
@@ -1049,7 +1049,7 @@ BC_AUTO_TEST_CASE(silent_payment__from_address__testnet__expected)
 {
     ec_compressed scan{};
     ec_compressed spend{};
-    BC_REQUIRE(silent_payment::from_address(scan, spend, "tsp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc3wk4yh", system::wallet::prefix::sp::test::btc));
+    BC_REQUIRE(silent_payment::from_address(scan, spend, "tgrssp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc76nh05", system::wallet::prefix::sp::test::grs));
     BC_REQUIRE_EQUAL(scan, base16_array(simple_send_scan_key));
     BC_REQUIRE_EQUAL(spend, base16_array(simple_send_spend_key));
 }
@@ -1058,14 +1058,14 @@ BC_AUTO_TEST_CASE(silent_payment__from_address__other_network__false)
 {
     ec_compressed scan{};
     ec_compressed spend{};
-    BC_REQUIRE(!silent_payment::from_address(scan, spend, "tsp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc3wk4yh", system::wallet::prefix::sp::main::btc));
+    BC_REQUIRE(!silent_payment::from_address(scan, spend, "tgrssp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc76nh05", system::wallet::prefix::sp::main::grs));
 }
 
 BC_AUTO_TEST_CASE(silent_payment__from_address__version_one_extended__expected)
 {
     ec_compressed scan{};
     ec_compressed spend{};
-    BC_REQUIRE(silent_payment::from_address(scan, spend, "sp1pqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xm02m0h0shlamj", system::wallet::prefix::sp::main::btc));
+    BC_REQUIRE(silent_payment::from_address(scan, spend, "grssp1pqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xm02m0h0swspep", system::wallet::prefix::sp::main::grs));
     BC_REQUIRE_EQUAL(scan, base16_array(simple_send_scan_key));
     BC_REQUIRE_EQUAL(spend, base16_array(simple_send_spend_key));
 }
@@ -1074,44 +1074,44 @@ BC_AUTO_TEST_CASE(silent_payment__from_address__version_zero_extended__false)
 {
     ec_compressed scan{};
     ec_compressed spend{};
-    BC_REQUIRE(!silent_payment::from_address(scan, spend, "sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xm02m0h0fesw2c", system::wallet::prefix::sp::main::btc));
+    BC_REQUIRE(!silent_payment::from_address(scan, spend, "grssp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xm02m0h0fqljgt", system::wallet::prefix::sp::main::grs));
 }
 
 BC_AUTO_TEST_CASE(silent_payment__from_address__reserved_version__false)
 {
     ec_compressed scan{};
     ec_compressed spend{};
-    BC_REQUIRE(!silent_payment::from_address(scan, spend, "sp1lqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc4wndsd", system::wallet::prefix::sp::main::btc));
+    BC_REQUIRE(!silent_payment::from_address(scan, spend, "grssp1lqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc5d6j8y", system::wallet::prefix::sp::main::grs));
 }
 
 BC_AUTO_TEST_CASE(silent_payment__from_address__undefined_prefix__false)
 {
     ec_compressed scan{};
     ec_compressed spend{};
-    BC_REQUIRE(!silent_payment::from_address(scan, spend, "sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv", system::wallet::prefix::sp::undefined));
+    BC_REQUIRE(!silent_payment::from_address(scan, spend, "grssp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xcyzlle9", system::wallet::prefix::sp::undefined));
 }
 
 // bip392 keys of the bip352 "Simple send: two inputs" receiver key material.
 constexpr char bip392_scan_secret[] = "0f694e068028a717f8af6b9411f9a133dd3565258714cc226594b34db90c1f2c";
 constexpr char bip392_spend_secret[] = "9d6ad855ce3417ef84e836892e5a56392bfba05fa5d97ccea30e266f540e08b3";
 constexpr char bip392_spend_key[] = "025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36";
-constexpr auto bip392_spscan = "spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm";
-constexpr auto bip392_tspscan = "tspscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnek52ph3p";
-constexpr auto bip392_spspend = "spspend1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukf66kc2h8rg9l0sn5rdzfwtftrj2lm5p06tktue63sufn02s8q3vch3lrh8";
-constexpr auto bip392_tspspend = "tspspend1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukf66kc2h8rg9l0sn5rdzfwtftrj2lm5p06tktue63sufn02s8q3vchtf2hm";
+constexpr auto bip392_spscan = "grsspscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnek7jvcaq";
+constexpr auto bip392_tspscan = "tgrsspscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekh0mel5";
+constexpr auto bip392_spspend = "grsspspend1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukf66kc2h8rg9l0sn5rdzfwtftrj2lm5p06tktue63sufn02s8q3vcg5x0j4";
+constexpr auto bip392_tspspend = "tgrsspspend1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukf66kc2h8rg9l0sn5rdzfwtftrj2lm5p06tktue63sufn02s8q3vcrt8nfe";
 
 BC_AUTO_TEST_CASE(silent_payment__to_scan_key__mainnet__expected)
 {
     const auto scan = base16_array(bip392_scan_secret);
     const auto spend = base16_array(bip392_spend_key);
-    BC_REQUIRE_EQUAL(silent_payment::to_scan_key(scan, spend, system::wallet::prefix::sp_scan::main::btc), bip392_spscan);
+    BC_REQUIRE_EQUAL(silent_payment::to_scan_key(scan, spend, system::wallet::prefix::sp_scan::main::grs), bip392_spscan);
 }
 
 BC_AUTO_TEST_CASE(silent_payment__to_scan_key__testnet__expected)
 {
     const auto scan = base16_array(bip392_scan_secret);
     const auto spend = base16_array(bip392_spend_key);
-    BC_REQUIRE_EQUAL(silent_payment::to_scan_key(scan, spend, system::wallet::prefix::sp_scan::test::btc), bip392_tspscan);
+    BC_REQUIRE_EQUAL(silent_payment::to_scan_key(scan, spend, system::wallet::prefix::sp_scan::test::grs), bip392_tspscan);
 }
 
 BC_AUTO_TEST_CASE(silent_payment__to_scan_key__undefined_prefix__empty)
@@ -1125,21 +1125,21 @@ BC_AUTO_TEST_CASE(silent_payment__to_spend_key__mainnet__expected)
 {
     const auto scan = base16_array(bip392_scan_secret);
     const auto spend = base16_array(bip392_spend_secret);
-    BC_REQUIRE_EQUAL(silent_payment::to_spend_key(scan, spend, system::wallet::prefix::sp_spend::main::btc), bip392_spspend);
+    BC_REQUIRE_EQUAL(silent_payment::to_spend_key(scan, spend, system::wallet::prefix::sp_spend::main::grs), bip392_spspend);
 }
 
 BC_AUTO_TEST_CASE(silent_payment__to_spend_key__testnet__expected)
 {
     const auto scan = base16_array(bip392_scan_secret);
     const auto spend = base16_array(bip392_spend_secret);
-    BC_REQUIRE_EQUAL(silent_payment::to_spend_key(scan, spend, system::wallet::prefix::sp_spend::test::btc), bip392_tspspend);
+    BC_REQUIRE_EQUAL(silent_payment::to_spend_key(scan, spend, system::wallet::prefix::sp_spend::test::grs), bip392_tspspend);
 }
 
 BC_AUTO_TEST_CASE(silent_payment__from_scan_key__mainnet__expected)
 {
     ec_secret scan{};
     ec_compressed spend{};
-    BC_REQUIRE(silent_payment::from_scan_key(scan, spend, bip392_spscan, system::wallet::prefix::sp_scan::main::btc));
+    BC_REQUIRE(silent_payment::from_scan_key(scan, spend, bip392_spscan, system::wallet::prefix::sp_scan::main::grs));
     BC_REQUIRE_EQUAL(scan, base16_array(bip392_scan_secret));
     BC_REQUIRE_EQUAL(spend, base16_array(bip392_spend_key));
 }
@@ -1148,7 +1148,7 @@ BC_AUTO_TEST_CASE(silent_payment__from_scan_key__testnet__expected)
 {
     ec_secret scan{};
     ec_compressed spend{};
-    BC_REQUIRE(silent_payment::from_scan_key(scan, spend, bip392_tspscan, system::wallet::prefix::sp_scan::test::btc));
+    BC_REQUIRE(silent_payment::from_scan_key(scan, spend, bip392_tspscan, system::wallet::prefix::sp_scan::test::grs));
     BC_REQUIRE_EQUAL(scan, base16_array(bip392_scan_secret));
     BC_REQUIRE_EQUAL(spend, base16_array(bip392_spend_key));
 }
@@ -1157,35 +1157,35 @@ BC_AUTO_TEST_CASE(silent_payment__from_scan_key__other_network__false)
 {
     ec_secret scan{};
     ec_compressed spend{};
-    BC_REQUIRE(!silent_payment::from_scan_key(scan, spend, bip392_tspscan, system::wallet::prefix::sp_scan::main::btc));
+    BC_REQUIRE(!silent_payment::from_scan_key(scan, spend, bip392_tspscan, system::wallet::prefix::sp_scan::main::grs));
 }
 
 BC_AUTO_TEST_CASE(silent_payment__from_scan_key__spend_key__false)
 {
     ec_secret scan{};
     ec_compressed spend{};
-    BC_REQUIRE(!silent_payment::from_scan_key(scan, spend, bip392_spspend, system::wallet::prefix::sp_scan::main::btc));
+    BC_REQUIRE(!silent_payment::from_scan_key(scan, spend, bip392_spspend, system::wallet::prefix::sp_scan::main::grs));
 }
 
 BC_AUTO_TEST_CASE(silent_payment__from_scan_key__invalid_checksum__false)
 {
     ec_secret scan{};
     ec_compressed spend{};
-    BC_REQUIRE(!silent_payment::from_scan_key(scan, spend, "spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpq", system::wallet::prefix::sp_scan::main::btc));
+    BC_REQUIRE(!silent_payment::from_scan_key(scan, spend, "spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpq", system::wallet::prefix::sp_scan::main::grs));
 }
 
 BC_AUTO_TEST_CASE(silent_payment__from_scan_key__address__false)
 {
     ec_secret scan{};
     ec_compressed spend{};
-    BC_REQUIRE(!silent_payment::from_scan_key(scan, spend, "sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv", system::wallet::prefix::sp_scan::main::btc));
+    BC_REQUIRE(!silent_payment::from_scan_key(scan, spend, "grssp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xcyzlle9", system::wallet::prefix::sp_scan::main::grs));
 }
 
 BC_AUTO_TEST_CASE(silent_payment__from_spend_key__mainnet__expected)
 {
     ec_secret scan{};
     ec_secret spend{};
-    BC_REQUIRE(silent_payment::from_spend_key(scan, spend, bip392_spspend, system::wallet::prefix::sp_spend::main::btc));
+    BC_REQUIRE(silent_payment::from_spend_key(scan, spend, bip392_spspend, system::wallet::prefix::sp_spend::main::grs));
     BC_REQUIRE_EQUAL(scan, base16_array(bip392_scan_secret));
     BC_REQUIRE_EQUAL(spend, base16_array(bip392_spend_secret));
 }
@@ -1194,7 +1194,7 @@ BC_AUTO_TEST_CASE(silent_payment__from_spend_key__testnet__expected)
 {
     ec_secret scan{};
     ec_secret spend{};
-    BC_REQUIRE(silent_payment::from_spend_key(scan, spend, bip392_tspspend, system::wallet::prefix::sp_spend::test::btc));
+    BC_REQUIRE(silent_payment::from_spend_key(scan, spend, bip392_tspspend, system::wallet::prefix::sp_spend::test::grs));
     BC_REQUIRE_EQUAL(scan, base16_array(bip392_scan_secret));
     BC_REQUIRE_EQUAL(spend, base16_array(bip392_spend_secret));
 }
@@ -1203,7 +1203,7 @@ BC_AUTO_TEST_CASE(silent_payment__from_spend_key__scan_key__false)
 {
     ec_secret scan{};
     ec_secret spend{};
-    BC_REQUIRE(!silent_payment::from_spend_key(scan, spend, bip392_spscan, system::wallet::prefix::sp_spend::main::btc));
+    BC_REQUIRE(!silent_payment::from_spend_key(scan, spend, bip392_spscan, system::wallet::prefix::sp_spend::main::grs));
 }
 
 // collect

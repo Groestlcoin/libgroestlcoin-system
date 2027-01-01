@@ -143,7 +143,7 @@ public:
     /// These are not used by the system library.
 
     /// Key and address prefixes.
-    wallet::context prefix{ wallet::ctx::btc::main };
+    wallet::context prefix{ wallet::ctx::grs::main };
 };
 
 } // namespace system

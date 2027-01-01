@@ -247,7 +247,7 @@ void transaction::unversioned_sighash(hash_digest& out,
     }
 
     stream::out::fast stream{ out };
-    hash::sha256x2::fast sink{ stream };
+    hash::sha256::fast sink{ stream };
 
     switch (flag)
     {
@@ -276,7 +276,7 @@ hash_digest transaction::output_hash_v0(
         return null_hash;
 
     const auto output = output_at(index);
-    return bitcoin_hash(output.serialized_size(), output.data());
+    return sha256_hash(output.serialized_size(), output.data());
 }
 
 void transaction::version0_sighash(hash_digest& out,
@@ -289,7 +289,7 @@ void transaction::version0_sighash(hash_digest& out,
     const auto all = (flag == coverage::hash_all);
 
     stream::out::fast stream{ out };
-    hash::sha256x2::fast sink{ stream };
+    hash::sha256::fast sink{ stream };
 
     sink.write_4_bytes_little_endian(version());
     sink.write_bytes(!anyone ? double_hash_points() : null_hash);
@@ -472,9 +472,9 @@ void transaction::set_x2_base_hash() const NOEXCEPT
     if (!x2_base_cache_)
         x2_base_cache_ = std::make_shared<base_cache>
         (
-            sha256_hash(single_hash_points()),
-            sha256_hash(single_hash_sequences()),
-            sha256_hash(single_hash_outputs())
+            single_hash_points(),
+            single_hash_sequences(),
+            single_hash_outputs()
         );
 }
 

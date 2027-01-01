@@ -459,11 +459,7 @@ TEMPLATE
 INLINE data_chunk CLASS::
 pop_hash256_() NOEXCEPT
 {
-    const auto& data = *pop_chunk_();
-    if (const auto hashed = to_hashed(data))
-        return sha256_chunk(hashed->sha256());
-
-    return bitcoin_chunk(data);
+    return groestl_chunk(*pop_chunk_());
 }
 
 // Primary stack (variant - index).

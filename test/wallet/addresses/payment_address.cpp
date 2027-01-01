@@ -23,39 +23,39 @@ BC_AUTO_TEST_SUITE(payment_address_tests)
 using namespace system::chain;
 using namespace bc::system::wallet;
 
-// $ bx base16-encode "Satoshi" | bx sha256
+// $ gx base16-encode "Satoshi" | gx sha256
 #define SECRET "002688cc350a5333a87fa622eacec626c3d1c0ebf9f3793de3885fa254d7e393"
 #define SCRIPT "dup hash160 [18c0bd8d1818f1bf99cb1df2269c645318ef7b73] equalverify checksig"
 
-// $ bx base16-encode "Satoshi" | bx sha256 | bx ec-to-public
+// $ gx base16-encode "Satoshi" | gx sha256 | gx ec-to-public
 #define COMPRESSED "03d24123978d696a6c964f2dcb1d1e000d4150102fbbcc37f020401e35fb4cb745"
-// $ bx base16-encode "Satoshi" | bx sha256 | bx ec-to-public -u
+// $ gx base16-encode "Satoshi" | gx sha256 | gx ec-to-public -u
 #define UNCOMPRESSED "04d24123978d696a6c964f2dcb1d1e000d4150102fbbcc37f020401e35fb4cb74561a3362716303b0469f04c3d0e3cbc4b5b62a2da7add6ecc3b254404b12d2f83"
 
-// $ bx base16-encode "Satoshi" | bx sha256 | bx ec-to-public | bx bitcoin160
+// $ gx base16-encode "Satoshi" | gx sha256 | gx ec-to-public | gx bitcoin160
 #define COMPRESSED_HASH "f85beb6356d0813ddb0dbb14230a249fe931a135"
-// $ bx base16-encode "Satoshi" | bx sha256 | bx ec-to-public -u | bx bitcoin160
+// $ gx base16-encode "Satoshi" | gx sha256 | gx ec-to-public -u | gx bitcoin160
 #define UNCOMPRESSED_HASH "96ec4e06c665b7bd62cbe3d232f7c2d34016e136"
 
-// $ bx base16-encode "Satoshi" | bx sha256 | bx ec-to-public | bx ec-to-address
-#define ADDRESS_COMPRESSED "1PeChFbhxDD9NLbU21DfD55aQBC4ZTR3tE"
-// $ bx base16-encode "Satoshi" | bx sha256 | bx ec-to-public -u | bx ec-to-address
-#define ADDRESS_UNCOMPRESSED "1Em1SX7qQq1pTmByqLRafhL1ypx2V786tP"
+// $ gx base16-encode "Satoshi" | gx sha256 | gx ec-to-public | gx ec-to-address
+#define ADDRESS_COMPRESSED "Fsov9AL5Whtgowcau7D8fasu4LU28hrP9N"
+// $ gx base16-encode "Satoshi" | gx sha256 | gx ec-to-public -u | gx ec-to-address
+#define ADDRESS_UNCOMPRESSED "FivitRrCyKhMuND6iSR48D8LdzDz1wSdDa"
 
-// $ bx base16-encode "Satoshi" | bx sha256 | bx ec-to-public | bx ec-to-address -v 111
-#define ADDRESS_COMPRESSED_TESTNET "n4A9zJggmEeQ9T55jaC32zHuGAnmSzPU2L"
-// $ bx script-encode "dup hash160 [18c0bd8d1818f1bf99cb1df2269c645318ef7b73] equalverify checksig"
-#define ADDRESS_UNCOMPRESSED_TESTNET "muGxjaCpDrT5EsfbYuPxVcYLqpYjNQnbkR"
+// $ gx base16-encode "Satoshi" | gx sha256 | gx ec-to-public | gx ec-to-address -v 111
+#define ADDRESS_COMPRESSED_TESTNET "n4A9zJggmEeQ9T55jaC32zHuGAnmTNVYCk"
+// $ gx script-encode "dup hash160 [18c0bd8d1818f1bf99cb1df2269c645318ef7b73] equalverify checksig"
+#define ADDRESS_UNCOMPRESSED_TESTNET "muGxjaCpDrT5EsfbYuPxVcYLqpYjMCMgca"
 
-// $ bx script-to-address "dup hash160 [18c0bd8d1818f1bf99cb1df2269c645318ef7b73] equalverify checksig"
-#define ADDRESS_SCRIPT "3CPSWnCGjkePffNyVptkv45Bx35SaAwm7d"
-// $ bx script-to-address "dup hash160 [18c0bd8d1818f1bf99cb1df2269c645318ef7b73] equalverify checksig" -v 196
-#define ADDRESS_SCRIPT_TESTNET "2N3weaX8JMD9jsT1XAxWdY14TAPHcKYKHCT"
+// $ gx script-to-address "dup hash160 [18c0bd8d1818f1bf99cb1df2269c645318ef7b73] equalverify checksig"
+#define ADDRESS_SCRIPT "3CPSWnCGjkePffNyVptkv45Bx35SYKz7fM"
+// $ gx script-to-address "dup hash160 [18c0bd8d1818f1bf99cb1df2269c645318ef7b73] equalverify checksig" -v 196
+#define ADDRESS_SCRIPT_TESTNET "2N3weaX8JMD9jsT1XAxWdY14TAPHcNLVqh6"
 
-// $ bx script-to-address "dup hash160 [18c0bd8d1818f1bf99cb1df2269c645318ef7b73] equalverify checksig" | bx base58-decode
-#define PAYMENT "0575566c599452b7bcb7f8cd4087bde9686fa9c52d8c2a7d90"
-// $ bx script-to-address "dup hash160 [18c0bd8d1818f1bf99cb1df2269c645318ef7b73] equalverify checksig" -v 196 | bx base58-decode
-#define PAYMENT_TESTNET "c475566c599452b7bcb7f8cd4087bde9686fa9c52d2fba2898"
+// $ gx script-to-address "dup hash160 [18c0bd8d1818f1bf99cb1df2269c645318ef7b73] equalverify checksig" | gx base58-decode
+#define PAYMENT "0575566c599452b7bcb7f8cd4087bde9686fa9c52d44052a30"
+// $ gx script-to-address "dup hash160 [18c0bd8d1818f1bf99cb1df2269c645318ef7b73] equalverify checksig" -v 196 | gx base58-decode
+#define PAYMENT_TESTNET "c475566c599452b7bcb7f8cd4087bde9686fa9c52d9d1f1d45"
 
 // Null hash and checksum.
 #define UNINITIALIZED_ADDRESS "1111111111111111111111111"
@@ -288,13 +288,13 @@ BC_AUTO_TEST_CASE(payment_address__hash__compressed_point__expected)
 }
 
 // bitcoind cross-check, from its src/test/data/key_io_valid.json.
-#define BITCOIND_P2KH_ADDRESS "1FsSia9rv4NeEwvJ2GvXrX7LyxYspbN2mo"
+#define BITCOIND_P2KH_ADDRESS "Fk3AAUtEUZ4BgYwQuNv1K2ufe7pqNLp9Vo"
 #define BITCOIND_P2KH_SCRIPT "76a914a31c06bd463e3923bc1aadbde48b16976c08071788ac"
-#define BITCOIND_P2SH_ADDRESS "36j4NfKv6Akva9amjWrLG6MuSQym1GuEmm"
+#define BITCOIND_P2SH_ADDRESS "36j4NfKv6Akva9amjWrLG6MuSQykvab7UP"
 #define BITCOIND_P2SH_SCRIPT "a914373b819a068f32b7a6b38b6b38729647cfde01c287"
-#define BITCOIND_TESTNET_P2KH_ADDRESS "mzK2FFDEhxqHcmrJw1ysqFkVyhUULo45hZ"
+#define BITCOIND_TESTNET_P2KH_ADDRESS "mzK2FFDEhxqHcmrJw1ysqFkVyhUUMD1usL"
 #define BITCOIND_TESTNET_P2KH_SCRIPT "76a914ce28b26c57472737f5c3561a1761185bd8589a4388ac"
-#define BITCOIND_TESTNET_P2SH_ADDRESS "2NC2hEhe28ULKAJkW5MjZ3jtTMJdvXmByvK"
+#define BITCOIND_TESTNET_P2SH_ADDRESS "2NC2hEhe28ULKAJkW5MjZ3jtTMJdvVUTKYB"
 #define BITCOIND_TESTNET_P2SH_SCRIPT "a914ce0bba75891ff9ec60148d4bd4a09ee2dc5c933187"
 
 // output_script

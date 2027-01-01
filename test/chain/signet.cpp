@@ -125,12 +125,12 @@ BC_AUTO_TEST_CASE(signet__verify__truncated_solution__false)
 
 BC_AUTO_TEST_CASE(signet__get_solution__signet1_commitment__expected_nominal_head)
 {
-    const script commitment{ base16_chunk("6a24aa21a9ede2f61c3f71d1defd3fa999dfa36953755c690689799962b48bebd836974e8cf94c4fecc7daa2490047304402205e423a8754336ca99dbe16509b877ef1bf98d008836c725005b3c787c41ebe46022047246e4467ad7cc7f1ad98662afcaf14c115e0095a227c7b05c5182591c23e7e0100"), false };
+    const script commitment{ base16_chunk("6a24aa21a9ed00000000000000000000000000000000000000000000000000000000000000004c4fecc7daa249483045022100986f7427ffbd4797b259f72d003a0fd36696e552ead3e240440f3bbd1af23d640220685d1581e633fde3692f974d9a35565b75e75f8a98e721684a4235c36b4a34b00100"), false };
     data_chunk solution{};
     data_chunk cleared{};
     BC_REQUIRE(signet_accessor::get_solution(solution, cleared, commitment));
-    BC_REQUIRE_EQUAL(encode_base16(solution), "490047304402205e423a8754336ca99dbe16509b877ef1bf98d008836c725005b3c787c41ebe46022047246e4467ad7cc7f1ad98662afcaf14c115e0095a227c7b05c5182591c23e7e0100");
-    BC_REQUIRE_EQUAL(encode_base16(cleared), "6a24aa21a9ede2f61c3f71d1defd3fa999dfa36953755c690689799962b48bebd836974e8cf904ecc7daa2");
+    BC_REQUIRE_EQUAL(encode_base16(solution), "49483045022100986f7427ffbd4797b259f72d003a0fd36696e552ead3e240440f3bbd1af23d640220685d1581e633fde3692f974d9a35565b75e75f8a98e721684a4235c36b4a34b00100");
+    BC_REQUIRE_EQUAL(encode_base16(cleared), "6a24aa21a9ed000000000000000000000000000000000000000000000000000000000000000004ecc7daa2");
 }
 
 BC_AUTO_TEST_CASE(signet__get_solution__head_only__false)
@@ -187,7 +187,7 @@ BC_AUTO_TEST_CASE(signet__to_sign__signet1__expected)
     BC_REQUIRE(spend.is_valid());
 
     const auto& in = *spend.inputs_ptr()->front();
-    BC_REQUIRE_EQUAL(encode_base16(in.script().to_data(false)), "0047304402205e423a8754336ca99dbe16509b877ef1bf98d008836c725005b3c787c41ebe46022047246e4467ad7cc7f1ad98662afcaf14c115e0095a227c7b05c5182591c23e7e01");
+    BC_REQUIRE_EQUAL(encode_base16(in.script().to_data(false)), "483045022100986f7427ffbd4797b259f72d003a0fd36696e552ead3e240440f3bbd1af23d640220685d1581e633fde3692f974d9a35565b75e75f8a98e721684a4235c36b4a34b001");
     BC_REQUIRE(in.witness().stack().empty());
     BC_REQUIRE_EQUAL(in.sequence(), 0u);
     BC_REQUIRE(in.prevout->script() == test::signet_challenge);

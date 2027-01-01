@@ -100,6 +100,7 @@ template <typename Type>
 INLINE hash_digest sha256_hash(const Type& data) NOEXCEPT;
 INLINE hash_digest sha256_hash(const hash_digest& left,
     const hash_digest& right) NOEXCEPT;
+INLINE hash_digest sha256_hash(size_t size, const uint8_t* data) NOEXCEPT;
 INLINE hash_digest sha256_hash2(const data_slice& left,
     const data_slice& right) NOEXCEPT;
 template <typename Type>
@@ -119,6 +120,22 @@ template <typename Type>
 INLINE short_hash bitcoin_short_hash(const Type& data) NOEXCEPT;
 template <typename Type>
 INLINE data_chunk bitcoin_short_chunk(const Type& data) NOEXCEPT;
+
+/// Groestl-512 single/double hashing [Groestlcoin chain, address, script].
+template <typename Type>
+INLINE long_hash groestl512_hash(const Type& data) NOEXCEPT;
+BC_API long_hash groestl512_hash(size_t size,
+    const uint8_t* data) NOEXCEPT;
+
+/// Groestlcoin hash (groestl512(groestl512(data)) truncated to 256 bits).
+template <typename Type>
+INLINE hash_digest groestl_hash(const Type& data) NOEXCEPT;
+BC_API hash_digest groestl_hash(size_t size,
+    const uint8_t* data) NOEXCEPT;
+BC_API hash_digest groestl_hash(const hash_digest& left,
+    const hash_digest& right) NOEXCEPT;
+template <typename Type>
+INLINE data_chunk groestl_chunk(const Type& data) NOEXCEPT;
 
 /// Bitcoin hash (sha256(sha256)) [script, chain, wallet].
 template <typename Type>

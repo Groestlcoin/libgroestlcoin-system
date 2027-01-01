@@ -1250,7 +1250,7 @@ BC_AUTO_TEST_CASE(electrum__to_key__ascii__expected)
     const electrum instance(vector.mnemonic);
     BC_REQUIRE(instance);
 
-    const auto seed = instance.to_key(vector.passphrase, btc_mainnet);
+    const auto seed = instance.to_key(vector.passphrase, grs_mainnet);
     BC_REQUIRE(seed);
     BC_REQUIRE_EQUAL(seed, vector.to_hd());
 }
@@ -1261,7 +1261,7 @@ BC_AUTO_TEST_CASE(electrum__to_key__ascii_uppercased__expected)
     const electrum instance(vector.mnemonic);
     BC_REQUIRE(instance);
 
-    const auto seed = instance.to_key(ascii_to_upper(vector.passphrase), btc_mainnet);
+    const auto seed = instance.to_key(ascii_to_upper(vector.passphrase), grs_mainnet);
     BC_REQUIRE(seed);
     BC_REQUIRE_EQUAL(seed, vector.to_hd());
 }
@@ -1269,15 +1269,15 @@ BC_AUTO_TEST_CASE(electrum__to_key__ascii_uppercased__expected)
 BC_AUTO_TEST_CASE(electrum__to_key__ascii_passphrase_mainnet__expected_hd_key)
 {
     const electrum instance(split(vectors[7].mnemonic));
-    const auto result = instance.to_key("Did you ever hear the tragedy of Darth Plagueis the Wise?", btc_mainnet);
-    BC_REQUIRE_EQUAL(result.encoded(), "xprv9s21ZrQH143K3J7uaJtH3fPYadCubChqdXxqpWVDU9PasYoWhbCXLLQCP1DtCtuixztKC6eYXXqrk1an8sztbZ8L53MDLsvKLHZ3GaxY1d8");
+    const auto result = instance.to_key("Did you ever hear the tragedy of Darth Plagueis the Wise?", grs_mainnet);
+    BC_REQUIRE_EQUAL(result.encoded(), "xprv9s21ZrQH143K3J7uaJtH3fPYadCubChqdXxqpWVDU9PasYoWhbCXLLQCP1DtCtuixztKC6eYXXqrk1an8sztbZ8L53MDLsvKLHZ3GXa8r5B");
 }
 
 BC_AUTO_TEST_CASE(electrum__to_key__ascii_passphrase_testnet__expected_hd_key)
 {
     const electrum instance(split(vectors[7].mnemonic));
-    const auto result = instance.to_key("Did you ever hear the tragedy of Darth Plagueis the Wise?", btc_testnet);
-    BC_REQUIRE_EQUAL(result.encoded(), "tprv8ZgxMBicQKsPe7MSEsjnDK1Xtkd7pijqy5sxgvufx7t4f9YbgxYGr5meJBPYDGJ3LSR6CCGJgtRfCs8XG6LqQcPvbgZX1EeNFPJTiGTAqkt");
+    const auto result = instance.to_key("Did you ever hear the tragedy of Darth Plagueis the Wise?", grs_testnet);
+    BC_REQUIRE_EQUAL(result.encoded(), "tprv8ZgxMBicQKsPe7MSEsjnDK1Xtkd7pijqy5sxgvufx7t4f9YbgxYGr5meJBPYDGJ3LSR6CCGJgtRfCs8XG6LqQcPvbgZX1EeNFPJTiE98Cft");
 }
 
 // to_seed
@@ -1512,7 +1512,7 @@ BC_AUTO_TEST_CASE(electrum__to_key__seed__round_trips)
 {
     long_hash seed{};
     seed.fill(0x42);
-    const auto key = electrum::to_key(seed, btc_mainnet);
+    const auto key = electrum::to_key(seed, grs_mainnet);
     BC_REQUIRE(key);
     BC_REQUIRE_EQUAL(electrum::to_seed(key), seed);
 }
@@ -1520,7 +1520,7 @@ BC_AUTO_TEST_CASE(electrum__to_key__seed__round_trips)
 // The first half of the seed is the secret, which must ec verify.
 BC_AUTO_TEST_CASE(electrum__to_key__null_seed__invalid)
 {
-    BC_REQUIRE(!electrum::to_key(long_hash{}, btc_mainnet));
+    BC_REQUIRE(!electrum::to_key(long_hash{}, grs_mainnet));
 }
 
 

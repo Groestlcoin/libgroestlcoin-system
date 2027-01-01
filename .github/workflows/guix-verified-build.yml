@@ -78,10 +78,10 @@ on:
           - windows
 
       project:
-        description: "Project name override (default: libbitcoin-system)."
+        description: "Project name override (default: libgroestlcoin-system)."
         required: false
         type: string
-        default: libbitcoin-system
+        default: libgroestlcoin-system
 
       program:
         description: "Program name override (used for selector builds)."
@@ -101,7 +101,7 @@ on:
         default: false
 
       ref-system:
-        description: "libbitcoin-system branch, tag, or commit."
+        description: "libgroestlcoin-system branch, tag, or commit."
         required: true
         type: string
 
@@ -153,7 +153,7 @@ on:
       project:
         type: string
         required: false
-        default: libbitcoin-system
+        default: libgroestlcoin-system
       program:
         type: string
         required: false
@@ -203,11 +203,11 @@ jobs:
             NAME="REF_${REPO}"
             REF="${!NAME}"
             if [[ -z "${REF}" ]]; then
-              echo "No ref supplied for libbitcoin-${REPO}."
+              echo "No ref supplied for libgroestlcoin-${REPO}."
               exit 1
             fi
 
-            REFS=$(git ls-remote "https://github.com/${OWNER}/libbitcoin-${REPO}" \
+            REFS=$(git ls-remote "https://github.com/${OWNER}/libgroestlcoin-${REPO}" \
               "refs/heads/${REF}" "refs/tags/${REF}" "refs/tags/${REF}^{}" 2>/dev/null || true)
 
             SHA=$(echo "${REFS}" | awk '/\^\{\}$/ { print $1 }')
@@ -217,12 +217,12 @@ jobs:
               if [[ "${REF}" =~ ^[0-9a-f]{40}$ ]]; then
                 SHA="${REF}"
               else
-                echo "libbitcoin-${REPO} has no branch, tag, or commit '${REF}'."
+                echo "libgroestlcoin-${REPO} has no branch, tag, or commit '${REF}'."
                 exit 1
               fi
             fi
 
-            echo "libbitcoin-${REPO} ${REF} ${SHA}" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "libgroestlcoin-${REPO} ${REF} ${SHA}" | tee -a "$GITHUB_STEP_SUMMARY"
             echo "${REPO}=${SHA}" >> "$GITHUB_OUTPUT"
           done
 

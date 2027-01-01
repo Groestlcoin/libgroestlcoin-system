@@ -24,7 +24,7 @@ BC_AUTO_TEST_SUITE(base58check_tests)
 using namespace bc::system::config;
 
 // The compressed mainnet wif of secret one.
-const std::string encoded{ "KwDiBf89QgGbjEhKnhXJuH7LrciVrZi3qYjgd9M7rFU73sVHnoWn" };
+const std::string encoded{ "KwDiBf89QgGbjEhKnhXJuH7LrciVrZi3qYjgd9M7rFU73sX6ptSt" };
 const auto decoded = base16_chunk("80000000000000000000000000000000000000000000000000000000000000000101");
 
 BC_AUTO_TEST_CASE(base58check__constructor__default__does_not_throw)

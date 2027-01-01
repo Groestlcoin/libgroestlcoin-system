@@ -85,10 +85,10 @@ BC_AUTO_TEST_CASE(encrypted__create_token_lot__test1_lot_sequence__expected)
 
     // Compute the Bitcoin address (ASCII), and take the first four bytes of SHA256(SHA256()) of it.
     // 4 bytes: SHA256(SHA256(expected_bitcoin_address))[0...3], used both for typo checking and as salt.
-    const auto salt = slice<0, 4>(bitcoin_hash("1Jscj8ALrYu2y9TD8NrpvDBugPedmbj4Yh"));
+    const auto salt = slice<0, 4>(bitcoin_hash("Fo3LB2tiR3aaQkUL1UrJNizELYvbRDnk2E"));
     BC_REQUIRE_CREATE_TOKEN_LOT(passphrase, salt, lot, sequence);
-    /////BC_REQUIRE_EQUAL(encode_base58(out_token), "passphraseaB8feaLQDENqCgr4gKZpmf4VoaT6qdjJNJiv7fsKvjqavcJxvuR1hy25aTu5sX");
-    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphrasecqNtLBXsF9TH22M7dS5cDEmAcJarBm4Ffq44uitwJCHzdUChma9qhmp5rW6bKB");
+    /////BC_REQUIRE_EQUAL(encode_base58(out_token), "passphraseaB8feaLQDENqCgr4gKZpmf4VoaT6qdjJNJiv7fsKvjqavcJxvuR1hy25bwLcwk");
+    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphrasecqNtLBXsF9TH22M7dS5cDEmAcJarBm4Ffq44uitwJCHzdUChma9qhmp5ryYMMd");
 }
 
 // BIP38 TEST2: EC multiply, no compression, lot/sequence numbers
@@ -100,10 +100,10 @@ BC_AUTO_TEST_CASE(encrypted__create_token_lot__test2_lot_sequence__expected)
 
     // Compute the Bitcoin address (ASCII), and take the first four bytes of SHA256(SHA256()) of it.
     // 4 bytes: SHA256(SHA256(expected_bitcoin_address))[0...3], used both for typo checking and as salt.
-    const auto salt = slice<0, 4>(bitcoin_hash("1Lurmih3KruL4xDB5FmHof38yawNtP9oGf"));
+    const auto salt = slice<0, 4>(bitcoin_hash("Fq5aDdRQtMasWZEHxMkmGAqTdkDLY7qPqm"));
     BC_REQUIRE_CREATE_TOKEN_LOT(passphrase, salt, lot, sequence);
-    ////BC_REQUIRE_EQUAL(encode_base58(out_token), "passphrased3z9rQJHSyBkNBwTRPkUGNVEVrUAcfAXDyRU1V28ie6hNFbqDwbFBvsTK7yWVK");
-    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphrasea1oq5xcU5KtCyVFGn8S9YavhYugJhtMCoGBiKZrPqui13mBfpwZJE3ZxwJgpoT");
+    ////BC_REQUIRE_EQUAL(encode_base58(out_token), "passphrased3z9rQJHSyBkNBwTRPkUGNVEVrUAcfAXDyRU1V28ie6hNFbqDwbFBvsTLKz88o");
+    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphrasea1oq5xcU5KtCyVFGn8S9YavhYugJhtMCoGBiKZrPqui13mBfpwZJE3ZxvozF5m");
 }
 
 // These test a potentially-incorrect out_token expectation.
@@ -115,7 +115,7 @@ BC_AUTO_TEST_CASE(encrypted__create_token_lot__defaults__expected)
     constexpr auto passphrase = "";
     constexpr auto salt = base16_array("baadf00d");
     BC_REQUIRE_CREATE_TOKEN_LOT(passphrase, salt, lot, sequence);
-    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphrasecpXbDpHuo8F7yQVcg1eQKPuX7rzGwBtEH1YSZnKbyk75x3rugZu1ci4RyF4rEn");
+    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphrasecpXbDpHuo8F7yQVcg1eQKPuX7rzGwBtEH1YSZnKbyk75x3rugZu1ci4RyekZbH");
 }
 
 BC_AUTO_TEST_CASE(encrypted__create_token_lot__passphrase__expected)
@@ -125,7 +125,7 @@ BC_AUTO_TEST_CASE(encrypted__create_token_lot__passphrase__expected)
     constexpr auto passphrase = "passphrase";
     constexpr auto salt = base16_array("baadf00d");
     BC_REQUIRE_CREATE_TOKEN_LOT(passphrase, salt, lot, sequence);
-    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphrasecpXbDpHuo8F7x4pQXMhsJs2j7L8LTV8ujk9jGqgzUrafBeto9VrabP5SmvANvz");
+    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphrasecpXbDpHuo8F7x4pQXMhsJs2j7L8LTV8ujk9jGqgzUrafBeto9VrabP5Sj5tx6o");
 }
 
 BC_AUTO_TEST_CASE(encrypted__create_token_lot__passphrase_lot_max__expected)
@@ -135,7 +135,7 @@ BC_AUTO_TEST_CASE(encrypted__create_token_lot__passphrase_lot_max__expected)
     constexpr auto passphrase = "passphrase";
     constexpr auto salt = base16_array("baadf00d");
     BC_REQUIRE_CREATE_TOKEN_LOT(passphrase, salt, lot, sequence);
-    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphrasecpXbDqG47STo7JmV9N54hD7MwQvg5uy9QzkbSSytdMncP5FDPicAZGrwZxbpWZ");
+    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphrasecpXbDqG47STo7JmV9N54hD7MwQvg5uy9QzkbSSytdMncP5FDPicAZGrwbTh1af");
 }
 
 BC_AUTO_TEST_CASE(encrypted__create_token_lot__passphrase_sequence_max__expected)
@@ -145,7 +145,7 @@ BC_AUTO_TEST_CASE(encrypted__create_token_lot__passphrase_sequence_max__expected
     constexpr auto passphrase = "passphrase";
     constexpr auto salt = base16_array("baadf00d");
     BC_REQUIRE_CREATE_TOKEN_LOT(passphrase, salt, lot, sequence);
-    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphrasecpXbDpHuoJgtMqVyPSkUHyUiZmFkDN3thQ4MBDF1Yzyvp9JbhxariXj79n4poh");
+    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphrasecpXbDpHuoJgtMqVyPSkUHyUiZmFkDN3thQ4MBDF1Yzyvp9JbhxariXj78R4PJH");
 }
 
 BC_AUTO_TEST_CASE(encrypted__create_token_lot__passphrase_lot_sequence__expected)
@@ -155,7 +155,7 @@ BC_AUTO_TEST_CASE(encrypted__create_token_lot__passphrase_lot_sequence__expected
     constexpr auto passphrase = "passphrase";
     constexpr auto salt = base16_array("baadf00d");
     BC_REQUIRE_CREATE_TOKEN_LOT(passphrase, salt, lot, sequence);
-    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphrasecpXbDpHuvh7ir7ubb8Kkf4xHiHLSvBZNvULif3PairUW3tFLficwUrkkV4Pp8D");
+    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphrasecpXbDpHuvh7ir7ubb8Kkf4xHiHLSvBZNvULif3PairUW3tFLficwUrkkWYNrdF");
 }
 
 BC_AUTO_TEST_SUITE_END()
@@ -173,7 +173,7 @@ BC_AUTO_TEST_CASE(encrypted__create_token_entropy__defaults__expected)
     constexpr auto passphrase = "";
     constexpr auto entropy = base16_array("baadf00dbaadf00d");
     BC_CREATE_TOKEN_ENTROPY(passphrase, entropy);
-    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphraseqVHzjNrYRo5G6yLmJ7TQ49fKnQtsgjybNgNHAKBCQKoFZcTNjNJtg4oCUgtPt3");
+    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphraseqVHzjNrYRo5G6yLmJ7TQ49fKnQtsgjybNgNHAKBCQKoFZcTNjNJtg4oCW5wzwV");
 }
 
 BC_AUTO_TEST_CASE(encrypted__create_token_entropy__passphrase__expected)
@@ -181,7 +181,7 @@ BC_AUTO_TEST_CASE(encrypted__create_token_entropy__passphrase__expected)
     constexpr auto passphrase = "passphrase";
     constexpr auto entropy = base16_array("baadf00dbaadf00d");
     BC_CREATE_TOKEN_ENTROPY(passphrase, entropy);
-    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphraseqVHzjNrYRo5G6sfRB4YdSaQ2m8URnkBYS1UT6JBju5G5o45YRZKLDpK6J3PEGq");
+    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphraseqVHzjNrYRo5G6sfRB4YdSaQ2m8URnkBYS1UT6JBju5G5o45YRZKLDpK6LUM1L5");
 }
 
 BC_AUTO_TEST_SUITE_END()
@@ -200,7 +200,7 @@ BC_AUTO_TEST_CASE(encrypted__encrypt_private__vector_0__expected)
 {
     constexpr auto compression = false;
     constexpr uint8_t version = 0x00;
-    constexpr auto expected = "6PRVWUbkzzsbcVac2qwfssoUJAN1Xhrg6bNk8J7Nzm5H7kxEbn2Nh2ZoGg";
+    constexpr auto expected = "6PRVWUbkzzsbcVac2qwfssoUJAN1Xhrg6bNk8J7Nzm5H7kxEbn2NhaqLjk";
     constexpr auto secret = base16_array("cbf4b9f70470856bb4f40f80b87edb90865997ffee6df315ab166d713af433a5");
     BC_REQUIRE_ENCRYPT(secret, "TestingOneTwoThree", version, compression, expected);
 }
@@ -210,7 +210,7 @@ BC_AUTO_TEST_CASE(encrypted__encrypt_private__vector_1__expected)
 {
     constexpr auto compression = false;
     constexpr uint8_t version = 0x00;
-    constexpr auto expected = "6PRNFFkZc2NZ6dJqFfhRoFNMR9Lnyj7dYGrzdgXXVMXcxoKTePPX1dWByq";
+    constexpr auto expected = "6PRNFFkZc2NZ6dJqFfhRoFNMR9Lnyj7dYGrzdgXXVMXcxoKTePPX2BwTkA";
     constexpr auto secret = base16_array("09c2686880095b1a4c249ee3ac4eea8a014f11e6f986d0b5025ac1f39afbd9ae");
     BC_REQUIRE_ENCRYPT(secret, "Satoshi", version, compression, expected);
 }
@@ -220,7 +220,7 @@ BC_AUTO_TEST_CASE(encrypted__encrypt_private__vector_2_compressed__expected)
 {
     constexpr auto compression = true;
     constexpr uint8_t version = 0x00;
-    constexpr auto expected = "6PYNKZ1EAgYgmQfmNVamxyXVWHzK5s6DGhwP4J5o44cvXdoY7sRzhtpUeo";
+    constexpr auto expected = "6PYNKZ1EAgYgmQfmNVamxyXVWHzK5s6DGhwP4J5o44cvXdoY7sRzhw5D7P";
     constexpr auto secret = base16_array("cbf4b9f70470856bb4f40f80b87edb90865997ffee6df315ab166d713af433a5");
     BC_REQUIRE_ENCRYPT(secret, "TestingOneTwoThree", version, compression, expected);
 }
@@ -230,7 +230,7 @@ BC_AUTO_TEST_CASE(encrypted__encrypt_private__vector_3_compressed__expected)
 {
     constexpr auto compression = true;
     constexpr uint8_t version = 0x00;
-    constexpr auto expected = "6PYLtMnXvfG3oJde97zRyLYFZCYizPU5T3LwgdYJz1fRhh16bU7u6PPmY7";
+    constexpr auto expected = "6PYLtMnXvfG3oJde97zRyLYFZCYizPU5T3LwgdYJz1fRhh16bU7tzu9zKe";
     constexpr auto secret = base16_array("09c2686880095b1a4c249ee3ac4eea8a014f11e6f986d0b5025ac1f39afbd9ae");
     BC_REQUIRE_ENCRYPT(secret, "Satoshi", version, compression, expected);
 }
@@ -242,7 +242,7 @@ BC_AUTO_TEST_CASE(encrypted__encrypt_private__vector_unicode__expected)
     constexpr const uint8_t version = 0x00;
     constexpr const auto encoded_password = base16_array("cf92cc8100f0909080f09f92a9");
     const std::string passphrase(encoded_password.cbegin(), encoded_password.cend());
-    constexpr const auto expected = "6PRW5o9FLp4gJDDVqJQKJFTpMvdsSGJxMYHtHaQBF3ooa8mwD69bapcDQn";
+    constexpr const auto expected = "6PRW5o9FLp4gJDDVqJQKJFTpMvdsSGJxMYHtHaQBF3ooa8mwD69bcrZXGU";
     constexpr const auto secret = base16_array("64eeab5f9be2a01a8365a579511eb3373c87c40da6d2a25f05bda68fe077b66e");
     BC_REQUIRE_ENCRYPT(secret, passphrase, version, compression, expected);
 }
@@ -266,7 +266,7 @@ BC_AUTO_TEST_SUITE(encrypted__decrypt1)
 BC_AUTO_TEST_CASE(encrypted__decrypt_private__vector_0__expected)
 {
     constexpr uint8_t expected_version = 0x00;
-    const auto key = base58_array("6PRVWUbkzzsbcVac2qwfssoUJAN1Xhrg6bNk8J7Nzm5H7kxEbn2Nh2ZoGg");
+    const auto key = base58_array("6PRVWUbkzzsbcVac2qwfssoUJAN1Xhrg6bNk8J7Nzm5H7kxEbn2NhaqLjk");
     BC_REQUIRE_DECRYPT_SECRET(key, "TestingOneTwoThree");
     BC_REQUIRE_EQUAL(encode_base16(out_secret), "cbf4b9f70470856bb4f40f80b87edb90865997ffee6df315ab166d713af433a5");
     BC_REQUIRE_EQUAL(out_version, expected_version);
@@ -277,7 +277,7 @@ BC_AUTO_TEST_CASE(encrypted__decrypt_private__vector_0__expected)
 BC_AUTO_TEST_CASE(encrypted__decrypt_private__vector_1__expected)
 {
     constexpr uint8_t expected_version = 0x00;
-    const auto key = base58_array("6PRNFFkZc2NZ6dJqFfhRoFNMR9Lnyj7dYGrzdgXXVMXcxoKTePPX1dWByq");
+    const auto key = base58_array("6PRNFFkZc2NZ6dJqFfhRoFNMR9Lnyj7dYGrzdgXXVMXcxoKTePPX2BwTkA");
     BC_REQUIRE_DECRYPT_SECRET(key, "Satoshi");
     BC_REQUIRE_EQUAL(encode_base16(out_secret), "09c2686880095b1a4c249ee3ac4eea8a014f11e6f986d0b5025ac1f39afbd9ae");
     BC_REQUIRE_EQUAL(out_version, expected_version);
@@ -288,7 +288,7 @@ BC_AUTO_TEST_CASE(encrypted__decrypt_private__vector_1__expected)
 BC_AUTO_TEST_CASE(encrypted__decrypt_private__vector_2_compressed__expected)
 {
     constexpr uint8_t expected_version = 0x00;
-    const auto key = base58_array("6PYNKZ1EAgYgmQfmNVamxyXVWHzK5s6DGhwP4J5o44cvXdoY7sRzhtpUeo");
+    const auto key = base58_array("6PYNKZ1EAgYgmQfmNVamxyXVWHzK5s6DGhwP4J5o44cvXdoY7sRzhw5D7P");
     BC_REQUIRE_DECRYPT_SECRET(key, "TestingOneTwoThree");
     BC_REQUIRE_EQUAL(encode_base16(out_secret), "cbf4b9f70470856bb4f40f80b87edb90865997ffee6df315ab166d713af433a5");
     BC_REQUIRE_EQUAL(out_version, expected_version);
@@ -299,7 +299,7 @@ BC_AUTO_TEST_CASE(encrypted__decrypt_private__vector_2_compressed__expected)
 BC_AUTO_TEST_CASE(encrypted__decrypt_private__vector_3_compressed__expected)
 {
     constexpr uint8_t expected_version = 0x00;
-    const auto key = base58_array("6PYLtMnXvfG3oJde97zRyLYFZCYizPU5T3LwgdYJz1fRhh16bU7u6PPmY7");
+    const auto key = base58_array("6PYLtMnXvfG3oJde97zRyLYFZCYizPU5T3LwgdYJz1fRhh16bU7tzu9zKe");
     BC_REQUIRE_DECRYPT_SECRET(key, "Satoshi");
     BC_REQUIRE_EQUAL(encode_base16(out_secret), "09c2686880095b1a4c249ee3ac4eea8a014f11e6f986d0b5025ac1f39afbd9ae");
     BC_REQUIRE_EQUAL(out_version, expected_version);
@@ -310,7 +310,7 @@ BC_AUTO_TEST_CASE(encrypted__decrypt_private__vector_3_compressed__expected)
 BC_AUTO_TEST_CASE(encrypted__decrypt_private__vector_4_multiplied__expected)
 {
     constexpr uint8_t expected_version = 0x00;
-    const auto key = base58_array("6PfQu77ygVyJLZjfvMLyhLMQbYnu5uguoJJ4kMCLqWwPEdfpwANVS76gTX");
+    const auto key = base58_array("6PfQu77ygVyJLZjfvMLyhLMQbYnu5uguoJJ4kMCLqWwPEdfpwANVNS7ZZK");
     BC_REQUIRE_DECRYPT_SECRET(key, "TestingOneTwoThree");
     BC_REQUIRE_EQUAL(encode_base16(out_secret), "a43a940577f4e97f5c4d39eb14ff083a98187c64ea7c99ef7ce460833959a519");
     BC_REQUIRE_EQUAL(out_version, expected_version);
@@ -321,7 +321,7 @@ BC_AUTO_TEST_CASE(encrypted__decrypt_private__vector_4_multiplied__expected)
 BC_AUTO_TEST_CASE(encrypted__decrypt_private__vector_5_multiplied__expected)
 {
     constexpr uint8_t expected_version = 0x00;
-    const auto key = base58_array("6PfLGnQs6VZnrNpmVKfjotbnQuaJK4KZoPFrAjx1JMJUa1Ft8gnf5WxfKd");
+    const auto key = base58_array("6PfLGnQs6VZnrNpmVKfjotbnQuaJK4KZoPFrAjx1JMJUa1Ft8gnf569WcH");
     BC_REQUIRE_DECRYPT_SECRET(key, "Satoshi");
     BC_REQUIRE_EQUAL(encode_base16(out_secret), "c2c8036df268f498099350718c4a3ef3984d2be84618c2650f5171dcc5eb660a");
     BC_REQUIRE_EQUAL(out_version, expected_version);
@@ -332,7 +332,7 @@ BC_AUTO_TEST_CASE(encrypted__decrypt_private__vector_5_multiplied__expected)
 BC_AUTO_TEST_CASE(encrypted__decrypt_private__vector_6_multiplied_lot__expected)
 {
     constexpr uint8_t expected_version = 0x00;
-    const auto key = base58_array("6PgNBNNzDkKdhkT6uJntUXwwzQV8Rr2tZcbkDcuC9DZRsS6AtHts4Ypo1j");
+    const auto key = base58_array("6PgNBNNzDkKdhkT6uJntUXwwzQV8Rr2tZcbkDcuC9DZRsS6AtHts4DZZzU");
     BC_REQUIRE_DECRYPT_SECRET(key, "MOLON LABE");
     BC_REQUIRE_EQUAL(encode_base16(out_secret), "44ea95afbf138356a05ea32110dfd627232d0f2991ad221187be356f19fa8190");
     BC_REQUIRE_EQUAL(out_version, expected_version);
@@ -343,7 +343,7 @@ BC_AUTO_TEST_CASE(encrypted__decrypt_private__vector_6_multiplied_lot__expected)
 BC_AUTO_TEST_CASE(encrypted__decrypt_private__vector_7_multiplied_lot__expected)
 {
     constexpr uint8_t expected_version = 0x00;
-    const auto key = base58_array("6PgGWtx25kUg8QWvwuJAgorN6k9FbE25rv5dMRwu5SKMnfpfVe5mar2ngH");
+    const auto key = base58_array("6PgGWtx25kUg8QWvwuJAgorN6k9FbE25rv5dMRwu5SKMnfpfVe5mX3TRN5");
     BC_REQUIRE_DECRYPT_SECRET(key, "ΜΟΛΩΝ ΛΑΒΕ");
     BC_REQUIRE_EQUAL(encode_base16(out_secret), "ca2759aa4adb0f96c414f36abeb8db59342985be9fa50faac228c8e7d90e3006");
     BC_REQUIRE_EQUAL(out_version, expected_version);
@@ -354,7 +354,7 @@ BC_AUTO_TEST_CASE(encrypted__decrypt_private__vector_7_multiplied_lot__expected)
 BC_AUTO_TEST_CASE(encrypted__decrypt_private__vector_8_multiplied__expected)
 {
     constexpr uint8_t expected_version = 0x00;
-    const auto key = base58_array("6PfPAw5HErFdzMyBvGMwSfSWjKmzgm3jDg7RxQyVCSSBJFZLAZ6hVupmpn");
+    const auto key = base58_array("6PfPAw5HErFdzMyBvGMwSfSWjKmzgm3jDg7RxQyVCSSBJFZLAZ6hSfm1cx");
     BC_REQUIRE_DECRYPT_SECRET(key, "libbitcoin test");
     BC_REQUIRE_EQUAL(encode_base16(out_secret), "fb4bfb0bfe151d524b0b11983b9f826d6a0bc7f7bdc480864a1b557ff0c59eb4");
     BC_REQUIRE_EQUAL(out_version, expected_version);
@@ -365,7 +365,7 @@ BC_AUTO_TEST_CASE(encrypted__decrypt_private__vector_8_multiplied__expected)
 BC_AUTO_TEST_CASE(encrypted__decrypt_private__vector_9_multiplied__expected)
 {
     constexpr uint8_t expected_version = 0x00;
-    const auto key = base58_array("6PfU2yS6DUHjgH8wmsJRT1rHWXRofmDV5UJ3dypocew56BDcw5TQJXFYfm");
+    const auto key = base58_array("6PfU2yS6DUHjgH8wmsJRT1rHWXRofmDV5UJ3dypocew56BDcw5TQDJoNfL");
     BC_REQUIRE_DECRYPT_SECRET(key, "Libbitcoin BIP38 Test Vector");
     BC_REQUIRE_EQUAL(encode_base16(out_secret), "97c745cc980e5a070e12d0bff3f539b70748aadb406045fc1b42d4ded559a564");
     BC_REQUIRE_EQUAL(out_version, expected_version);
@@ -396,40 +396,40 @@ BC_AUTO_TEST_SUITE(encrypted__decrypt_public)
 BC_AUTO_TEST_CASE(encrypted__decrypt_public__vector_6_lot__expected)
 {
     constexpr uint8_t version = 0x00;
-    const auto key = base58_array("cfrm38V8aXBn7JWA1ESmFMUn6erxeBGZGAxJPY4e36S9QWkzZKtaVqLNMgnifETYw7BPwWC9aPD");
+    const auto key = base58_array("cfrm38V8aXBn7JWA1ESmFMUn6erxeBGZGAxJPY4e36S9QWkzZKtaVqLNMgnifETYw7BPwVQ51WE");
     BC_REQUIRE_DECRYPT_POINT(key, "MOLON LABE", version);
     BC_REQUIRE_EQUAL(encode_base16(out_point), "03e20f3b812f630d0374eefe776e983549d5cdde87780be45cb9def7ee339dfed4");
-    BC_REQUIRE_EQUAL(derived_address, "1Jscj8ALrYu2y9TD8NrpvDBugPedmbj4Yh");
+    BC_REQUIRE_EQUAL(derived_address, "Fo3LB2tiR3aaQkUL1UrJNizELYvbRDnk2E");
 }
 
 // github.com/bitcoin/bips/blob/master/bip-0038.mediawiki#ec-multiply-no-compression-lotsequence-numbers
 BC_AUTO_TEST_CASE(encrypted__decrypt_public__vector_7_lot__expected)
 {
     constexpr uint8_t version = 0x00;
-    const auto key = base58_array("cfrm38V8G4qq2ywYEFfWLD5Cc6msj9UwsG2Mj4Z6QdGJAFQpdatZLavkgRd1i4iBMdRngDqDs51");
+    const auto key = base58_array("cfrm38V8G4qq2ywYEFfWLD5Cc6msj9UwsG2Mj4Z6QdGJAFQpdatZLavkgRd1i4iBMdRngBcYehA");
     BC_REQUIRE_DECRYPT_POINT(key, "ΜΟΛΩΝ ΛΑΒΕ", version);
     BC_REQUIRE_EQUAL(encode_base16(out_point), "0215fb4e4e62fcec936920dbda69e83facfe2cc5e152fafcf474c8fa0dcf5023f3");
-    BC_REQUIRE_EQUAL(derived_address, "1Lurmih3KruL4xDB5FmHof38yawNtP9oGf");
+    BC_REQUIRE_EQUAL(derived_address, "Fq5aDdRQtMasWZEHxMkmGAqTdkDLY7qPqm");
 }
 
 // generated and verified using bit2factor.com, no lot/sequence
 BC_AUTO_TEST_CASE(encrypted__decrypt_public__vector_8__expected)
 {
     constexpr uint8_t version = 0x00;
-    const auto key = base58_array("cfrm38V5Nm1mn7GxPBAGTXawqXRwE1EbR19GqsvJ9JmF5VKLqi8nETmULpELkQvExCGkTNCH2An");
+    const auto key = base58_array("cfrm38V5Nm1mn7GxPBAGTXawqXRwE1EbR19GqsvJ9JmF5VKLqi8nETmULpELkQvExCGkTRzXeXd");
     BC_REQUIRE_DECRYPT_POINT(key, "libbitcoin test", version);
     BC_REQUIRE_EQUAL(encode_base16(out_point), "02c13b65302bbbed4f7ad67bc68e928b58e7748d84091a2d42680dc52e7916079e");
-    BC_REQUIRE_EQUAL(derived_address, "1NQgLnFz1ZzF6KkCJ4SM3xz3Jy1q2hEEax");
+    BC_REQUIRE_EQUAL(derived_address, "FraPngzMa4fnXvmKBARpWUnMy8HngD64H3");
 }
 
 // generated and verified using bit2factor.com, no lot/sequence
 BC_AUTO_TEST_CASE(encrypted__decrypt_public__vector_9__expected)
 {
     constexpr uint8_t version = 0x00;
-    const auto key = base58_array("cfrm38V5ec4E5RKwBu46Jf5zfaE54nuB1NWHpHSpgX4GQqfzx7fvqm43mBHvr89pPgykDHts9VC");
+    const auto key = base58_array("cfrm38V5ec4E5RKwBu46Jf5zfaE54nuB1NWHpHSpgX4GQqfzx7fvqm43mBHvr89pPgykDDAc8rJ");
     BC_REQUIRE_DECRYPT_POINT(key, "Libbitcoin BIP38 Test Vector", version);
     BC_REQUIRE_EQUAL(encode_base16(out_point), "02c3b28a224e38af4219cd782653250d2e4b67ed85ac342201f8f05ff909efdc52");
-    BC_REQUIRE_EQUAL(derived_address, "1NjjvGqXDrx1DvrhjYJxzrpyopk1ygHTSJ");
+    BC_REQUIRE_EQUAL(derived_address, "FruTNBZtnMdYfXspceJSTNdJTz1yU4YK7g");
 }
 
 BC_AUTO_TEST_SUITE_END()
@@ -463,9 +463,9 @@ BC_AUTO_TEST_CASE(encrypted__create_key_pair__vector_8__expected)
     constexpr auto compression = false;
     constexpr uint8_t version = 0x00;
     constexpr auto seed = base16_array("d36d8e703d8bd5445044178f69087657fba73d9f3ff211f7");
-    const auto token = base58_array("passphraseo59BauW85etaRsKpbbTrEa5RRYw6bq5K9yrDf4r4N5fcirPdtDKmfJw9oYNoGM");
+    const auto token = base58_array("passphraseo59BauW85etaRsKpbbTrEa5RRYw6bq5K9yrDf4r4N5fcirPdtDKmfJw9noFq6w");
     BC_REQUIRE_CREATE_KEY_PAIR(token, seed, version, compression);
-    BC_REQUIRE_EQUAL(encode_base58(out_private), "6PfPAw5HErFdzMyBvGMwSfSWjKmzgm3jDg7RxQyVCSSBJFZLAZ6hVupmpn");
+    BC_REQUIRE_EQUAL(encode_base58(out_private), "6PfPAw5HErFdzMyBvGMwSfSWjKmzgm3jDg7RxQyVCSSBJFZLAZ6hSfm1cx");
 
     ec_uncompressed decompressed{};
     BC_REQUIRE(decompress(decompressed, out_point));
@@ -478,9 +478,9 @@ BC_AUTO_TEST_CASE(encrypted__create_key_pair__vector_9__expected)
     constexpr auto compression = false;
     constexpr uint8_t version = 0x00;
     constexpr auto seed = base16_array("bbeac8b9bb39381520b6873553544b387bcaa19112602230");
-    const auto token = base58_array("passphraseouGLY8yjTZQ5Q2bTo8rtKfdbHz4tme7QuPheRgES8KnT6pX5yxFauYhv3SVPDD");
+    const auto token = base58_array("passphraseouGLY8yjTZQ5Q2bTo8rtKfdbHz4tme7QuPheRgES8KnT6pX5yxFauYhv6oiCEm");
     BC_REQUIRE_CREATE_KEY_PAIR(token, seed, version, compression);
-    BC_REQUIRE_EQUAL(encode_base58(out_private), "6PfU2yS6DUHjgH8wmsJRT1rHWXRofmDV5UJ3dypocew56BDcw5TQJXFYfm");
+    BC_REQUIRE_EQUAL(encode_base58(out_private), "6PfU2yS6DUHjgH8wmsJRT1rHWXRofmDV5UJ3dypocew56BDcw5TQDJoNfL");
 
     ec_uncompressed decompressed{};
     BC_REQUIRE(decompress(decompressed, out_point));
@@ -493,9 +493,9 @@ BC_AUTO_TEST_CASE(encrypted__create_key_pair__vector_9_compressed__expected)
     constexpr auto compression = true;
     constexpr uint8_t version = 0x00;
     constexpr auto seed = base16_array("bbeac8b9bb39381520b6873553544b387bcaa19112602230");
-    const auto token = base58_array("passphraseouGLY8yjTZQ5Q2bTo8rtKfdbHz4tme7QuPheRgES8KnT6pX5yxFauYhv3SVPDD");
+    const auto token = base58_array("passphraseouGLY8yjTZQ5Q2bTo8rtKfdbHz4tme7QuPheRgES8KnT6pX5yxFauYhv6oiCEm");
     BC_REQUIRE_CREATE_KEY_PAIR(token, seed, version, compression);
-    BC_REQUIRE_EQUAL(encode_base58(out_private), "6PnQ4ihgH1pxeUWa1SDPZ4xToaTdLtjebd8Qw6KJf8xDCW67ssaAqWuJkw");
+    BC_REQUIRE_EQUAL(encode_base58(out_private), "6PnQ4ihgH1pxeUWa1SDPZ4xToaTdLtjebd8Qw6KJf8xDCW67ssaArYCmhy");
     BC_REQUIRE_EQUAL(encode_base16(out_point), "02c3b28a224e38af4219cd782653250d2e4b67ed85ac342201f8f05ff909efdc52");
 }
 
@@ -505,9 +505,9 @@ BC_AUTO_TEST_CASE(encrypted__create_key_pair__vector_9_compressed_testnet__expec
     constexpr auto compression = true;
     constexpr uint8_t version = 111;
     constexpr auto seed = base16_array("bbeac8b9bb39381520b6873553544b387bcaa19112602230");
-    const auto token = base58_array("passphraseouGLY8yjTZQ5Q2bTo8rtKfdbHz4tme7QuPheRgES8KnT6pX5yxFauYhv3SVPDD");
+    const auto token = base58_array("passphraseouGLY8yjTZQ5Q2bTo8rtKfdbHz4tme7QuPheRgES8KnT6pX5yxFauYhv6oiCEm");
     BC_REQUIRE_CREATE_KEY_PAIR(token, seed, version, compression);
-    BC_REQUIRE_EQUAL(encode_base58(out_private), "8FELCpEDogaLG3WkLhSVpKKravcNDZ7HAQ7jwHApt1Rn4BHqaLAfo9nrRD");
+    BC_REQUIRE_EQUAL(encode_base58(out_private), "8FELCpEDogaLG3WkLhSVpKKravcNDZ7HAQ7jwHApt1Rn4BHqaLAfre3KoH");
     BC_REQUIRE_EQUAL(encode_base16(out_point), "02c3b28a224e38af4219cd782653250d2e4b67ed85ac342201f8f05ff909efdc52");
 }
 
@@ -543,10 +543,10 @@ BC_AUTO_TEST_CASE(encrypted__create_key_pair_with_confirmation__vector_8__expect
     constexpr auto compression = false;
     constexpr uint8_t version = 0x00;
     constexpr auto seed = base16_array("d36d8e703d8bd5445044178f69087657fba73d9f3ff211f7");
-    const auto token = base58_array("passphraseo59BauW85etaRsKpbbTrEa5RRYw6bq5K9yrDf4r4N5fcirPdtDKmfJw9oYNoGM");
+    const auto token = base58_array("passphraseo59BauW85etaRsKpbbTrEa5RRYw6bq5K9yrDf4r4N5fcirPdtDKmfJw9noFq6w");
     BC_REQUIRE_CREATE_KEY_PAIR_CONFIRMATION(token, seed, version, compression);
-    BC_REQUIRE_EQUAL(encode_base58(out_private), "6PfPAw5HErFdzMyBvGMwSfSWjKmzgm3jDg7RxQyVCSSBJFZLAZ6hVupmpn");
-    BC_REQUIRE_EQUAL(encode_base58(out_public), "cfrm38V5Nm1mn7GxPBAGTXawqXRwE1EbR19GqsvJ9JmF5VKLqi8nETmULpELkQvExCGkTNCH2An");
+    BC_REQUIRE_EQUAL(encode_base58(out_private), "6PfPAw5HErFdzMyBvGMwSfSWjKmzgm3jDg7RxQyVCSSBJFZLAZ6hSfm1cx");
+    BC_REQUIRE_EQUAL(encode_base58(out_public), "cfrm38V5Nm1mn7GxPBAGTXawqXRwE1EbR19GqsvJ9JmF5VKLqi8nETmULpELkQvExCGkTRzXeXd");
 
     ec_uncompressed decompressed{};
     BC_REQUIRE(decompress(decompressed, out_point));
@@ -559,10 +559,10 @@ BC_AUTO_TEST_CASE(encrypted__create_key_pair_with_confirmation__vector_9__expect
     constexpr auto compression = false;
     constexpr uint8_t version = 0x00;
     constexpr auto seed = base16_array("bbeac8b9bb39381520b6873553544b387bcaa19112602230");
-    const auto token = base58_array("passphraseouGLY8yjTZQ5Q2bTo8rtKfdbHz4tme7QuPheRgES8KnT6pX5yxFauYhv3SVPDD");
+    const auto token = base58_array("passphraseouGLY8yjTZQ5Q2bTo8rtKfdbHz4tme7QuPheRgES8KnT6pX5yxFauYhv6oiCEm");
     BC_REQUIRE_CREATE_KEY_PAIR_CONFIRMATION(token, seed, version, compression);
-    BC_REQUIRE_EQUAL(encode_base58(out_private), "6PfU2yS6DUHjgH8wmsJRT1rHWXRofmDV5UJ3dypocew56BDcw5TQJXFYfm");
-    BC_REQUIRE_EQUAL(encode_base58(out_public), "cfrm38V5ec4E5RKwBu46Jf5zfaE54nuB1NWHpHSpgX4GQqfzx7fvqm43mBHvr89pPgykDHts9VC");
+    BC_REQUIRE_EQUAL(encode_base58(out_private), "6PfU2yS6DUHjgH8wmsJRT1rHWXRofmDV5UJ3dypocew56BDcw5TQDJoNfL");
+    BC_REQUIRE_EQUAL(encode_base58(out_public), "cfrm38V5ec4E5RKwBu46Jf5zfaE54nuB1NWHpHSpgX4GQqfzx7fvqm43mBHvr89pPgykDDAc8rJ");
 
     ec_uncompressed decompressed{};
     BC_REQUIRE(decompress(decompressed, out_point));
@@ -575,10 +575,10 @@ BC_AUTO_TEST_CASE(encrypted__create_key_pair_with_confirmation__vector_9_compres
     constexpr auto compression = true;
     constexpr uint8_t version = 0x00;
     constexpr auto seed = base16_array("bbeac8b9bb39381520b6873553544b387bcaa19112602230");
-    const auto token = base58_array("passphraseouGLY8yjTZQ5Q2bTo8rtKfdbHz4tme7QuPheRgES8KnT6pX5yxFauYhv3SVPDD");
+    const auto token = base58_array("passphraseouGLY8yjTZQ5Q2bTo8rtKfdbHz4tme7QuPheRgES8KnT6pX5yxFauYhv6oiCEm");
     BC_REQUIRE_CREATE_KEY_PAIR_CONFIRMATION(token, seed, version, compression);
-    BC_REQUIRE_EQUAL(encode_base58(out_private), "6PnQ4ihgH1pxeUWa1SDPZ4xToaTdLtjebd8Qw6KJf8xDCW67ssaAqWuJkw");
-    BC_REQUIRE_EQUAL(encode_base58(out_public), "cfrm38VUEdzHWKfUjdNjV22wyFNGgtRHYhXdBFT7fWw7cCJbCobryAYUThq4BbTPP15g4SeBsug");
+    BC_REQUIRE_EQUAL(encode_base58(out_private), "6PnQ4ihgH1pxeUWa1SDPZ4xToaTdLtjebd8Qw6KJf8xDCW67ssaArYCmhy");
+    BC_REQUIRE_EQUAL(encode_base58(out_public), "cfrm38VUEdzHWKfUjdNjV22wyFNGgtRHYhXdBFT7fWw7cCJbCobryAYUThq4BbTPP15g4Sxagfi");
     BC_REQUIRE_EQUAL(encode_base16(out_point), "02c3b28a224e38af4219cd782653250d2e4b67ed85ac342201f8f05ff909efdc52");
 }
 
@@ -588,10 +588,10 @@ BC_AUTO_TEST_CASE(encrypted__create_key_pair_with_confirmation__vector_9_compres
     constexpr auto compression = true;
     constexpr uint8_t version = 111;
     constexpr auto seed = base16_array("bbeac8b9bb39381520b6873553544b387bcaa19112602230");
-    const auto token = base58_array("passphraseouGLY8yjTZQ5Q2bTo8rtKfdbHz4tme7QuPheRgES8KnT6pX5yxFauYhv3SVPDD");
+    const auto token = base58_array("passphraseouGLY8yjTZQ5Q2bTo8rtKfdbHz4tme7QuPheRgES8KnT6pX5yxFauYhv6oiCEm");
     BC_REQUIRE_CREATE_KEY_PAIR_CONFIRMATION(token, seed, version, compression);
-    BC_REQUIRE_EQUAL(encode_base58(out_private), "8FELCpEDogaLG3WkLhSVpKKravcNDZ7HAQ7jwHApt1Rn4BHqaLAfo9nrRD");
-    BC_REQUIRE_EQUAL(encode_base58(out_public), "cfrm2zc77zW4FRDALEVBoKmmT79Q7KshtvLZoN62JADnXGPEcPosMx8sM8Ry4ieGW3FXUEoBwk2");
+    BC_REQUIRE_EQUAL(encode_base58(out_private), "8FELCpEDogaLG3WkLhSVpKKravcNDZ7HAQ7jwHApt1Rn4BHqaLAfre3KoH");
+    BC_REQUIRE_EQUAL(encode_base58(out_public), "cfrm2zc77zW4FRDALEVBoKmmT79Q7KshtvLZoN62JADnXGPEcPosMx8sM8Ry4ieGW3FXUBjHXrE");
     BC_REQUIRE_EQUAL(encode_base16(out_point), "02c3b28a224e38af4219cd782653250d2e4b67ed85ac342201f8f05ff909efdc52");
 }
 
@@ -630,7 +630,7 @@ BC_AUTO_TEST_CASE(encrypted__create_token_entropy__private_uncompressed_testnet_
     const auto passphrase = "passphrase";
     const auto entropy = base16_array("baadf00dbaadf00d");
     BC_REQUIRE(create_token(out_token, passphrase, entropy));
-    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphraseqVHzjNrYRo5G6sfRB4YdSaQ2m8URnkBYS1UT6JBju5G5o45YRZKLDpK6J3PEGq");
+    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphraseqVHzjNrYRo5G6sfRB4YdSaQ2m8URnkBYS1UT6JBju5G5o45YRZKLDpK6LUM1L5");
 
     // Create the private key.
     const auto& token = out_token;
@@ -666,7 +666,7 @@ BC_AUTO_TEST_CASE(encrypted__create_token_lot__private_and_public_compressed_tes
     constexpr auto passphrase = "passphrase";
     constexpr auto salt = base16_array("baadf00d");
     BC_REQUIRE(create_token(out_token, passphrase, salt, 42, 24));
-    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphrasecpXbDpHuvh54RYUFyPSp3i1qXjatYK8LM1K4Ujd7KVkuzEiJA8PvRdcSaSuq2J");
+    BC_REQUIRE_EQUAL(encode_base58(out_token), "passphrasecpXbDpHuvh54RYUFyPSp3i1qXjatYK8LM1K4Ujd7KVkuzEiJA8PvRdcSbemCgK");
 
     // Create the public/private key pair.
     const auto& token = out_token;

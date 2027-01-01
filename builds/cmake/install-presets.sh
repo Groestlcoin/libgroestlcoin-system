@@ -88,7 +88,7 @@ if [[ -z ${secp256k1_TAG} ]]; then
 fi
 
 if [[ -z ${libbitcoin_system_OWNER} ]]; then
-    libbitcoin_system_OWNER="libbitcoin"
+    libbitcoin_system_OWNER="Groestlcoin"
 fi
 if [[ -z ${libbitcoin_system_TAG} ]]; then
     libbitcoin_system_TAG="master"
@@ -517,16 +517,16 @@ main()
 
     if [[ ${BUILD_LIMIT} == "target" ]] ||
        [[ ${BUILD_LIMIT} == "none" ]]; then
-        source_github "${libbitcoin_system_OWNER}" "libbitcoin-system" "${libbitcoin_system_TAG}"
+        source_github "${libbitcoin_system_OWNER}" "libgroestlcoin-system" "${libbitcoin_system_TAG}"
         local SAVE_CPPFLAGS="${CPPFLAGS}"
         export CPPFLAGS="${CPPFLAGS} ${libbitcoin_system_FLAGS[@]}"
-        build_preset "libbitcoin-system" "builds/cmake" "." "${PARALLEL}" "${libbitcoin_system_OPTIONS[@]}" "${CONFIGURE_OPTIONS_CMAKE[@]}"
+        build_preset "libgroestlcoin-system" "builds/cmake" "." "${PARALLEL}" "${libbitcoin_system_OPTIONS[@]}" "${CONFIGURE_OPTIONS_CMAKE[@]}"
         if ! [[ "${BUILD_SKIP_TESTS}" == "yes" || "${BUILD_SKIP_TEST_RUN}" == "yes" ]]; then
-            test_cmake "libbitcoin-system" "." "${PARALLEL}"
+            test_cmake "libgroestlcoin-system" "." "${PARALLEL}"
         fi
-        install_cmake "libbitcoin-system" "."
+        install_cmake "libgroestlcoin-system" "."
         if [[ "${BUILD_POST_INSTALL_CLEAN}" == "yes" ]]; then
-            clean_cmake "libbitcoin-system" "."
+            clean_cmake "libgroestlcoin-system" "."
         fi
         export CPPFLAGS="${SAVE_CPPFLAGS}"
     fi

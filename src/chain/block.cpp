@@ -287,7 +287,7 @@ void block::set_hashes(const data_chunk& data) NOEXCEPT
     constexpr auto header_size = chain::header::serialized_size();
 
     // Cache header hash.
-    header_->set_hash(bitcoin_hash(header_size, data.data()));
+    header_->set_hash(groestl_hash(header_size, data.data()));
 
     // Skip transaction count, guarded by preceding successful block construct.
     auto start = std::next(data.data(), header_size);
@@ -308,11 +308,11 @@ void block::set_hashes(const data_chunk& data) NOEXCEPT
                 witness_size, nominal_size, start));
 
             if (!coinbase)
-                tx->set_witness_hash(bitcoin_hash(witness_size, start));
+                tx->set_witness_hash(sha256_hash(witness_size, start));
         }
         else
         {
-            tx->set_nominal_hash(bitcoin_hash(witness_size, start));
+            tx->set_nominal_hash(sha256_hash(witness_size, start));
         }
 
         coinbase = false;

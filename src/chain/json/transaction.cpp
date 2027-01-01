@@ -39,7 +39,7 @@ inline hash_digest witnessed_hash(const transaction& tx) NOEXCEPT
 {
     hash_digest digest{};
     stream::out::fast stream{ digest };
-    hash::sha256x2::fast sink{ stream };
+    hash::sha256::fast sink{ stream };
     tx.to_data(sink, true);
     sink.flush();
     return digest;

@@ -137,13 +137,13 @@ const block mock_block10
                 output
                 {
                     0x09,
-                    // "1BaMPFdqMUQ46BV8iRcwbVfsam57oBLMM"
+                    // "FVMHoHz1Pr9wVhCc1pR6Q7HzXk32kN8yGQ"
                     script::to_pay_key_hash_pattern({ 0x02 })
                 },
                 output
                 {
                     0x10,
-                    // "31xsx7sPoS2UfoUAKfoXLX6wTPvpetyo7s"
+                    // "31xsx7sPoS2UfoUAKfoXLX6wTPvpeEBniy"
                     script::to_pay_script_hash_pattern({ 0x03 })
                 }
             },
@@ -220,31 +220,31 @@ const block mock_block11
                 output
                 {
                     0x10,
-                    // "1BaMPFdqMUQ46BV8iRcwbVfsam57oBLMM"
+                    // "FVMHoHz1Pr9wVhCc1pR6Q7HzXk32kN8yGQ"
                     script::to_pay_key_hash_pattern({ 0x02 })
                 },
                 output
                 {
                     0x11,
-                    // "1BaMPFdqMUQ46BV8iRcwbVfsam57oBLMM"
+                    // "FVMHoHz1Pr9wVhCc1pR6Q7HzXk32kN8yGQ"
                     script::to_pay_key_hash_pattern({ 0x02 })
                 },
                 output
                 {
                     0x12,
-                    // "31xsx7sPoS2UfoUAKfoXLX6wTPvpetyo7s"
+                    // "31xsx7sPoS2UfoUAKfoXLX6wTPvpeEBniy"
                     script::to_pay_script_hash_pattern({ 0x03 })
                 },
                 output
                 {
                     0x13,
-                    // "31xsx7sPoS2UfoUAKfoXLX6wTPvpetyo7s"
+                    // "31xsx7sPoS2UfoUAKfoXLX6wTPvpeEBniy"
                     script::to_pay_script_hash_pattern({ 0x03 })
                 },
                 output
                 {
                     0x14,
-                    // "31xsx7sPoS2UfoUAKfoXLX6wTPvpetyo7s"
+                    // "31xsx7sPoS2UfoUAKfoXLX6wTPvpeEBniy"
                     script::to_pay_script_hash_pattern({ 0x03 })
                 }
             },
@@ -290,7 +290,7 @@ const block mock_block12
                 output
                 {
                     0x10,
-                    // "1BaMPFdqMUQ46BV8iRcwbVfsam57oBLMM"
+                    // "FVMHoHz1Pr9wVhCc1pR6Q7HzXk32kN8yGQ"
                     script::to_pay_key_hash_pattern({ 0x02 })
                 }
             },
@@ -807,7 +807,7 @@ const transaction tx2b
 
 struct mock_block_b_value
 {
-    static constexpr hash_digest root = base16_hash("0f3842895590aae2727ca1b35c755d1d9e577a8f2640d972f9989bdcddc9c1e5");
+    static constexpr hash_digest root = base16_hash("27cc161ce3e32b7517ea67533b5f9daea472a3c70ecd48adfa54dac2d8fccfcf");
     static constexpr uint32_t block_version{ 0 };
     static constexpr hash_digest previous_block_hash{ 1 };
     static constexpr hash_digest merkle_root{ root };
@@ -917,7 +917,7 @@ const block mock_block_b
 
 struct mock_block_c_value
 {
-    static constexpr hash_digest root = base16_hash("1bf6a4281aca254af9dafb696dc1b9ce47d9f0785ebd4622fa0e28104fe3df44");
+    static constexpr hash_digest root = base16_hash("ebdd81a8df33b741f1a7228037ba60434955ae2f6ba9d7bc500fe3d56deb88de");
     static constexpr uint32_t block_version{ 0 };
     static constexpr hash_digest previous_block_hash{ 1 };
     static constexpr hash_digest merkle_root{ root };
@@ -1084,8 +1084,8 @@ const block mock_block_json
     }
 };
 
-const script signet_challenge{ base16_chunk("512103ad5e0edad18cb1f0fc0d28a3d4f1f3e445640337489abb10404f2d1e086be430210359ef5021964fe22d6f8e05b2463c9540ce96883fe3b278760f048f5189f2e6c452ae"), false };
-const block signet1{ base16_chunk("00000020f61eee3b63a380a477a063af32b2bbc97c9ff9f01f2c4225e973988108000000f575c83235984e7dc4afc1f30944c170462e84437ab6f2d52e16878a79e4678bd1914d5fae77031eccf4070001010000000001010000000000000000000000000000000000000000000000000000000000000000ffffffff025151feffffff0200f2052a010000001600149243f727dd5343293eb83174324019ec16c2630f0000000000000000776a24aa21a9ede2f61c3f71d1defd3fa999dfa36953755c690689799962b48bebd836974e8cf94c4fecc7daa2490047304402205e423a8754336ca99dbe16509b877ef1bf98d008836c725005b3c787c41ebe46022047246e4467ad7cc7f1ad98662afcaf14c115e0095a227c7b05c5182591c23e7e01000120000000000000000000000000000000000000000000000000000000000000000000000000"), true };
-const block signet100003{ base16_chunk("000000209a28811b4975385fc59d9cf5fda5baf3a1816cbc4b9203e9bfed202f1b01000009d091588ec0f4dc780a4a8540b9a93ec457ad818835eaf2f6dcd74e3e4c603a0188d9628567011e4e92630002010000000001010000000000000000000000000000000000000000000000000000000000000000ffffffff0403a38601feffffff0299f2052a0100000016001481113cad52683679a83e76f76f84a4cfe36f75010000000000000000776a24aa21a9ed33a4ce38829d2ced27a5bd386795dd5ef98621a51657be1155937aab658024674c4fecc7daa249004730440220103862a3710adf0a2b13cf6cf18fc179f2a50a587de28e6b47530b87185a8b52022055d36e50c4ec66795a641c31d97fec23a350c3b74aecbb6adf081af61c72cf6d01000120000000000000000000000000000000000000000000000000000000000000000000000000020000000001012b82de336a378b6621b3a945b732f3808ac7948019c6dc3d20906ef83d0ba7e00100000000feffffff02a0860100000000002251207e76df26849519720ff2ada19cc43fa25c7fafb00df9d43d653625ca89707c0b1e57c4b3520600001600145e2643135e06ccde9d8566b631551dc727cbcec402473044022006975c2c39c78ec27b903c1f2fc965773d37bda5e000832bcf46ea3f69a4363d02202f1ee664b3386b0062bf44e45096e2a24ce24e277b694d75e1b90580c8a4926401210255ca0fc743f8255e633da79b710fd06393521c250cbf0476ba49122edef9b271a1860100"), true };
+const script signet_challenge{ base16_chunk("2103d24123978d696a6c964f2dcb1d1e000d4150102fbbcc37f020401e35fb4cb745ac"), false };
+const block signet1{ base16_chunk("000000200000000000000000000000000000000000000000000000000000000000000000326ad62ee45cfca8e2de8f40ce306bcdc7013963a225c5716fe7231cae8056e860dfba5fffff001e0000000001010000000001010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010000000000000000776a24aa21a9ed00000000000000000000000000000000000000000000000000000000000000004c4fecc7daa249483045022100986f7427ffbd4797b259f72d003a0fd36696e552ead3e240440f3bbd1af23d640220685d1581e633fde3692f974d9a35565b75e75f8a98e721684a4235c36b4a34b001000120000000000000000000000000000000000000000000000000000000000000000000000000"), true };
+const block signet100003{ base16_chunk("000000200000000000000000000000000000000000000000000000000000000000000000ab2f51ea72c5912c97db40cbdd66b7de9288e578c4694720b31a6a69d7888fd148e3ba5fffff001e0100000001010000000001010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010000000000000000766a24aa21a9ed00000000000000000000000000000000000000000000000000000000000000004c4eecc7daa2484730440220142e2e7f07ea6a09e399e1ebec43d836fb06777a9b2340a7c0925364a2f2e23502205654f10560da3f0aa7514a5fc8025ce6dfb74182b8644d024a8c847d91d756a101000120000000000000000000000000000000000000000000000000000000000000000000000000"), true };
 
 } // namespace test

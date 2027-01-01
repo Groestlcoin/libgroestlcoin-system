@@ -464,8 +464,8 @@ BC_AUTO_TEST_CASE(intrinsics_detection__build_suffix__arm64__canonical)
 #if defined(HAVE_LINUX) && defined(HAVE_X64)
 BC_AUTO_TEST_CASE(intrinsics_detection__build_name__linux_x64__expected)
 {
-    BC_CHECK_EQUAL(build_name("bs", {}), "bs-linux-x64");
-    BC_CHECK_EQUAL(build_name("bs", { .avx2 = true, .shani = true }), "bs-linux-x64-avx2-shani");
+    BC_CHECK_EQUAL(build_name("gs", {}), "gs-linux-x64");
+    BC_CHECK_EQUAL(build_name("gs", { .avx2 = true, .shani = true }), "gs-linux-x64-avx2-shani");
 }
 #endif
 

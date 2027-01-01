@@ -1,6 +1,6 @@
-class LibbitcoinSystem < Formula
-  desc "Libbitcoin Release Selector"
-  homepage "https://github.com/libbitcoin/libbitcoin-system"
+class LibgroestlcoinSystem < Formula
+  desc "Libgroestlcoin Release Selector"
+  homepage "https://github.com/Groestlcoin/libgroestlcoin-system"
   version "@VERSION@"
   license "AGPL-3.0-or-later"
 

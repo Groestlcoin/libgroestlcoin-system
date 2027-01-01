@@ -1,0 +1,11 @@
+Package: libgroestlcoin-system
+Version: @VERSION@
+Architecture: @ARCHITECTURE@
+Installed-Size: @INSTALLED_SIZE@
+Maintainer: libgroestlcoin developers <eric@voskuil.org>
+Section: utils
+Priority: optional
+Homepage: https://github.com/Groestlcoin/libgroestlcoin-system
+Description: Libgroestlcoin Release Selector
+ The selector reports the build tags this processor supports, and the release
+ file name and download URL of gs or gx that best match the processor.

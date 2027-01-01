@@ -40,7 +40,7 @@ class BC_API payment_address
 public:
     DEFAULT_COPY_MOVE_DESTRUCT(payment_address);
 
-    static constexpr uint8_t mainnet_p2kh = 0x00;
+    static constexpr uint8_t mainnet_p2kh = 0x24;
     static constexpr uint8_t mainnet_p2sh = 0x05;
 
     static constexpr uint8_t testnet_p2kh = 0x6f;

@@ -128,7 +128,7 @@ bool block::is_segregated() const NOEXCEPT
 
 hash_digest block::hash() const NOEXCEPT
 {
-    return bitcoin_hash(header::serialized_size(), buffer_->data());
+    return groestl_hash(header::serialized_size(), buffer_->data());
 }
 
 size_t block::transactions() const NOEXCEPT

@@ -29,7 +29,7 @@ namespace libbitcoin {
 namespace system {
 namespace config {
 
-// Point format private to bx:
+// Point format private to gx:
 // "txhash:index"
 
 static bool decode_point(chain::point& point,

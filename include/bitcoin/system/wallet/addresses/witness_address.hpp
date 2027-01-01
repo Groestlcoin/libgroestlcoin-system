@@ -78,8 +78,9 @@ class BC_API witness_address
     typedef std::shared_ptr<witness_address> ptr;
 
     /// BIP173 prefix.
-    static inline const std::string mainnet{ "bc" };
-    static inline const std::string testnet{ "tb" };
+    static inline const std::string mainnet{ "grs" };
+    static inline const std::string testnet{ "tgrs" };
+    static inline const std::string regtest{ "grsrt" };
 
     /// BIP173 constants.
     static const char prefix_minimum_character;

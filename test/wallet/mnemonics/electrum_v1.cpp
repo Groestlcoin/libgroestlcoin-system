@@ -759,7 +759,7 @@ BC_AUTO_TEST_CASE(electrum_v1__to_public_key__valid_explicit_context__valid)
 {
     const electrum_v1 instance(words12);
     BC_REQUIRE(instance);
-    BC_REQUIRE(instance.to_public_key(btc_mainnet));
+    BC_REQUIRE(instance.to_public_key(grs_mainnet));
 }
 
 BC_AUTO_TEST_CASE(electrum_v1__to_public_key__todo__todo)

@@ -115,13 +115,13 @@ public:
     /// ec_private.secret() is the "wallet seed"/"master private key".
     /// ec_private.to_public().point() is the compressed "master public key".
     /// Context sets version byte for derived payment addresses.
-    ec_private to_seed(const context& context=btc_mainnet) const NOEXCEPT;
+    ec_private to_seed(const context& context=grs_mainnet) const NOEXCEPT;
 
     /// Derive wallet "master public key" from entropy.
     /// ec_public.point() is the compressed "master public key".
     /// Context sets version byte for derived payment addresses.
     ec_public to_public_key(
-        const context& context=btc_mainnet) const NOEXCEPT;
+        const context& context=grs_mainnet) const NOEXCEPT;
 
     /// True if mnemonic words were incorrectly generated.
     /// Overflow does not affect validity of object.

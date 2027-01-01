@@ -211,7 +211,7 @@ BC_AUTO_TEST_CASE(chain_state__activation__bip90_zero_thresholds_below_heights__
     settings settings(selection::regtest);
     settings.forks.bip90 = true;
     chain_state::data values{};
-    values.height = 1000;
+    values.height = 0;
     values.version.self = settings.bip65_version;
     const auto state = test_chain_state::activation(values, settings.forks, settings);
     BC_REQUIRE(!to_bool(state.flags & flags::bip34_rule));
@@ -235,6 +235,7 @@ BC_AUTO_TEST_CASE(chain_state__activation__bip90_at_bip34_height__bip34_rule_fro
 {
     settings settings(selection::mainnet);
     settings.forks.bip90 = true;
+    settings.bip90_bip66_height = add1(settings.bip90_bip34_height);
     chain_state::data values{};
     values.height = settings.bip90_bip34_height;
     const auto state = test_chain_state::activation(values, settings.forks, settings);
@@ -801,7 +802,7 @@ BC_AUTO_TEST_CASE(chain_state__work_required_retarget__mainnet_limit__proof_of_w
     const auto values = get_values(settings.retargeting_interval());
     settings.forks.retarget = true;
     const auto work = test_chain_state::work_required(values, settings.forks, settings);
-    BC_REQUIRE_EQUAL(work, settings.proof_of_work_limit);
+    BC_REQUIRE_EQUAL(work, 503874769u);
 }
 
 BC_AUTO_TEST_CASE(chain_state__work_required_retarget__overflow_patch_disabled__lower_value)

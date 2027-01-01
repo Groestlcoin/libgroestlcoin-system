@@ -28,7 +28,7 @@ namespace libbitcoin {
 namespace system {
 namespace wallet {
 
-const uint8_t ec_public::mainnet_p2kh = 0x00;
+const uint8_t ec_public::mainnet_p2kh = 0x24;
 const uint8_t ec_public::testnet_p2kh = 0x6f;
 
 ec_public::ec_public() NOEXCEPT

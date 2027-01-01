@@ -37,7 +37,7 @@ on:
         description: >
           Base reverse-DNS identifier (arch/slug or full stem are appended).
         type: string
-        default: 'org.libbitcoin.system.macos'
+        default: 'org.libgroestlcoin.system.macos'
         required: false
 
       install-dir:
@@ -89,7 +89,7 @@ on:
         description: >
           Base reverse-DNS identifier (arch/slug or full stem are appended).
         type: string
-        default: 'org.libbitcoin.system.macos'
+        default: 'org.libgroestlcoin.system.macos'
         required: false
 
       install-dir:

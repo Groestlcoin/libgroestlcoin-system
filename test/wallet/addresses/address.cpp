@@ -22,17 +22,17 @@ BC_AUTO_TEST_SUITE(address_tests)
 
 using namespace bc::system::wallet;
 
-#define P2KH "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"
-#define P2SH "3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy"
-#define TESTNET_P2KH "mipcBbFg9gMiCh81Kj8tqqdgoZub1ZJRfn"
+#define P2KH "FeBhpvNkdtxC7K3LEVT8uqskzwC4mFYrhR"
+#define P2SH "3J98t1WpEZ73CNmQviecrnyiWrnqSwU8e6"
+#define TESTNET_P2KH "mipcBbFg9gMiCh81Kj8tqqdgoZuazWXbgG"
 
 // bip173
-#define P2WSH "bc1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qccfmv3"
-#define TESTNET_P2WSH "tb1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3q0sl5k7"
+#define P2WSH "grs1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qhrkhr4"
+#define TESTNET_P2WSH "tgrs1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3quvjfuq"
 
 // bip352
-#define SILENT "sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv"
-#define TESTNET_SILENT "tsp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc3wk4yh"
+#define SILENT "grssp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xcyzlle9"
+#define TESTNET_SILENT "tgrssp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc76nh05"
 #define SCAN_KEY "0220bcfac5b99e04ad1a06ddfb016ee13582609d60b6291e98d01a9bc9a16c96d4"
 #define SPEND_KEY "025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36"
 
@@ -45,7 +45,7 @@ BC_AUTO_TEST_CASE(address__construct__invalid__invalid)
 {
     BC_REQUIRE(!address{ "bogus" });
     BC_REQUIRE(!address{ "" });
-    BC_REQUIRE(!address{ "spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm" });
+    BC_REQUIRE(!address{ "grsspscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnek7jvcaq" });
 }
 
 BC_AUTO_TEST_CASE(address__construct__p2kh__valid_round_trip)
@@ -74,44 +74,44 @@ BC_AUTO_TEST_CASE(address__construct__silent__valid_round_trip)
 
 BC_AUTO_TEST_CASE(address__matches__mainnet__mainnet_only)
 {
-    BC_REQUIRE(address{ P2KH }.matches(ctx::btc::main));
-    BC_REQUIRE(address{ P2SH }.matches(ctx::btc::main));
-    BC_REQUIRE(address{ P2WSH }.matches(ctx::btc::main));
-    BC_REQUIRE(address{ SILENT }.matches(ctx::btc::main));
-    BC_REQUIRE(!address{ TESTNET_P2KH }.matches(ctx::btc::main));
-    BC_REQUIRE(!address{ TESTNET_P2WSH }.matches(ctx::btc::main));
-    BC_REQUIRE(!address{ TESTNET_SILENT }.matches(ctx::btc::main));
+    BC_REQUIRE(address{ P2KH }.matches(ctx::grs::main));
+    BC_REQUIRE(address{ P2SH }.matches(ctx::grs::main));
+    BC_REQUIRE(address{ P2WSH }.matches(ctx::grs::main));
+    BC_REQUIRE(address{ SILENT }.matches(ctx::grs::main));
+    BC_REQUIRE(!address{ TESTNET_P2KH }.matches(ctx::grs::main));
+    BC_REQUIRE(!address{ TESTNET_P2WSH }.matches(ctx::grs::main));
+    BC_REQUIRE(!address{ TESTNET_SILENT }.matches(ctx::grs::main));
 }
 
 BC_AUTO_TEST_CASE(address__matches__testnet__testnet_only)
 {
-    BC_REQUIRE(address{ TESTNET_P2KH }.matches(ctx::btc::test));
-    BC_REQUIRE(address{ TESTNET_P2WSH }.matches(ctx::btc::test));
-    BC_REQUIRE(address{ TESTNET_SILENT }.matches(ctx::btc::test));
-    BC_REQUIRE(!address{ P2KH }.matches(ctx::btc::test));
-    BC_REQUIRE(!address{ P2WSH }.matches(ctx::btc::test));
-    BC_REQUIRE(!address{ SILENT }.matches(ctx::btc::test));
+    BC_REQUIRE(address{ TESTNET_P2KH }.matches(ctx::grs::test));
+    BC_REQUIRE(address{ TESTNET_P2WSH }.matches(ctx::grs::test));
+    BC_REQUIRE(address{ TESTNET_SILENT }.matches(ctx::grs::test));
+    BC_REQUIRE(!address{ P2KH }.matches(ctx::grs::test));
+    BC_REQUIRE(!address{ P2WSH }.matches(ctx::grs::test));
+    BC_REQUIRE(!address{ SILENT }.matches(ctx::grs::test));
 }
 
 BC_AUTO_TEST_CASE(address__output_script__matched__expected)
 {
-    BC_REQUIRE(address{ P2KH }.output_script(ctx::btc::main) == payment_address{ P2KH }.output_script());
-    BC_REQUIRE(address{ P2SH }.output_script(ctx::btc::main) == payment_address{ P2SH }.output_script());
-    BC_REQUIRE(address{ P2WSH }.output_script(ctx::btc::main) == witness_address{ P2WSH }.script());
+    BC_REQUIRE(address{ P2KH }.output_script(ctx::grs::main) == payment_address{ P2KH }.output_script());
+    BC_REQUIRE(address{ P2SH }.output_script(ctx::grs::main) == payment_address{ P2SH }.output_script());
+    BC_REQUIRE(address{ P2WSH }.output_script(ctx::grs::main) == witness_address{ P2WSH }.script());
 }
 
 BC_AUTO_TEST_CASE(address__output_script__unmatched_or_silent__empty)
 {
-    BC_REQUIRE(address{ P2KH }.output_script(ctx::btc::test).ops().empty());
-    BC_REQUIRE(address{ P2WSH }.output_script(ctx::btc::test).ops().empty());
-    BC_REQUIRE(address{ SILENT }.output_script(ctx::btc::main).ops().empty());
+    BC_REQUIRE(address{ P2KH }.output_script(ctx::grs::test).ops().empty());
+    BC_REQUIRE(address{ P2WSH }.output_script(ctx::grs::test).ops().empty());
+    BC_REQUIRE(address{ SILENT }.output_script(ctx::grs::main).ops().empty());
 }
 
 BC_AUTO_TEST_CASE(address__silent__silent__expected)
 {
     const auto silent = address{ SILENT }.silent();
     BC_REQUIRE(silent);
-    BC_REQUIRE_EQUAL(silent.prefix(), "sp");
+    BC_REQUIRE_EQUAL(silent.prefix(), "grssp");
     BC_REQUIRE_EQUAL(encode_base16(silent.scan_key()), SCAN_KEY);
     BC_REQUIRE_EQUAL(encode_base16(silent.spend_key()), SPEND_KEY);
 }

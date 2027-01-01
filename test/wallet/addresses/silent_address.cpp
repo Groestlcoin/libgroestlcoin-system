@@ -23,8 +23,8 @@ BC_AUTO_TEST_SUITE(silent_address_tests)
 using namespace bc::system::wallet;
 
 // bip352
-#define SILENT "sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv"
-#define TESTNET_SILENT "tsp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc3wk4yh"
+#define SILENT "grssp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xcyzlle9"
+#define TESTNET_SILENT "tgrssp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc76nh05"
 #define SCAN_KEY "0220bcfac5b99e04ad1a06ddfb016ee13582609d60b6291e98d01a9bc9a16c96d4"
 #define SPEND_KEY "025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36"
 
@@ -39,15 +39,15 @@ BC_AUTO_TEST_CASE(silent_address__construct__invalid__invalid)
 {
     BC_REQUIRE(!silent_address{ "bogus" });
     BC_REQUIRE(!silent_address{ "" });
-    BC_REQUIRE(!silent_address{ "bc1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qccfmv3" });
-    BC_REQUIRE(!silent_address{ "spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm" });
+    BC_REQUIRE(!silent_address{ "grs1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qhrkhr4" });
+    BC_REQUIRE(!silent_address{ "grsspscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnek7jvcaq" });
 }
 
 BC_AUTO_TEST_CASE(silent_address__construct__mainnet__expected_keys)
 {
     const silent_address instance{ SILENT };
     BC_REQUIRE(instance);
-    BC_REQUIRE_EQUAL(instance.prefix(), "sp");
+    BC_REQUIRE_EQUAL(instance.prefix(), "grssp");
     BC_REQUIRE_EQUAL(encode_base16(instance.scan_key()), SCAN_KEY);
     BC_REQUIRE_EQUAL(encode_base16(instance.spend_key()), SPEND_KEY);
     BC_REQUIRE_EQUAL(instance.encoded(), SILENT);
@@ -57,20 +57,20 @@ BC_AUTO_TEST_CASE(silent_address__construct__upper_case__lower_prefix_and_encodi
 {
     const silent_address instance{ ascii_to_upper(SILENT) };
     BC_REQUIRE(instance);
-    BC_REQUIRE_EQUAL(instance.prefix(), "sp");
+    BC_REQUIRE_EQUAL(instance.prefix(), "grssp");
     BC_REQUIRE_EQUAL(instance.encoded(), SILENT);
 }
 
 BC_AUTO_TEST_CASE(silent_address__construct__mixed_case__invalid)
 {
-    BC_REQUIRE(!silent_address{ "SP" + std::string{ SILENT }.substr(2) });
+    BC_REQUIRE(!silent_address{ "GRSSP" + std::string{ SILENT }.substr(5) });
 }
 
 BC_AUTO_TEST_CASE(silent_address__construct__testnet__expected_keys)
 {
     const silent_address instance{ TESTNET_SILENT };
     BC_REQUIRE(instance);
-    BC_REQUIRE_EQUAL(instance.prefix(), "tsp");
+    BC_REQUIRE_EQUAL(instance.prefix(), "tgrssp");
     BC_REQUIRE_EQUAL(encode_base16(instance.scan_key()), SCAN_KEY);
     BC_REQUIRE_EQUAL(encode_base16(instance.spend_key()), SPEND_KEY);
     BC_REQUIRE_EQUAL(instance.encoded(), TESTNET_SILENT);
@@ -82,7 +82,7 @@ BC_AUTO_TEST_CASE(silent_address__construct__keys__expected_encoding)
     ec_compressed spend{};
     BC_REQUIRE(decode_base16(scan, SCAN_KEY));
     BC_REQUIRE(decode_base16(spend, SPEND_KEY));
-    const silent_address instance{ scan, spend, "sp" };
+    const silent_address instance{ scan, spend, "grssp" };
     BC_REQUIRE(instance);
     BC_REQUIRE_EQUAL(instance.encoded(), SILENT);
     BC_REQUIRE(instance == silent_address{ SILENT });
@@ -101,8 +101,8 @@ BC_AUTO_TEST_CASE(silent_address__construct__keys_invalid_prefix__invalid)
 BC_AUTO_TEST_CASE(silent_address__construct__invalid_key__invalid)
 {
     const auto spend = base16_array(SPEND_KEY);
-    BC_REQUIRE(!silent_address(ec_compressed{}, spend, "sp"));
-    BC_REQUIRE(!silent_address(spend, ec_compressed{}, "sp"));
+    BC_REQUIRE(!silent_address(ec_compressed{}, spend, "grssp"));
+    BC_REQUIRE(!silent_address(spend, ec_compressed{}, "grssp"));
 }
 
 BC_AUTO_TEST_CASE(silent_address__stream__round_trip__expected)

@@ -51,11 +51,13 @@ namespace prefix
         {
             constexpr auto btc = "bc";
             constexpr auto ltc = "ltc";
+            constexpr auto grs = "grs";
         }
         namespace test
         {
             constexpr auto btc = "tb";
             constexpr auto ltc = "tltc";
+            constexpr auto grs = "tgrs";
         }
         // Not in bip173, defined by each implementation.
         // github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp
@@ -63,6 +65,7 @@ namespace prefix
         {
             constexpr auto btc = "bcrt";
             constexpr auto ltc = "rltc";
+            constexpr auto grs = "grsrt";
         }
     }
 
@@ -76,14 +79,17 @@ namespace prefix
         namespace main
         {
             constexpr auto btc = "sp";
+            constexpr auto grs = "grssp";
         }
         namespace test
         {
             constexpr auto btc = "tsp";
+            constexpr auto grs = "tgrssp";
         }
         namespace regtest
         {
             constexpr auto btc = test::btc;
+            constexpr auto grs = "grssprt";
         }
     }
 
@@ -97,14 +103,17 @@ namespace prefix
         namespace main
         {
             constexpr auto btc = "spscan";
+            constexpr auto grs = "grsspscan";
         }
         namespace test
         {
             constexpr auto btc = "tspscan";
+            constexpr auto grs = "tgrsspscan";
         }
         namespace regtest
         {
             constexpr auto btc = test::btc;
+            constexpr auto grs = "grsspscanrt";
         }
     }
 
@@ -118,14 +127,17 @@ namespace prefix
         namespace main
         {
             constexpr auto btc = "spspend";
+            constexpr auto grs = "grsspspend";
         }
         namespace test
         {
             constexpr auto btc = "tspspend";
+            constexpr auto grs = "tgrsspspend";
         }
         namespace regtest
         {
             constexpr auto btc = test::btc;
+            constexpr auto grs = "grsspspendrt";
         }
     }
 
@@ -140,16 +152,19 @@ namespace prefix
         {
             constexpr auto btc = 0x80;
             constexpr auto ltc = 0xb0;
+            constexpr auto grs = 0x80;
         }
         namespace test
         {
             constexpr auto btc = 0xef;
             constexpr auto ltc = 0xef;
+            constexpr auto grs = 0xef;
         }
         namespace regtest
         {
             constexpr auto btc = test::btc;
             constexpr auto ltc = test::ltc;
+            constexpr auto grs = test::grs;
         }
     }
 
@@ -164,16 +179,19 @@ namespace prefix
         {
             constexpr auto btc = 0x00;
             constexpr auto ltc = 0x30;
+            constexpr auto grs = 0x24;
         }
         namespace test
         {
             constexpr auto btc = 0x6f;
             constexpr auto ltc = 0x6f;
+            constexpr auto grs = 0x6f;
         }
         namespace regtest
         {
             constexpr auto btc = test::btc;
             constexpr auto ltc = test::ltc;
+            constexpr auto grs = test::grs;
         }
     }
 
@@ -190,6 +208,7 @@ namespace prefix
 
             // Litecoin also accepts 0x05, but emits this value.
             constexpr auto ltc = 0x32;
+            constexpr auto grs = 0x05;
         }
         namespace test
         {
@@ -197,11 +216,13 @@ namespace prefix
 
             // Litecoin also accepts 0xc4, but emits this value.
             constexpr auto ltc = 0x3a;
+            constexpr auto grs = 0xc4;
         }
         namespace regtest
         {
             constexpr auto btc = test::btc;
             constexpr auto ltc = test::ltc;
+            constexpr auto grs = test::grs;
         }
     }
 
@@ -217,16 +238,19 @@ namespace prefix
         {
             constexpr auto btc = hds{ 0x0488ade4, 0x0488b21e };
             constexpr auto ltc = btc;
+            constexpr auto grs = btc;
         }
         namespace test
         {
             constexpr auto btc = hds{ 0x04358394, 0x043587cf };
             constexpr auto ltc = btc;
+            constexpr auto grs = btc;
         }
         namespace regtest
         {
             constexpr auto btc = test::btc;
             constexpr auto ltc = test::ltc;
+            constexpr auto grs = test::grs;
         }
     }
 
@@ -265,16 +289,19 @@ namespace prefix
         {
             constexpr auto btc = 0_u32;
             constexpr auto ltc = 2_u32;
+            constexpr auto grs = 17_u32;
         }
         namespace test
         {
             constexpr auto btc = 1_u32;
             constexpr auto ltc = 1_u32;
+            constexpr auto grs = 1_u32;
         }
         namespace regtest
         {
             constexpr auto btc = test::btc;
             constexpr auto ltc = test::ltc;
+            constexpr auto grs = test::grs;
         }
     }
 }
@@ -403,6 +430,45 @@ namespace ctx
             prefix::coin::regtest::ltc
         };
     }
+    namespace grs
+    {
+        inline const context main
+        {
+            prefix::hd::main::grs,
+            prefix::p2w::main::grs,
+            prefix::p2kh::main::grs,
+            prefix::p2sh::main::grs,
+            prefix::wif::main::grs,
+            prefix::sp::main::grs,
+            prefix::sp_scan::main::grs,
+            prefix::sp_spend::main::grs,
+            prefix::coin::main::grs
+        };
+        inline const context test
+        {
+            prefix::hd::test::grs,
+            prefix::p2w::test::grs,
+            prefix::p2kh::test::grs,
+            prefix::p2sh::test::grs,
+            prefix::wif::test::grs,
+            prefix::sp::test::grs,
+            prefix::sp_scan::test::grs,
+            prefix::sp_spend::test::grs,
+            prefix::coin::test::grs
+        };
+        inline const context regtest
+        {
+            prefix::hd::regtest::grs,
+            prefix::p2w::regtest::grs,
+            prefix::p2kh::regtest::grs,
+            prefix::p2sh::regtest::grs,
+            prefix::wif::regtest::grs,
+            prefix::sp::regtest::grs,
+            prefix::sp_scan::regtest::grs,
+            prefix::sp_spend::regtest::grs,
+            prefix::coin::regtest::grs
+        };
+    }
 }
 
 /// Predefined contexts for use as default parameter values.
@@ -412,8 +478,12 @@ inline const context btc_regtest = ctx::btc::regtest;
 inline const context ltc_mainnet = ctx::ltc::main;
 inline const context ltc_testnet = ctx::ltc::test;
 inline const context ltc_regtest = ctx::ltc::regtest;
+inline const context grs_mainnet = ctx::grs::main;
+inline const context grs_testnet = ctx::grs::test;
+inline const context grs_regtest = ctx::grs::regtest;
 
 inline const context btc = btc_mainnet;
+inline const context grs = grs_mainnet;
 
 } // namespace wallet
 } // namespace system

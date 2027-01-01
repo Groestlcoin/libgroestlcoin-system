@@ -46,7 +46,7 @@ void insert_checksum(data_array<Size>& data) NOEXCEPT
 
     // Compute the bitcoin hash.
     const auto payload = data_chunk{ payload_begin, payload_end };
-    const auto payload_hash = bitcoin_hash(payload);
+    const auto payload_hash = groestl_hash(payload);
 
     // Obtain the hash checksum iterators.
     const auto check_begin = payload_hash.cbegin();
@@ -68,7 +68,7 @@ bool verify_checksum(const data_array<Size>& data) NOEXCEPT
 
     // Compute the bitcoin hash.
     const auto payload = data_chunk{ payload_begin, payload_end };
-    const auto payload_hash = bitcoin_hash(payload);
+    const auto payload_hash = groestl_hash(payload);
 
     // Obtain the hash checksum iterators.
     const auto check_begin = payload_hash.cbegin();

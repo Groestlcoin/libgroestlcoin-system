@@ -189,6 +189,10 @@ src_libbitcoin_system_la_SOURCES = \
     ${srcdir}/../../src/hash/adler32.cpp \
     ${srcdir}/../../src/hash/checksum.cpp \
     ${srcdir}/../../src/hash/crc32.cpp \
+    ${srcdir}/../../src/hash/groestl.cpp \
+    ${srcdir}/../../src/hash/groestl/sph_groestl.cpp \
+    ${srcdir}/../../src/hash/groestl/sph_groestl.h \
+    ${srcdir}/../../src/hash/groestl/sph_types.h \
     ${srcdir}/../../src/hash/muhash.cpp \
     ${srcdir}/../../src/hash/siphash.cpp \
     ${srcdir}/../../src/ip/address.cpp \

@@ -27,7 +27,7 @@ BC_AUTO_TEST_CASE(header__json__conversions__expected)
     const std::string_view text
     {
         "{"
-            R"("hash":"d5b1048b2dcb443dd79a15e54de994fa18620d1d99250f2a4123660c68dea664",)"
+            R"("hash":"e1c85cd6dbafb96f1db28912c6e9749cc27f77733782d466840af75ba8613283",)"
             R"("version":42,)"
             R"("previous":"0000000000000000000000000000000000000000000000000000000000000000",)"
             R"("merkle_root":"0000000000000000000000000000000000000000000000000000000000000001",)"
@@ -99,7 +99,7 @@ BC_AUTO_TEST_CASE(header__json__bitcoind__expected)
     const std::string_view text
     {
         "{"
-            R"("hash":"d5b1048b2dcb443dd79a15e54de994fa18620d1d99250f2a4123660c68dea664",)"
+            R"("hash":"e1c85cd6dbafb96f1db28912c6e9749cc27f77733782d466840af75ba8613283",)"
             R"("version":42,)"
             R"("versionHex":"0000002a",)"
             R"("merkleroot":"0000000000000000000000000000000000000000000000000000000000000001",)"

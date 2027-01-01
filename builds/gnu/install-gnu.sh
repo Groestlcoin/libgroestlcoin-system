@@ -118,7 +118,7 @@ if [[ -z ${secp256k1_TAG} ]]; then
 fi
 
 if [[ -z ${libbitcoin_system_OWNER} ]]; then
-    libbitcoin_system_OWNER="libbitcoin"
+    libbitcoin_system_OWNER="Groestlcoin"
 fi
 if [[ -z ${libbitcoin_system_TAG} ]]; then
     libbitcoin_system_TAG="master"
@@ -710,16 +710,16 @@ main()
 
     if [[ ${BUILD_LIMIT} == "target" ]] ||
        [[ ${BUILD_LIMIT} == "none" ]]; then
-        source_github "${libbitcoin_system_OWNER}" "libbitcoin-system" "${libbitcoin_system_TAG}"
+        source_github "${libbitcoin_system_OWNER}" "libgroestlcoin-system" "${libbitcoin_system_TAG}"
         local SAVE_CPPFLAGS="${CPPFLAGS}"
         export CPPFLAGS="${CPPFLAGS} ${libbitcoin_system_FLAGS[@]}"
-        build_gnu "libbitcoin-system" "builds/gnu" "builds/gnu" "${PARALLEL}" "${libbitcoin_system_OPTIONS[@]}" "${CONFIGURE_OPTIONS_GNU[@]}"
+        build_gnu "libgroestlcoin-system" "builds/gnu" "builds/gnu" "${PARALLEL}" "${libbitcoin_system_OPTIONS[@]}" "${CONFIGURE_OPTIONS_GNU[@]}"
         if ! [[ "${BUILD_SKIP_TESTS}" == "yes" ]]; then
-            test_gnu "libbitcoin-system" "builds/gnu" "${PARALLEL}"
+            test_gnu "libgroestlcoin-system" "builds/gnu" "${PARALLEL}"
         fi
-        install_gnu "libbitcoin-system" "builds/gnu"
+        install_gnu "libgroestlcoin-system" "builds/gnu"
         if [[ "${BUILD_POST_INSTALL_CLEAN}" == "yes" ]]; then
-            clean_gnu "libbitcoin-system" "builds/gnu"
+            clean_gnu "libgroestlcoin-system" "builds/gnu"
         fi
         export CPPFLAGS="${SAVE_CPPFLAGS}"
     fi
@@ -983,7 +983,7 @@ test_gnu()
         exit ${RESULT}
     fi
 
-    if [[ -n "${BUILD_VALGRIND}" && "${BUILD_SKIP_TEST_RUN}" != "yes" && "${PROJECT}" == "libbitcoin-system" ]]; then
+    if [[ -n "${BUILD_VALGRIND}" && "${BUILD_SKIP_TEST_RUN}" != "yes" && "${PROJECT}" == "libgroestlcoin-system" ]]; then
         msg "Testing ${PROJECT} under valgrind: ${BUILD_VALGRIND}"
         valgrind --quiet --error-exitcode=1 "./test/${PROJECT}-test" --run_test="${BUILD_VALGRIND}"
 
@@ -994,7 +994,7 @@ test_gnu()
         fi
     fi
 
-    if [[ "${BUILD_WEB}" == "yes" && "${BUILD_SKIP_TEST_RUN}" != "yes" && "${PROJECT}" == "libbitcoin-system" ]]; then
+    if [[ "${BUILD_WEB}" == "yes" && "${BUILD_SKIP_TEST_RUN}" != "yes" && "${PROJECT}" == "libgroestlcoin-system" ]]; then
         msg "Testing ${PROJECT} embedded web pages"
         push_directory "${BUILD_SRC_DIR}/${PROJECT}"
         python3 tools/generate_embedded_pages.py && git diff --exit-code -- console/embedded
@@ -1007,11 +1007,11 @@ test_gnu()
         fi
     fi
 
-    if [[ "${BUILD_SMOKE}" == "yes" && "${BUILD_SKIP_TEST_RUN}" != "yes" && "${PROJECT}" == "libbitcoin-system" ]]; then
+    if [[ "${BUILD_SMOKE}" == "yes" && "${BUILD_SKIP_TEST_RUN}" != "yes" && "${PROJECT}" == "libgroestlcoin-system" ]]; then
         msg "Smoke testing ${PROJECT} nodes"
-        local BS="$(pwd)/console/bs"
+        local GS="$(pwd)/console/gs"
         push_directory "${BUILD_SRC_DIR}/${PROJECT}"
-        python3 tools/sync_networks.py "${BS}"
+        python3 tools/sync_networks.py "${GS}"
 
         RESULT=$?
         pop_directory

@@ -116,7 +116,7 @@ public:
     /// Also known as wallet "root key" or "master private key".
     static hd_private to_key(const list& shares,
         const std::string& passphrase="",
-        const context& context=btc_mainnet) NOEXCEPT;
+        const context& context=grs_mainnet) NOEXCEPT;
 
     slip39() NOEXCEPT;
 
